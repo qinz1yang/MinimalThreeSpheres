@@ -1,0 +1,1185 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{setting}[lemma]{Setting}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\title{Minimal hyperspheres for circle-invariant metrics and local persistence in dimension four}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\section{Minimal hyperspheres}
+
+Write $M=S^{n+1}\subset\R^2\oplus\R^n$ with the $SO(2)$-action
+$R_\varphi(z,x)=(e^{i\varphi}z,x)$, $I=R_\pi$ and $B=\{0\}\times S^{n-1}$.
+Spheres and disks have their standard
+smooth structures.
+
+\begin{theoremA}
+Let $n\ge2$. For every smooth metric $g$ on $M$ invariant under all
+$R_\varphi$, there is a smoothly embedded minimal $S^n$ containing $B$.
+More precisely, $M\setminus B$ is foliated by the rotations of a minimal
+section of the orbit map. Each such page closes to a smoothly embedded
+$n$-disk with boundary $B$, and opposite pages join smoothly to give the
+minimal hyperspheres.
+\end{theoremA}
+
+We count hypersurfaces by image. A sided image specifies one open side $E$;
+write $P=\partial E$, $E^*=M\setminus\overline E$ and $\tau E=(IE)^*$.
+Closed connected embedded hypersurfaces in $M$ separate and are two-sided,
+by mod-two intersection with loops. We use the smooth topology on metrics
+and the smooth normal graph topology, respecting the side, on sided images.
+Varifold convergence means weak convergence of the measures on unoriented
+tangent planes, with area as mass. The index is the negative index of
+\[
+ \QQ_P(\phi)=\int_P\bigl(|\nabla_P\phi|^2-
+ (|A_P|^2+\Ric(\nu,\nu))\phi^2\bigr),
+ \qquad J_P=-\Delta_P-|A_P|^2-\Ric(\nu,\nu),
+\]
+where $A_P$ is the second fundamental form, $\nu$ the outward unit normal
+and $\Delta=\Div\nabla$. Stability means nonnegativity on compactly
+supported tests. We write $|P|$ for area.
+
+For $n=3$ let $\SSS$ be the space of sided smoothly embedded $S^3$'s in
+$S^4$. For an invariant $g$, let $\DD$ be the circle of sided doubles of
+the pages of Theorem~A, $a$ their common area, and $\CC$ the connected
+component of the $g$-minimal members of $\SSS$ containing $\DD$. Put
+\[
+ \CC_k=\{E\in\CC: |\partial E|_g\le a,\ \ind_g(\partial E)\le k\}.
+\]
+
+\begin{theoremB}
+For every smooth rotation-invariant metric $g$ on $S^4$ as in Theorem~A,
+the sets $\CC_k$ are compact. There is an integer $L=L(g)$ such that,
+for every open neighborhood $\mathcal O$ of $\CC_{L+1}$ in $\SSS$, there
+is a smooth open neighborhood of $g$ in the space of all smooth metrics
+on $S^4$ in which every metric $b$ admits a smoothly embedded minimal
+standard $S^3$ of index at most $L$ with a side in $\mathcal O$.
+In particular one may prescribe any open set containing all sided
+$g$-minimal $S^3$'s of area at most $a$ and index at most $L+1$.
+\end{theoremB}
+
+Positive constants $c,C$ may change from line to line and depend only on
+the dimension, fixed geometric data and indicated bounds or fixed domains.
+
+\section{The angular equation}
+
+\begin{setting}\label{angular}
+For $n\ge2$ and $g$ as in Theorem~A let $g_t$ be the straight segment
+from the round metric to $g$, $0\le t\le1$. Suppress $t$ in its coefficients.
+Write $z=r e^{i\theta}$ and
+\[
+ Q=\{(r,x):r^2+|x|^2=1,\ r\ge0\},\qquad
+ g_t=q+h^2(d\theta+\alpha)^2\quad\text{on }Q^\circ\times S^1.
+\]
+Here $h=|\partial_\theta|$, $h^2(d\theta+\alpha)=g_t(\partial_\theta,\cdot)$
+and $q$ is the quotient metric. For an angular graph $\theta=u$ let
+$p=du+\alpha$ and $W=(1+h^2|p|_q^2)^{1/2}$. Its metric is $q+h^2p^2$,
+so its density is $W\,dV_q$ by the rank-one determinant formula. Thus
+minimality is equivalent to
+\begin{equation}\label{graph}
+ \Div_q(h^2q^{-1}p/W)=0,
+\end{equation}
+since angular variations span the normal line modulo tangents.
+\end{setting}
+
+Replace each circle by a unit two-sphere, collapsed separately over each
+point of $\partial Q$. This gives
+\[
+ X=(Q\times S^2)/{\sim}\ =\{(w,x)\in\R^3\oplus\R^n:|w|^2+|x|^2=1\},
+ \quad w=r\omega,\quad m=\dim X=n+2.
+\]
+In collar coordinates $(\Re z,\Im z,\hat x)$, $\hat x=x/|x|$, evaluate
+$g_t$ on $(r,0,\hat x)$ for signed $r$. Use $i,j=1,2$ for disk indices
+and $k,\ell=3,\ldots,n+1$ for coordinates on $S^{n-1}$. The half-turn
+makes $g_{ij},g_{k\ell}$ even and $g_{ik}$ odd. At zero
+$g_{11}=g_{22}>0$, $g_{12}=0$.
+With $1$ representing $r$ and $k',\ell'\in\{1,3,\ldots,n+1\}$, on the
+positive diameter we have
+\[
+ h^2=r^2g_{22},\quad \alpha_r=\frac{g_{12}}{rg_{22}},\quad
+ \alpha_k=\frac{g_{2k}}{rg_{22}},\quad
+ q_{k'\ell'}=g_{k'\ell'}-g_{k'2}g_{2\ell'}/g_{22}.
+\]
+Thus $q$ is positive up to the boundary, $q_{rr}(0)=g_{22}(0)$,
+$q_{rk},\alpha_r$ are smooth odd and $q_{rr},q_{k\ell},\alpha_k$ smooth even.
+In particular $\widehat q=q+h^2g_{S^2}$ has expression
+\[
+ g_{22}|dw|^2+\frac{q_{rr}-g_{22}}{r^2}(w\cdot dw)^2
+ +2\frac{q_{rk}}r(w\cdot dw)d\hat x^k+q_{k\ell}d\hat x^k d\hat x^\ell.
+\]
+It extends smoothly and positively; $h^2$ and $\alpha$ extend smoothly,
+using $\alpha_r dr=(\alpha_r/r)w\cdot dw$. Indeed smooth even functions
+give smooth radial functions by Taylor expansion to arbitrary order with
+parameters. All extensions are smooth in $t$.
+
+Fix the round density $d\mu$ on $X$. For arbitrary real $u$ on $X$ set
+$p=du+\alpha$, $W=(1+h^2|p|_{\widehat q}^2)^{1/2}$ and solve
+\begin{equation}\label{lift}
+ \mathcal F(t,u)=\frac{dV_{\widehat q}}{d\mu}
+ \Div_{\widehat q}(\widehat q^{-1}p/W)=0,\qquad \int_Xu\,d\mu=0.
+\end{equation}
+For invariant functions this is \eqref{graph} off $r=0$ since the volume
+factor is $h^2$. The covector derivative of the flux in an orthonormal
+frame has eigenvalues $W^{-1}$ across $p$ and $W^{-3}$ along $p$.
+Testing a difference by the difference of the functions proves uniqueness.
+Consequently a smooth solution is invariant under $SO(3)$ acting on $w$;
+restriction to a diameter gives the smooth even profile on $Q$.
+
+The following scalar estimate will be used at the collapsed orbits.
+\begin{lemma}\label{oscillation}
+On the Euclidean ball $B_2$ of dimension $m\ge4$ let
+$\Div(H Df+G)=0$, with $f$ smooth, $H$ symmetric uniformly elliptic and
+bounded, $|G|\le\eps$. There exist $\rho\in(0,1)$ and $C>0$, depending
+only on $m$ and the ellipticity bounds, such that
+\[
+ \osc_{B_{1/2}} f\le \rho\osc_{B_2} f+C\eps.
+\]
+\end{lemma}
+\begin{proof}
+For $f_k=(f-k)_+$ test by $\chi^2 f_k$, $0\le\chi\le1$ a compactly
+supported cutoff. Lipschitz tests are allowed by approximation. Absorption gives
+\begin{equation}\label{energy}
+ \|\chi f_k\|_{2m/(m-2)}^2+\|D(\chi f_k)\|_2^2
+ \le C\int f_k^2|D\chi|^2+C\eps^2|\{f>k\}\cap\spt\chi|.
+\end{equation}
+Here the Euclidean $L^1$ Sobolev inequality with exponent $m/(m-1)$,
+applied to $|\chi f_k|^{2(m-1)/(m-2)}$, gives the first term by
+Cauchy--Schwarz. The $L^1$ inequality follows by multiplying the $m$
+coordinate line integral bounds for a compactly supported function to
+power $1/(m-1)$ and applying H\"older successively.
+
+If $f\le1$, $\eps\le1$ and $Y_0=|B_1\cap\{f>0\}|$ is sufficiently small,
+then $f\le1/2$ on $B_{1/2}$. Indeed set $k_i=(1-2^{-i})/2$,
+$r_i=1-k_i$, $Y_i=|B_{r_i}\cap\{f>k_i\}|$. Cutoffs between consecutive
+radii with derivative at most $C2^i$ give by \eqref{energy}
+$Y_{i+1}\le(C16^iY_i)^d$, $d=m/(m-2)$. For $b_0^{d-1}\ge16^d$ and
+$C^d b_0 Y_0^{d-1}\le1$, induction gives $Y_i\le b_0^{-i}Y_0$.
+
+Normalize to $0\le f\le1$, using $1-f$ if necessary so $f\le1/2$ on
+at least half of $B_1$. Suppose the normalized forcing is at most
+$2^{-N}$. For $s_i=1-2^{-i}$, $1\le i<N$, \eqref{energy} bounds the
+integral of $|Df|^2$ on $B_1\cap\{f>s_i\}$ by $C4^{-i}$. The $L^1$
+Poincar\'e inequality on $B_1$ applied to $\min((f-s_i)_+,2^{-i-1})$ gives
+\[
+ 2^{-i-1}|B_1\cap\{f\ge s_{i+1}\}|
+ \le C2^{-i}|B_1\cap\{s_i<f<s_{i+1}\}|^{1/2}.
+\]
+Indeed the truncation vanishes on half the ball; Poincar\'e for powers one
+and two follows by integrating differences along segments, changing the
+nearer endpoint variable on each half with inverse Jacobian at most $2^m$.
+Square and sum to bound $|B_1\cap\{f>s_N\}|$ by $C/\sqrt{N-1}$. Fix $N$
+large and apply the first assertion to $2^N(f-s_N)$. This gives the factor
+$1-2^{-N-1}$; otherwise the original oscillation is at most $2^N\eps$.
+\end{proof}
+
+The Killing field bounds the weighted slope; the scalar estimate removes the weight.
+\begin{proposition}\label{slope}
+In Setting~\ref{angular} all smooth solutions of \eqref{lift} satisfy
+$\|u\|_{C^1(X)}\le C(g,n)$.
+\end{proposition}
+\begin{proof}
+Use $\widehat q$ in integrals and norms unless specified. We have
+$\langle p,du\rangle/W\ge c|du|-C$ by considering
+$|p|\ge2\sup|\alpha|+1$ and its complement. Testing by $u$ and
+$(u-s)_+$ gives $\int|du|\le C$ and
+$\int_{u>s}|du|\le C\mathcal V(s)$, $\mathcal V(s)=|\{u>s\}|$. The ball Poincar\'e
+inequalities pass to $X$ by a finite connected cover, comparing means on
+overlaps of positive volume. They hold also with the fixed mean in
+\eqref{lift} by uniform equivalence. Thus $\|u\|_1\le C$. A partition of
+unity gives $\|f\|_{m/(m-1)}\le C(\|df\|_1+\|f\|_1)$. For
+$f=(u-s)_+$ and $s\ge s_0$ large, absorb the last term by H\"older since
+$\mathcal V(s)\le C/s$. Hence
+\[
+ (s'-s)\mathcal V(s')^{(m-1)/m}\le C\mathcal V(s)\qquad(s'>s\ge s_0).
+\]
+At $s_i=s_0+D_0(1-2^{-i})$, induction gives
+$\mathcal V(s_i)\le2^{-mi}\mathcal V(s_0)$ if $D_0\ge2^m C\mathcal V(s_0)^{1/m}$.
+Apply also to $(-u,-\alpha)$.
+
+On the minimal graph $G_0$ in $M\setminus B$ choose the normal with
+$v=\langle\partial_\theta,\nu\rangle=h/W$. The rotated graphs are
+minimal, so differentiation gives $J_{G_0}v=0$. In smooth disk coordinates
+the first and second ambient derivatives of $\theta$ and $\log h$ are
+bounded by $C/h$ and $C/h^2$, since $h/r$ is positive smooth there.
+Their intrinsic Laplacians are tangent traces of ambient Hessians. Also
+\[
+ d\theta(\partial_\theta^\top)=1-v\,d\theta(\nu)\ge1-C/W,
+\]
+so $|\nabla_{G_0}u|\ge1/(2h)$ for $W\ge2C$. At an interior maximum on
+$Q$ of $\log W+\lambda u$ we have
+$\nabla\log v=\nabla\log h+\lambda\nabla u$ on the graph. If $W\ge2C$,
+then for a fixed sufficiently large $\lambda$ the Jacobi equation gives
+\[
+ 0\ge\Delta_{G_0}(\log W+\lambda u)
+ \ge h^{-2}\big((\lambda/2-C)^2-C'(1+\lambda)\big)>0.
+\]
+Here $-\Delta\log v=|A_{G_0}|^2+\Ric(\nu,\nu)+|\nabla\log v|^2$.
+Since $W=1$ at the boundary, the oscillation bound now gives $W\le C$.
+
+If $M_i=\max_X|du^{(i)}|\to\infty$ for a sequence of solutions, at maximizing points $x_i$ we have
+$h_i(x_i)\le C/M_i$. In a fixed chart about a limiting point of the
+collapsed locus put $\widetilde u_i(\zeta)=u^{(i)}(x_i+\zeta/M_i)$. These functions
+are uniformly bounded and Lipschitz on expanding balls, $|D\widetilde u_i(0)|\ge c$.
+Writing $\widetilde q_i$ for the matrix of $\widehat q_i$ evaluated at the indicated
+point, $b_i=M_i^2h_i^2$, $\gamma_i=\alpha_i/M_i$ in the original components,
+their equation is $\Div F_i(\zeta,D\widetilde u_i)=0$ with
+\[
+ F_i(\zeta,\xi)=\frac{\sqrt{\det\widetilde q_i}\,\widetilde q_i^{-1}(\xi+\gamma_i)}
+ {\sqrt{1+b_i|\xi+\gamma_i|_{\widetilde q_i}^2}}.
+\]
+On each fixed ball the coefficients have bounded $C^1$ norms since $h_i^2$
+vanishes quadratically and the rescaled distance to the axis is bounded
+there. At the actual gradients both the matrix multiplying $D\widetilde u_i+\gamma_i$
+and $F_{i,\xi}$ have ellipticity bounds independent of the ball by $W_i\le C$.
+For $\widetilde u_i$ itself the divergence forcing is $O(M_i^{-1})$. Applying
+Lemma~\ref{oscillation} on $l$ successive scales with ratio four ending at
+$B_1$ costs $O(4^l/M_i)$, so $\limsup_i\osc_{B_1}\widetilde u_i\le C\rho^l$ for every $l$.
+But $\partial_j\widetilde u_i$ satisfies the same type of equation with matrix
+$F_{i,\xi}$ and forcing $F_{i,\zeta_j}$ at fixed covector, bounded on $B_1$.
+On radius $s$ the latter costs $Cs$. Summation on decreasing scales gives
+uniform interior $C^\beta$ bounds for $D\widetilde u_i$ whenever $0<\beta<1$ and
+$4^{-\beta}>\rho$. Integrating along a short fixed segment in the direction
+of $D\widetilde u_i(0)$ contradicts vanishing oscillation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A]
+At $t=0$, $u=0$ solves \eqref{lift}. Put $j=m+3$ and take the mean-zero
+spaces $H^{j+2}\to H^j$ for $d\mu$. The map $\mathcal F$ is smooth:
+$H^s\subset C^{s-\lfloor m/2\rfloor-1}$ for integers $s>m/2$ by Fourier
+inversion and Cauchy--Schwarz in charts. In products differentiated through
+order $s\ge j+1$ at most one factor lacks a supremum bound; the chain rule
+and Taylor's formula therefore give the algebra and smooth composition
+estimates in $H^s$. In particular the domain embeds in $C^3$.
+At a smooth solution the derivative is a symmetric elliptic divergence
+operator for $d\mu$. It is invertible on these spaces: Poincar\'e gives
+coercivity up to sign on mean-zero $H^1$, and interior elliptic regularity
+gives the bounded inverse in the stated orders.
+
+More explicitly, the local $H^2$ estimate for Lipschitz leading matrix
+and $L^2$ source follows by testing with
+$-D_{-s}(\chi^2D_s u)$ for coordinate difference quotients $D_s$:
+the translated principal term controls $\|\chi D_s Du\|_2^2$; the other
+terms are bounded by $C(\|Du\|_2+\|\text{source}\|_2)
+(\|\chi D_s Du\|_2+\|Du\|_2)$ on a larger chart. Absorb and pass weakly
+to the limit. Differentiation gives higher orders. For the nonlinear
+equation write the coordinate flux as $F(x,Du)$. If $u\in H^{s+1}$,
+$s\ge j+1$, each $f=\partial_i u$ solves
+\begin{equation}\label{derivative}
+ \Div(H Df+G)=0,\qquad H=F_\xi(x,Du),\quad G=F_{x_i}(x,Du).
+\end{equation}
+Both coefficients belong to $H^s$. After $s-1$ further derivatives the
+flux commutators belong to $H^1$: even after one more derivative each
+factor has order at most $s$ in $H,f$ and the total is at most $s+1$,
+so one factor is bounded. The $H^2$ estimate gives $f\in H^{s+1}$ locally.
+Thus the solutions furnished by the implicit function theorem are smooth,
+proving openness.
+
+For closedness, Proposition~\ref{slope} makes \eqref{derivative} uniformly
+elliptic with bounded $G$. Lemma~\ref{oscillation} on translated balls
+as above bounds $Du$ in $C^\beta$, hence $H,G$ in $C^\beta$. The interior
+divergence form Schauder estimate gives a uniform $C^{1,\beta}$ bound for
+$f$ on smaller balls. Indeed, in $B_s(x)$ compare
+$f$ with its $H(x)$-harmonic replacement of the same trace. Testing the
+difference by itself bounds the root mean square gradient difference by
+$Cs^\beta([H]_\beta\|Df\|_\infty+[G]_\beta)$. For the replacement, the
+root mean square deviation of its gradient from its average decays by
+$C\delta$ on $B_{\delta s}(x)$, $0<\delta<1/4$, by the interior derivative
+bound for harmonic functions after linear change of variables. Thus for
+the deviation of $Df$ the same inequality holds with additive error
+$C\delta^{-m/2}s^\beta([H]_\beta\|Df\|_\infty+[G]_\beta)$. Fix
+$C\delta<\delta^\beta/2$ and iterate. Telescoping averages and comparing
+overlapping balls gives on a half unit ball
+$[Df]_\beta\le C(\|Df\|_\infty+\|G\|_{C^\beta})$ for bounded
+$\|H\|_{C^\beta}$. To remove the gradient on the right, rescale on balls
+of radius half the distance to the edge of a relatively compact unit ball.
+Writing $D_1=\sup_x\dist(x,\partial B_1)|Df(x)|$, comparison with a
+difference quotient of rescaled step $\sigma<1/4$ gives
+$D_1\le C\sigma^{-1}\|f\|_\infty+C\sigma^\beta(D_1+\|G\|_{C^\beta})$.
+Absorb for fixed small $\sigma$. Repeated differentiation now gives all
+higher bounds on smaller charts, since the differentiated flux remainders
+use only already bounded derivatives. Finite covers and smooth subsequential
+convergence prove closedness. For $n=2$ we have $m=4$, Sobolev exponents
+$4/3,4$ and $j=7$; no boundary estimate is needed.
+
+At $t=1$ the map $(z,x)\mapsto(e^{iu(|z|,x)}z,x)$ is a smooth equivariant
+diffeomorphism, with inverse given by $-u$, by evenness. It carries the
+standard half great spheres to the closed pages and the great spheres
+through $B$ to their doubles. Minimality extends over $B$ by continuity.
+\end{proof}
+
+\section{Compactness in the page component}
+
+\begin{setting}\label{four}
+Let $n=3$, with $g,\SSS,\DD,\CC,a$ as in Theorem~B. Pull $g$ back by the
+diffeomorphism in the proof of Theorem~A. Thus $\theta$ is now the page
+angle, $q,h$ are unchanged, $\alpha$ is replaced by $\alpha+du$, and
+$W=(1+h^2|\alpha|_q^2)^{1/2}$ in these coordinates. We have
+$a=2\int_Q W\,dV_q$. Each member of $\DD$ is fixed by $\tau$; hence
+$\CC$ is invariant. Homology, cohomology and intersections have coefficients
+in $\F$ unless specified. Both sides of any $P=\partial E$, $E\in\SSS$,
+have zero first and second homology by Mayer--Vietoris and collars.
+\end{setting}
+
+The space $\SSS$ is second countable and metrizable: use the Hausdorff
+distances of the compact sets of oriented jets of each finite order,
+truncated at one and summed with weights $2^{-i}$, $i\ge1$. Indeed near
+a smooth limit the first jets give a proper local diffeomorphism by normal
+projection; the sheets are ordered in a normal tube, hence there is only
+one by connectedness. Higher jets then give smooth convergence. We may
+make the metric invariant by taking the maximum over the compact group
+generated by rotations and $\tau$.
+
+We use the following volume bounds also without index control. For a smooth
+closed minimal three-dimensional $P$ of area at most $a$ in $(M,g)$, at
+all sufficiently small radii $s$,
+\begin{equation}\label{balls}
+ |B_P(x,s)|\ge e^{-Cs^2}\omega_3 s^3,\qquad
+ |P\cap B_M(x_*,s)|\le Cs^3\quad(x\in P,\ x_*\in M),
+\end{equation}
+where $\omega_3$ is the Euclidean unit ball volume. Indeed, for ambient
+distance $d_{x_*}$ we have $\Delta_P(d_{x_*}^2/2)\ge3-Cd_{x_*}^2$. Testing with a
+cutoff linear across a shrinking annulus gives
+$s V_0'(s)\ge(3-Cs^2)V_0(s)$ almost everywhere for either extrinsic volume
+or intrinsic volume centered at $x_*\in P$, since $|\nabla_P(d_{x_*}^2/2)|\le d_{x_*}$.
+The singular derivative of $V_0$ is nonnegative, so $e^{Cs^2}V_0(s)/s^3$ is
+nondecreasing after increasing $C$. Compare with density at zero or a fixed
+larger radius, respectively.
+
+Connectedness rules out higher multiplicity even when a stable limit has a
+positive Jacobi field.
+\begin{lemma}\label{compact}
+In Setting~\ref{four}, area on $\CC$ equals $a$, and $\CC_k$ is compact
+for every nonnegative integer $k$.
+\end{lemma}
+\begin{proof}
+In a normal graph chart at a minimal image, solve the projection of the
+area Euler derivative onto $(\ker J_P)^\perp$ in the fixed area pairing,
+leaving the kernel coordinate free. The derivative on the complement is
+invertible by elliptic spectral theory. Here and below one can use
+$H^9\to H^7$ on three-dimensional graphs: the area density is smooth in
+position, height and first derivatives, with positive gradient Hessian
+near zero. The product, inversion and bootstrap arguments of Section~2
+apply, with the height derivative of the density as a lower order term
+and the finite-dimensional projection smooth in space. Thus nearby
+stationary values are critical values of a smooth finite-dimensional
+function. By Sard's theorem and second countability their union is null.
+Its connected subset of values on $\CC$ is a point.
+
+Apply \cite[Theorem~2.3]{Sharp} to a sequence in $\CC_k$ in the fixed
+closed four-manifold. The closed connected embedded minimal hypersurfaces
+have area $a$ and index at most $\max(k,1)$. After extraction there is a
+connected smooth embedded minimal limit support $P_0$ in the sense of
+varifolds. If infinitely many images equal $P_0$, take a constant sided
+subsequence. Otherwise convergence is smooth and graphical off finitely
+many points, with constant sheet number since their complement in $P_0$
+is connected. By \eqref{balls} there is no mass
+at those points, and the images lie in arbitrarily small tubes of $P_0$.
+If there are several sheets, $P_0$ is stable since it is two-sided, and
+$a\ge2|P_0|$. We exclude this case.
+
+Let $\phi>0$ be a first eigenfunction of $J_{P_0}$. If its eigenvalue is
+positive the leaves of heights $\sigma\phi$ have scalar expansion in the
+increasing direction of sign $\sigma$ for $\sigma\ne0$ small. A minimal
+hypersurface in the tube cannot have a positive maximum or negative minimum
+of $\sigma$ by the tangent trace of $\nabla^2\sigma$, excluding the sequence.
+Thus the first eigenvalue is zero and $\ker J_{P_0}=\R\phi$ by simplicity.
+The projected equation gives a foliation of graphs $\sigma\phi+O(\sigma^2)$
+whose Euler derivatives are $\vartheta(\sigma)\phi$,
+$\vartheta(0)=\vartheta'(0)=0$, by differentiation at zero.
+In orthogonal coordinates obtained by flowing along
+$\nabla\sigma/|\nabla\sigma|^2$ the metric is $\ell^2d\sigma^2+\gamma_\sigma$, and
+$\partial_\sigma\log\sqrt{\det\gamma_\sigma}=b_1\vartheta(\sigma)$, with $\ell,b_1$ smooth
+positive, since the graph and leaf area derivatives differ by positive
+density and speed factors. For a minimal $P$ in the tube,
+\begin{equation}\label{tilt}
+ \Div_P(\ell^2\nabla_P\sigma)=b_1\vartheta(\sigma)+O(|\nabla_P\sigma|^2).
+\end{equation}
+Indeed the left side is the tangent trace of $\partial_\sigma g/2$ in these
+coordinates. There are no mixed terms, so changing the normal in the
+trace costs at most a constant times the squared sine of the angle.
+
+Put $d=\osc_P\sigma$, $D_2=\int_P|\nabla_P\sigma|^2$. For connected $P$ of area
+$a$ one has $D_2\ge c d^3$. To see this, small smooth domains $U\subset P$
+satisfy $|U|^{2/3}\le C|\partial U|$. For $x\in U$ integrate the divergence
+of $\chi(d_x)d_x^{-3}\nabla_P(d_x^2/2)$ on $U$ minus a small ball, with
+$\chi$ a fixed normal ball cutoff equal to one near zero. The divergence
+is bounded below by $-C/d_x$ by the radial estimate and $|\nabla_P d_x|\le1$;
+the inner flux tends to $-3\omega_3$. Thus
+\[
+ 1\le C\int_{\partial U}d_x^{-2}+C\int_U d_x^{-1}.
+\]
+Integrate in $x\in U$ and use $\int_U d_{x_*}^{-j}\le C|U|^{1-j/3}$ for
+$j=1,2$ by \eqref{balls}, splitting at $|U|^{1/3}$. Absorb the volume
+error for $|U|$ small. Coarea and the integral triangle inequality on
+superlevels of $|f|^4$, then Cauchy--Schwarz, give
+$\|f\|_6^2\le C\int_P|\nabla_P f|^2$ for such small supports.
+For $d>0$ take a fixed sufficiently large number $k_*$ of disjoint
+intervals of length $d/(2k_*)$ in the range of $\sigma$. One preimage is
+small enough. A cutoff in that interval, one on its middle half with
+derivative at most $Ck_*/d$, equals one on an intrinsic ball of radius
+$cd/k_*$ centered at a midpoint preimage. The inequality and \eqref{balls}
+give the claim.
+
+Integrating \eqref{tilt} against $1$ and $\sigma-\min_P\sigma$, and absorbing
+$CdD_2$, gives
+\[
+ \left|\int_P b_1\vartheta\right|\le CD_2,\qquad D_2\le Cd\int_P|\vartheta|.
+\]
+Thus for small $d>0$, $\vartheta$ changes sign on the height range and
+$cd^3\le Ca d^2\sup|\vartheta'|$ there. This is impossible near zero if
+$\vartheta''(0)\ne0$. Otherwise let $\epsilon_R=\sup_{[-R,R]}|\vartheta''|\to0$.
+The sum of $|\vartheta'(s)|$ over simple zeros there is at most $2R\epsilon_R$:
+pair each with the nearest zero toward zero and apply Rolle's theorem on
+the disjoint intervening intervals. For fixed small $\eta>0$ exclude
+$|r'-|s||<|\vartheta'(s)|/\eta$, of total length at most $4R\epsilon_R/\eta$.
+For small $R$ some $r'\in(R/2,R)$ remains. If $\max_P|\sigma|=r'$ and
+$d>0$, a zero $s$ in the height range satisfies $r'-|s|\le d$, hence
+$|\vartheta'(s)|\le\eta d$, even if not simple. Thus
+$\sup|\vartheta'|\le(\eta+\epsilon_R)d$, a contradiction for $\eta$ small.
+
+Extend $|\sigma|$ by truncation to a constant outside the tube. Its maximum
+on members of $\CC$ varies continuously and approaches zero. Unless all
+are $P_0$, connectedness realizes all small positive maxima, in particular
+a sequence of the selected radii tending to zero. The realizing images
+have constant height and hence are whole leaves. This gives $a=|P_0|$,
+excluding several sheets. For one sheet the same theorem gives smooth
+graphical convergence everywhere. The limit is a standard sphere, and
+after choosing a subsequence the sides converge. The component is closed
+in the minimal set and strict negative directions persist, proving compactness.
+\end{proof}
+
+\section{A criterion for persistence}
+
+In the double-cover arguments, invariance, equivariance, oddness and
+freeness on sided images and parameter spaces refer to $\tau$ and its
+induced actions. The open sets need not be invariant under rotations.
+For an invariant open set on which $\tau$ acts freely let $w_1$ denote the
+class of its double cover on the quotient. Say the set has \emph{exponent
+at most $d$} if $w_1^d=0$. This bound is preserved by equivariant pullback
+and is subadditive on finite invariant open unions, by the relative cup
+product for the open cover of the quotient. A nonvanishing odd vector of
+length $d$ gives this bound by the coordinate nonvanishing cover.
+
+Near the doubles only finitely many even moments are needed.
+\begin{lemma}\label{local}
+In Setting~\ref{four} there are an invariant open neighborhood $\mathcal U$
+of $\DD$ and an odd continuous vector $\mathfrak m$ of fixed finite length
+$d_0\ge1$ on $\SSS$ such that $E\in\mathcal U$, $|\partial E|\le a$ and
+$\mathfrak m(E)=0$ imply $E\in\DD$.
+\end{lemma}
+\begin{proof}
+On a double $P$, $V=\langle\partial_\theta,\nu\rangle$ is an odd Jacobi
+field under $I$, equal to $\pm h/W$ on the two halves, vanishing simply on
+$B$. In particular the double has finite positive index by the spectrum of
+$J_P$ and simplicity and positivity of its first eigenfunction. Smooth odd
+functions vanish on $B$ and satisfy
+\[
+ \QQ_P(\phi)=\int_P V^2|\nabla_P(\phi/V)|^2
+\]
+by smooth division and integration by parts. In particular each half is
+stable with Dirichlet boundary. On odd $H^1$ functions the form is
+nonnegative by density; equality implies the weak Jacobi equation by
+polarization and parity, hence smoothness and $\phi\in\R V$.
+
+Use moments $\int_M(\one_E-1/2)\psi\,dV_g$ for an orthonormal basis of
+the $I$-even coordinate polynomials through some degree. They are odd
+under $\tau$, vanish on $\DD$, and have differential
+$T\phi=(\int_P\phi\psi)_\psi$. For sufficiently large degree and $\kappa$,
+\begin{equation}\label{coercive}
+ \QQ_P(\phi)+\kappa|T\phi|^2\ge c\|\phi\|_{H^1}^2\qquad(\phi\perp V).
+\end{equation}
+Otherwise take unit $H^1$ vectors with left side tending to a nonpositive
+limit as degree and $\kappa$ increase to infinity. A weak limit is strong
+in $L^2$, is odd by polynomial density and has nonpositive form. It must
+be zero, contradicting convergence of the gradient energy to one. Rotations
+act orthogonally on the moment space. For any nearby sided graph vary the
+reference angle to make its height $\phi$ orthogonal to $V$; the derivative
+of the pairing at the double is $-\int_P V^2$. The area is
+$a+\QQ_P(\phi)/2+o(\|\phi\|_{H^1}^2)$ as $\|\phi\|_{C^1}\to0$ and
+the moments are $T\phi+O(\|\phi\|_2^2)$ by tube integration. Now
+\eqref{coercive} gives the assertion uniformly along the circle.
+\end{proof}
+
+The following criterion uses an index bound only on a truncation of the
+component.
+\begin{proposition}\label{criterion}
+In Setting~\ref{four} let $L\ge1$ be an integer at least the index of a double.
+Suppose an invariant open neighborhood of $\CC_{L+1}$ in $\SSS$ has its
+strict $g$-area sublevel below $a$ free of exponent at most $L$. Then
+the conclusion of Theorem~B holds with this $L$.
+\end{proposition}
+\begin{proof}
+Fix any open $\mathcal O\supset\CC_{L+1}$ and intersect the given
+neighborhood with $\mathcal O\cap\tau\mathcal O$.
+Use all polynomial moments as in Lemma~\ref{local}, without parity, denoting
+their vector by $v_0$ in a Euclidean space $Y$. The action of $\tau$ on
+$Y$ is orthogonal. On the compact $\CC_{L+1}$ the estimate
+\eqref{coercive} holds now on all functions for a common degree and penalty:
+in the same contradiction argument identify graphs over a smooth limit;
+all polynomial pairings vanish in the limit. For $y\in Y$ consider
+\[
+ \Phi_b(E,y)=|\partial E|_b+\tfrac{\kappa}2|v_0(E)-y|^2.
+\]
+At $b=g$, $E\in\CC_{L+1}$, $y=v_0(E)$ the graph derivative vanishes and
+its linearization $J_P+\kappa T^*T$ is coercive. The finite rank summand
+is smoothing, so the normal graph implicit function theorem as in
+Lemma~\ref{compact} gives a locally unique critical graph in $E$ for nearby
+$(b,y)$. One may first take $b$ in $C^{12}$ for the $H^9\to H^7$ equation
+and first parameter derivatives, then use higher orders and uniqueness.
+For smooth data the graphs are smooth, depend smoothly on $y$, and converge
+in every spatial norm as the data converge smoothly.
+
+Increasing the degree makes $v_0$ injective on $\CC_{L+1}$: colliding pairs
+at arbitrarily large degrees would have subsequential limits equal by
+polynomial density, contradicting local uniqueness for the original degree
+at their common original centers. Coercivity persists. The inverse on
+$K=v_0(\CC_{L+1})$ is continuous. Take finitely many smaller solution
+domains covering $K$, with closures in their charts, so that on $K$ in
+each closure the corresponding regions lie in its uniqueness chart. The
+solutions agree on overlaps near $K$ for $b$ close: otherwise a sequence
+of disagreements tending to $(g,y_*)$, $y_*\in K$, would converge on
+both branches to the corresponding region, contradicting uniqueness there.
+Criticality in the graph is independent of chart. Thus we have $E_b(y)$
+on a common invariant neighborhood of $K$, taking values in the prescribed
+intersection, equivariantly at $g$ by uniqueness. Put
+\[
+ f_b(y)=\Phi_b(E_b(y),y),\qquad
+ \nabla f_b(y)=\kappa(y-v_0(E_b(y))).
+\]
+In particular $f_b\to f_g$ in $C^2$ on smaller compact neighborhoods.
+Critical points give minimal spheres of the same index: the joint Hessian
+is $\QQ_{P,b}(\phi)+\kappa|d-T\phi|^2$ on normal and center velocities
+$(\phi,d)$, with $T$ expressed in these velocities. Its index equals that
+of $\QQ_{P,b}$ by setting $d=T\phi$. Subtracting the solved graph velocity
+in direction $d$ diagonalizes it into the positive graph block and the
+Hessian of $f_b$, by differentiation of graph stationarity. Graph positivity
+persists by uniform $H^1$ coercivity and continuity of the form coefficients.
+
+In a small closed invariant tube about $K$ let $Z_0$ be the compact set of
+critical points of $f_g$ of index at most $L+1$. Each component of $Z_0$
+meeting $K$ lies in $K$, by the connected image under $E_g$ and recovery
+of the center. There is an invariant clopen part of $Z_0$ containing $K$
+and missing the tube boundary: in a compact metric space the intersection
+of the clopen $1/j$-chain classes of a point is its component, since any
+separation of the intersection would separate sufficiently fine classes
+by a positive gap. Use a finite subcover and its translates. Separate
+this part from the rest and the tube boundary by a smooth invariant cutoff.
+Choose a separating level regular also on the regular part of $f_g=a$, by
+Sard's theorem. The resulting compact smooth invariant domain $\mathcal N$ contains
+$K$ in its interior. Critical points of $f_g|_{\partial\mathcal N}$ at $a$ are full
+critical points of index at least $L+2$, hence have tangential index at
+least $L+1$. By compactness, for some $\eps>0$ the latter bound persists
+in $[a-3\eps,a+3\eps]$ for all sufficiently $C^2$-close functions.
+
+Fix $0<\delta<\eps/(4L+8)$. If the conclusion fails for a sufficiently
+close $b$, all critical points of $f_b$ in $\mathcal N$ have index greater than
+$L$. This persists under sufficiently small $C^2$ perturbations for this
+$b$. Add a small generic linear function to $f_b$ to obtain $\widetilde f$ with
+$\|\widetilde f-f_g\|_\infty<\delta$, retaining both index bounds, Morse in the interior
+and on the boundary with no full critical point on the boundary. Indeed
+linear parameters span both cotangent spaces and the negative gradient
+image of the boundary is null.
+
+Write $X_s(f_g)=\mathcal N\cap\{f_g<s\}$ and likewise for $\widetilde f$.
+For $s<t$ in the indicated band,
+\begin{equation}\label{vanish}
+ H_i(X_t(\widetilde f),X_s(\widetilde f))=0\quad (i\le L).
+\end{equation}
+Use a descending field tangent to the boundary. Near interior critical
+points use $(u',-z')$ in Morse coordinates
+$\widetilde f=\widetilde f_*-|u'|^2+|z'|^2$, where $\widetilde f_*$ is the critical value;
+at boundary critical points add $\pm r'$ to this expression, $r'\ge0$
+inward, and the component $\mp r'$ to the field. The latter coordinates
+use the nonzero normal derivative. Patch with strict descent elsewhere.
+A trajectory not entering $X_s(\widetilde f)$ from $X_t(\widetilde f)$ converges to a zero in
+the band: its limit set is connected and consists of zeros by strict
+descent. Eventually $u'=0$, so the exceptional interior points lie in
+countably many smooth patches of codimension greater than $L$, by pulling
+these sets back at integer times. Push a finite relative cycle slightly
+inward, subdivide and interpolate affinely on each simplex, then translate
+by a common small vector avoiding all patches by dimension. These homotopies
+respect the pair by compactness and strict inequalities, and agree on
+canceling faces. The resulting chain flows into the lower set in uniform
+finite time by compactness, proving \eqref{vanish}.
+
+For $0\le i\le L+1$ take invariant pairs
+\[
+ (X_i',Y_i')=(X_{a+\eps+2i\delta}(f_g),X_{a-\eps+2i\delta}(f_g)).
+\]
+Each inclusion into the next pair induces zero through degree $L$: factor
+through the pair for $\widetilde f$ with both thresholds raised by $\delta$ and use
+\eqref{vanish}. Starting with the fixed point $c_0$ given by a sided
+double, obtain $\partial c_1=c_0+y_0$ with $y_0$ of odd augmentation.
+Inductively fill $(1+\tau)c_i$ relatively in the next pair, obtaining
+\[
+ \partial c_{i+1}=(1+\tau)c_i+y_i,\qquad
+ \partial y_i=(1+\tau)y_{i-1}\quad(1\le i\le L),
+\]
+where $c_{i+1}$ lies in $X_{i+1}'$ and $y_i$ in $Y_{i+1}'$.
+All $y_i$ lie in $Y_{L+1}'$, where $|\partial E_g(y)|_g\le f_g(y)<a$.
+This is therefore a free space of exponent at most $L$.
+
+On any free double cover choose a bit $e$ on points upstairs
+with $e+\tau^*e=1$. Its coboundary descends to a cocycle $\mathfrak z$ representing
+$w_1$ by path lifting. The cochains $e\smile\mathfrak z^i$ upstairs (pullbacks
+understood) have coboundary $\mathfrak z^{i+1}$. Hence evaluation of $\mathfrak z^i$
+on the projected cycle of $y_i$ equals that of $\mathfrak z^{i-1}$ on the
+projection of $y_{i-1}$, by the boundary relation. At degree zero this is
+one, contradicting $w_1^L=0$.
+\end{proof}
+
+\section{Separated loops}
+
+For finite two-chains in $S^4$ we use the mod-two intersection number when
+each boundary misses the other chain. Equivalently evaluate the relative
+Thom class of the diagonal on the product chain; its boundary misses the
+diagonal. This gives bilinearity for mutually permissible products, symmetry,
+invariance under small homotopies preserving the separation, and zero for
+two cycles since $H_2(S^4)=0$.
+
+A cut controls the rank of the intersection pairing between opposite sides.
+\begin{lemma}\label{cut}
+In Setting~\ref{four} let $P=\partial E$ be minimal, $E\in\SSS$,
+$|P|\le a$, $i=\ind P$. Let $A,A'$ be open with disjoint closures.
+For one-cycles $u_1$ in $E\cap A$, $v_1$ in $E^*\cap A'$ null homologous
+in $A,A'$ respectively, fill $u_1$ by $D_{u_1}$ in $E$ and $v_1$ by
+$K_{v_1}$ in $A'$. The pairing $D_{u_1}\cdot K_{v_1}$ is well defined
+and has rank at most $C_{A,A'}(1+i)^{2/3}$.
+\end{lemma}
+\begin{proof}
+For independence of the first filling, its change is a cycle in $E$;
+complete the second filling to a cycle by adding a filling in $E^*$.
+For independence of the second, complete the first by a filling in $A$.
+For a smooth separating function negative on $\overline A$, positive on
+$\overline {A'}$, with zero regular also on $P$, let $O_-$ be its negative
+set and $\Sigma_0$ its zero set in $P$. The pairing factors in the first entry
+through $H_1(E\cap O_-)$, since a filling there misses $A'$. The image
+lies in the kernel of the map to $H_1(O_-)$. By Mayer--Vietoris on $O_-$
+the pairs $(x,0)$ for such classes lift from $H_1(P\cap O_-)$; fatten the
+sides in a collar of variable positive width inside $O_-$. Applying the
+same sequence to the two halves of $P$, using $H_1(P)=0$, bounds the rank
+by $\dim H_1(\Sigma_0)$.
+
+For nonempty $A,A'$ choose a separator $f_0$ below $-2$ and above $2$ on
+the respective closures, and a stereographic pole in $A$. In the resulting
+chart perturb $f_0$ to $f_{\xi'}=f_0+\chi\xi'\cdot x'$, where $x'$ denotes the
+chart coordinates, $\chi$ is compactly supported and one on $|f_0|\le1$,
+and $\xi'$ varies in a fixed ball small enough for the change to be below
+$1/4$. Use cuts $\Sigma_0=\{f_{\xi'}=t'\}\cap P$, $|t'|<1/2$, regular for almost
+all parameters. For Euclidean quantities in this compact chart piece,
+\[
+ \dim H_1(\Sigma_0)\le C\int_{\Sigma_0}|A_{\Sigma_0}^e|^2\,dA_e,\qquad
+ |A_{\Sigma_0}^e|^2\le C(1+|A_P|^2)(1+|d_P f_{\xi'}|_e^{-2}).
+\]
+Indeed generic linear heights on the surface are Morse, and their critical
+points are the fibers of the unit normal circle bundle map to $S^3$ sending
+a normal to its direction. Its absolute Jacobian for area times fiber
+length is the absolute determinant of the shape operator in that direction:
+the angular derivative has length one and the tangential parts of the
+other derivatives give minus the shape operator. Integrate the Morse inequality over directions
+and bound the determinant by half the squared norm. The second estimate
+uses the two normal components, the restriction of $A_P^e$ and the restricted
+Euclidean induced Hessian of $f_{\xi'}$ divided by $|d_P f_{\xi'}|_e$; the connection
+difference is bounded. Coarea in $t'$ gives the weight
+$|d_P f_{\xi'}|_e+|d_P f_{\xi'}|_e^{-1}$. Its integral in $\xi'$ is uniformly bounded
+since on the cutting region the differential varies by projection to a
+three-plane and $|x'|^{-1}$ is locally integrable there. Thus the rank is
+at most $C\int_P(1+|A_P|^2)$.
+
+Cover $P$ by ambient balls of small radius $s$ about a maximal separated
+net, at most $Ca/s^3$ by \eqref{balls}. A radius-$l$ ball stable on its
+double costs at most $Cl$ in $\int|A_P|^2$ by testing stability with a
+cutoff and using \eqref{balls}. Among the unstable doubles take a maximal
+disjoint family, of size at most $i$. The remaining uncovered part is in
+the concentric radius-$5l$ balls of this family, hence covered by $Ci$
+balls of radius $l/2$ by ambient packing. Repeat on the entire next
+generation at once. At fixed $P$ the remainder costs at most
+$Ci l^3\sup_P|A_P|^2\to0$. Summation gives $C(a/s^2+i s)$; take $s$ a
+fixed small multiple of $(1+i)^{-1/3}$.
+\end{proof}
+
+\begin{setting}\label{separated}
+In Setting~\ref{four} a \emph{separated loop test} consists of an open
+$A$ with $\overline A\cap(B\cup I\overline A)=\varnothing$ and a class
+in $H_1(A)$ represented by a smooth loop $\gamma$ of odd angular winding
+bounding a smooth disk map $C_\gamma$ missing $I\overline A$. A row at
+$E$ is a finite cycle in $E\cap A$ representing the prescribed class in
+$A$; a column is a row at $\tau E$. The test holds if either exists.
+\end{setting}
+
+The determinant identity below bounds the exponent linearly in the rank.
+\begin{lemma}\label{matrix}
+For a fixed test in Setting~\ref{separated}, the members of $\CC_{L+1}$
+where it holds are contained in an invariant free open subset of $\SSS$
+of exponent at most $6+2\lceil C_A(L+2)^{2/3}\rceil$.
+\end{lemma}
+\begin{proof}
+We have $C_\gamma\cdot IC_\gamma=1$. Indeed perturb the disk in its interior
+to be transverse to $B$, retaining separation. At the finitely many
+preimages of $B$ make the tangent projection to $TB$ invertible also, by
+small first jet changes fixing the normal coordinates. Thus at equal
+parameters the two disks meet transversely: their tangent planes are
+graphs of opposite isomorphisms over the normal plane. Transversality
+persists near the parameter diagonal; there are no coincidences near the
+boundary of the product. On the remaining compact set of distinct pairs
+use finitely many products of disjoint parameter patches and independent
+ambient rotation bumps on the first patch of each pair. These vary the
+first value submersively without moving the second there, so Sard's theorem
+gives transversality. Unequal pairs cancel by exchange. The diagonal count
+is the number of zeros of the disk's rotating coordinate modulo two, the
+winding of $\gamma$ modulo two.
+
+For each representative $u_1$ choose $K_{u_1}$ in $A$ with boundary
+$u_1+\gamma$, and put $C_{u_1}=C_\gamma+K_{u_1}$. For a row $u_1$ and
+column $v_1$ fill them by $D_{u_1}$ in $E$, $D'_{v_1}$ in $\tau E$.
+Set
+\[
+ \mathsf M_E(u_1,v_1)=D_{u_1}\cdot I C_{v_1},\qquad
+ \mathsf M_{\tau E}(v_1,u_1)=1+\mathsf M_E(u_1,v_1).
+\]
+The second identity follows by intersecting the cycles $D_{u_1}+C_{u_1}$
+and $I(D'_{v_1}+C_{v_1})$: the side fillings are disjoint and
+$C_{u_1}\cdot IC_{v_1}=1$ by separation. All boundaries miss the opposite
+chains. The identity gives independence of the side filling, and compact
+fillings persist locally, so entries are locally constant for fixed labels.
+Subtracting the first row and column from the others in any finite matrix
+leaves as interior entries
+\[
+ (D_{u_1}+D_{u_2})\cdot I(K_{v_1}+K_{v_2}),
+\]
+with $u_2,v_2$ the first labels. These are the pairings of Lemma~\ref{cut}
+for $A,IA$, since the sums are null there. Thus on $\CC_{L+1}$ both
+matrices, at $E$ and $\tau E$, have rank at most
+$\mathfrak r=2+\lceil C_A(L+2)^{2/3}\rceil$ on every finite list.
+
+The row and column existence sets are open, exchanged by $\tau$. The
+difference of distances to their complements is odd and nonzero when
+exactly one holds (a small side away from $A$ misses the row set).
+On their intersection there are no fixed points by the entry identity.
+Take a locally finite relatively closed cover there subordinate to the open
+cover by individual row witnesses, assigning one row per closed set. This
+exists by metrizability. Assign columns by translating the cover. At each
+point use the finite lists of all labels on sets containing it. Nearby
+lists are sublists and all entries on the original lists persist locally.
+Consequently the locus where these matrices and their mates have ranks
+at most $\mathfrak r$ is invariant open and contains all required points with
+both lists. Choose one pair of labels at each point of this locus,
+exchanging them at its mate.
+
+Work on singular simplices small for the preceding neighborhoods and their
+translates, further shrunk to be disjoint from their mates. The small
+complex gives the same cohomology by subdivision, also downstairs using their
+projections. For an ordered $j$-simplex upstairs take the matrix $\mathsf M$
+on the chosen vertex labels, evaluated anywhere on the simplex. All labels
+are simultaneously valid, the entries are constant, and faces delete the
+corresponding row and column. The mate matrix is $\mathbf 1+\mathsf M^t$
+with $\mathbf 1$ here denoting the all-ones matrix. Let $\mathsf U_j$ have ones
+above the diagonal, zeros below, and diagonal $0,1,0,1,\ldots$.
+The cochains $c_j'=\det(\mathsf M+\mathsf U_j)$ satisfy
+\begin{equation}\label{faces}
+ (1+\tau^*)c_0'=1,\qquad (1+\tau^*)c_j'=\delta c_{j-1}'\quad(j\ge1).
+\end{equation}
+Indeed $\mathbf 1+\mathsf U_j^t=\mathsf U_j+\mathrm{Id}$. Flip the diagonal from last to
+first. Each determinant change is the complementary principal minor, with
+exactly the alternating diagonal of $\mathsf U_{j-1}$ after deletion.
+
+For $j\ge1$ the descended $\delta c_{j-1}'$ represents $w_1^j$.
+In fact a lift under $1+\tau^*$ of an invariant cocycle representing
+$w_1^{j-1}$ differs from $e\smile\mathfrak z^{j-1}$ of Proposition~\ref{criterion}
+by an invariant cochain and a coboundary: lift the downstairs coboundary's
+primitive under $1+\tau^*$ by choosing one of each pair of simplices.
+Invariant cochains descend, proving the assertion inductively by
+\eqref{faces}. At $j=2\mathfrak r+1$ the rows of $\mathsf U_j$ agree in consecutive
+pairs, so its rank is at most $\mathfrak r+1$. Hence $c_j'=0$ by matrix size,
+giving $w_1^j=0$. Adding the first open of exponent one proves the bound.
+\end{proof}
+
+\section{The binding class}
+
+Write $T_s=\{r<s\}$, $\pi_B(z,x)=x/|x|$ near $B$ and
+$\CC'=\CC\setminus\mathcal U$ for the neighborhood of Lemma~\ref{local}.
+The page calibration gives a uniform gap away from that neighborhood.
+
+\begin{lemma}\label{flux}
+In Setting~\ref{four}, for $N_0=\nabla\theta/|\nabla\theta|$ off $B$,
+there is a continuous two-form $\Lambda$ on $M$ with
+$d\Lambda=\iota_{N_0}dV_g$ off $B$ and
+$|\Lambda-\pi_B^*\beta_0|\le Cr$ near $B$, where $\int_B\beta_0=a/2$
+for a suitable orientation. There is $\kappa_0>0$ such that every connected
+smooth closed oriented surface $\Sigma$ embedded in $P=\partial E$,
+$E\in\CC'$, satisfies
+\begin{equation}\label{gap}
+ \left|\int_{\Sigma}\Lambda\right|\le a/2-\kappa_0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The calibration is closed by minimality and $|N_0|=1$. Orienting by
+$h\,d\theta\wedge dV_q$ gives
+\[
+ \iota_{N_0}dV_g=\Omega+d\theta\wedge\sigma_0,\qquad
+ \Omega=W\,dV_q,\qquad \sigma_0=\frac{h^2}{W}\iota_{q^{-1}\alpha}dV_q.
+\]
+Thus $d\sigma_0=0$, $|\sigma_0|_q=O(r^2)$. On the ball $Q$ take primitives
+$d\beta_1=\Omega$, $d\eta_1=\sigma_0$. Make $\eta_1|_B=0$ by subtracting
+an exact form since $H^1(B;\R)=0$. Make both primitives tangential in the
+collar by subtracting the differentials of their radial contraction
+integrals from zero, cut off farther in. Thus $\beta_1=\pi_B^*\beta_0+O(r)$,
+$\beta_0=\beta_1|_B$, $\int_B\beta_0=a/2$ and $\eta_1=O(r^3)$.
+Take $\Lambda=\beta_1-d\theta\wedge\eta_1$. Stokes' formula holds across
+$B$ on smooth three-dimensional pieces: interpolate to $\pi_B^*\beta_0$
+inside $T_{2s}$, equal to it in $T_s$, with cutoff derivative at most
+$C/s$. The forms converge uniformly, the exterior derivatives stay bounded
+and $B$ has zero three-measure.
+
+We claim $\int_P|\langle N_0,\nu\rangle|\le a-2\kappa_0$ on $\CC'$.
+Otherwise pass to a weak limit of the unoriented tangent plane measures
+of a sequence with these integrals tending to $a$. This varifold is
+stationary by first variation. By \eqref{balls} it gives no mass to $B$
+(cover by $Cs^{-2}$ balls of radius $s$), and at every support point
+its lower density is at least one, by approaching with centers on the
+sequence and using slightly smaller closed balls. Since the areas equal
+$a$, all limit planes off $B$ are tangent to the pages. There the mass is
+\[
+ \Omega(x)\,d\lambda_0(\theta)
+\]
+for a positive measure on the circle: in base coordinates with $\Omega=w_0\,dx$,
+test stationarity by $w_0^{-1}\varphi(x)\psi(\theta)\partial_{x_j}$.
+The page divergence is $w_0^{-1}\partial_j\varphi\,\psi$, so the divided
+measure has zero distributional base derivatives. Use connectedness of
+$Q^\circ$. The total angular mass is two. Each support angle has atom at
+least one, since the density at an interior point of its page equals the
+atom: only angles within $Cs$ meet the small ball and each contributes
+area at most $Cs^3$ before weighting. Stationarity along $B$ balances the
+weighted unit conormals by the divergence theorem on the closed pages.
+Thus there are two pages of weight one and, since the normal disk metric
+is scalar at $B$, they are opposite.
+
+We detail smooth convergence to this multiplicity-one double without an
+index bound. The images approach its support by \eqref{balls}. If maximum
+curvatures diverge, rescale at their maxima by these curvatures in normal
+coordinates. On fixed balls the metrics approach the Euclidean metric,
+the second forms are bounded and have norm one at the origin. A patch
+through zero is a graph on a fixed tangent disk with bounded slope and
+second derivatives: the Euclidean normal varies at bounded speed in
+intrinsic distance, so radial segments in the tangent plane lift by
+projection with inverse differential bounded by two up to a fixed radius.
+Completeness gives the lifts and smooth dependence gives the graph.
+The second form formula bounds its Hessian. Write $\phi$ for the graph
+height and $\mathcal L(x',s,\xi)$ for the area density in base coordinates
+$x'$, height $s$ and slope $\xi$. Differentiating $\Div\mathcal L_\xi=\mathcal L_s$
+gives, for $f=\partial_i\phi$ and the $i$th coordinate vector $e_i$,
+\[
+ \Div\bigl(\mathcal L_{\xi\xi}Df+\mathcal L_{\xi s}f
+        +\mathcal L_{\xi x'_i}-e_i\mathcal L_s\bigr)=0,
+\]
+with all partial derivatives evaluated at $(x',\phi,D\phi)$. The density
+is the metric volume density times the dual norm of $(-\xi,1)$, so
+$\mathcal L_{\xi\xi}$ is uniformly positive for bounded slopes. Smooth
+metric bounds and the slope and Hessian bounds give uniform Lipschitz
+bounds for this matrix and the remaining flux. The interior Schauder
+estimate of Section~2, with averaging factor $\delta^{-3/2}$ on these
+three-dimensional disks, bounds $f$ in $C^{1,\beta}$ on smaller disks.
+Repeated differentiation gives all higher interior bounds and hence smooth
+subsequential convergence. For each small fixed rescaled radius the limit
+patch has area ratio at most one by
+the radial monotonicity in \eqref{balls}, comparing first with a fixed
+unscaled continuity radius about the limiting center and then sending
+that radius to zero. The Euclidean ratio is therefore identically one
+near zero. Equality forces the radial vector tangent, since the radial
+boundary flux divided by radius integrates the tangential gradient norm
+of the Euclidean distance to the origin, while the
+area derivative integrates its reciprocal. The smooth patch is planar,
+a contradiction. With bounded curvature the same unscaled patches have
+limits in the double, giving uniform tangent convergence. Normal projection
+is a covering of degree one by area convergence; the patch bounds give
+smooth convergence. Either limiting side belongs to $\DD$, a contradiction.
+
+Finally $\Sigma$ separates $P\simeq S^3$. Stokes on its two sides gives
+opposite fluxes of absolute value $|\int_{\Sigma}\Lambda|$. Their sum in
+absolute value is bounded by the claimed integral bound.
+\end{proof}
+
+For an $I$-invariant open $\mathcal W\supset B$, say that the
+\emph{binding class splits} at $E$ in $\mathcal W$ if
+\begin{equation}\label{split}
+ [B]=x_++x_-\quad\text{in }H_2(\mathcal W),\qquad
+ x_\pm\in\operatorname{im}\big(H_2(E^\pm\cap\mathcal W)\to H_2(\mathcal W)\big),
+\end{equation}
+where $E^+=E$, $E^-=E^*$. Fix a countable basis of small round balls.
+The next alternative allows an obstacle to be prescribed after the tube
+radius is fixed.
+
+\begin{lemma}\label{obstacle}
+In Setting~\ref{four} there exists $s>0$ such that for each compact
+$H_0\subset M$ with $\HH^2(H_0)=0$ there is a finite union $\mathcal W$
+of basis balls and their half-turns containing
+$\overline T_s\cup H_0\cup IH_0$, with the following properties.
+The members of $\CC'$ satisfying \eqref{split} are contained in a free
+invariant open of exponent at most one. For every other member of $\CC'$
+there is a loop on $P=\partial E$ of odd angular winding in $r>s/2$,
+at positive distance from $H_0\cup IH_0$. Its length is bounded above
+and the distance bounded below uniformly in these members for fixed obstacle
+and domain.
+\end{lemma}
+\begin{proof}
+Take $\Lambda,\beta_0,\kappa_0$ from Lemma~\ref{flux}. Let $H'=H_0\cup IH_0$.
+First take a cutoff $\varphi_s$ equal to one through
+$2s$, zero beyond $3s$, with derivative bounded by $C/s$. Since
+$|P\cap T_{3s}|\le Cs$ by the binding cover and \eqref{balls}, fix $s$
+so small that
+\[
+ \int_P|d\varphi_s|\,|\Lambda-\pi_B^*\beta_0|<\kappa_0/8
+\]
+for all these images, before specifying $H_0$. Extend $\pi_B$ invariantly
+to a neighborhood of $\overline T_{3s}\cup H'$ by
+\[
+ \Pi(z,x)=\frac{x-\lambda_1(r)c_0'}{|x-\lambda_1(r)c_0'|},
+\]
+where $\lambda_1$ is smooth, zero on a slightly larger collar and positive
+farther out. Choose $c_0'\in\R^3$ off the image of $H'\cap\{\lambda_1>0\}$
+under $x/\lambda_1$, a countable union of sets of zero two-measure by
+local Lipschitz continuity. On a smaller relatively compact neighborhood
+the error $|\Lambda-\Pi^*\beta_0|$ is bounded, now depending on $H_0$.
+Cover $H'$ by finitely many paired balls of radii $s_j$ with doubles in
+that neighborhood and $\sum s_j^2$ arbitrarily small. For paired cutoffs
+$\psi_j$ equal to one there, supported on the doubles with
+$|d\psi_j|\le C/s_j$, put
+$\Phi=1-(1-\varphi_s)\prod_j(1-\psi_j)$. By \eqref{balls} their total
+gradient cost on $P$ is at most $C\sum s_j^2$. Thus we may arrange
+\[
+ \int_P |d\Phi|\,|\Lambda-\Pi^*\beta_0|<\kappa_0/4,
+\]
+integrating only on the support. Take $\mathcal W$ as stated with closure
+in $\{\Phi>3/4\}$.
+
+For each $P$ choose by coarea a regular level in $(1/4,3/4)$ of $\Phi|_P$
+on which the integral of $|\Lambda-\Pi^*\beta_0|$ is below $\kappa_0$.
+Every component is oriented and has degree zero under $\Pi$ by \eqref{gap}.
+Since $H_2(P)=0$, Mayer--Vietoris for this cut surjects from its second
+homology onto that of the superlevel piece. Hence $\Pi_*$ vanishes on
+$H_2(P\cap\mathcal W)$, also modulo two. The two images in \eqref{split}
+intersect in classes killed by $\Pi_*$, by the collar sequence inside
+$\mathcal W$ as in Lemma~\ref{cut}. Thus all splittings have the same
+bit $\Pi_*x_+\in H_2(B)=\F$. The two bit conditions on $\SSS$ are open
+by compact cycle witnesses and exchanged by $\tau$ since $\Pi I=\Pi$
+and $\Pi_*[B]=1$. Their complements are nonempty by using a small ball
+in $\mathcal W$ as either side. The difference of distances to the
+complements gives the required nonvanishing odd scalar on the splitting
+locus in $\CC'$.
+
+If there is no splitting, take a second smooth cutoff $\Psi$ compactly
+supported in $\mathcal W$, one near $\overline T_s\cup H'$. At a regular
+level $t'\in(1/4,3/4)$ on $P$ put $D'=P\cap\{\Psi\ge t'\}$. For a regular
+value $z_0$ of $z|_P$ with $|z_0|<s/2$, the trace
+$\Gamma=P\cap\{z=z_0\}$ is nonzero in $H_1(D')$. Indeed the parallel
+binding $\{z=z_0\}$ represents $[B]$ in $\mathcal W$. Cap its two parts
+by the same filling of $\Gamma$ in $D'$ if one exists. Pushing the resulting
+cycles slightly into the respective open sides within $\mathcal W$ gives
+\eqref{split}. But $[\Gamma]$ is dual in $D'$ to the pullback by $z-z_0$
+of the relative Thom class of $0\in\R^2$, by transversality. This class
+is the connecting image of the circle generator, so by naturality the
+angular class on $\partial D'$ is nonzero modulo two: the directions of
+$z-z_0$ and $z$ there are homotopic. Thus some loop on the boundary has
+odd winding.
+
+The boundary is in the fixed compact region $1/4\le\Psi\le3/4$ away from
+$\overline T_s\cup H'$. Take a maximal intrinsic $\delta$-separated net
+on $P$ for a sufficiently small fixed $\delta$, with at most $Ca/\delta^3$
+vertices by \eqref{balls}. Subdivide the loop into arcs of diameter below
+$\delta$, replace endpoints by nearest vertices and join successive
+vertices by fixed minimizing segments of length at most $3\delta$, using
+the same edge in reverse. These replacements stay within $5\delta$ of
+the loop and preserve winding by short ambient homotopies. Split the
+closed walk at repeated vertices; some simple circuit has odd winding.
+Its length is bounded by the number of vertices times $3\delta$, with
+the required clearance for $\delta$ small.
+\end{proof}
+
+\section{A finite collection of tests}
+
+The intrinsic limit permits replacement of arcs after deleting a fixed
+exceptional set in each ball.
+
+\begin{lemma}\label{intrinsic}
+For a sequence of closed connected embedded minimal three-dimensional
+$P_i$ of area at most $a$ in the fixed $(S^4,g)$, a subsequence with its
+intrinsic distances converges in Hausdorff distance in a common compact
+metric space $Z$ to a compact geodesic space $X_0$. There is a $1$-Lipschitz
+map $p_0:Z\to M$ restricting to the inclusions. For any sufficiently small
+ball $U=B_{X_0}(x,R)$ there is a compact $\mathcal E_U\subset M$ of zero two-measure
+such that for every compact $H_0\subset M$ of zero two-measure, points of
+$B_{X_0}(x,R/4)\setminus p_0^{-1}(\mathcal E_U\cup H_0)$ in the same component of
+$U\setminus p_0^{-1}\mathcal E_U$ can be joined by finitely many geodesic segments
+in $U\setminus p_0^{-1}(\mathcal E_U\cup H_0)$.
+\end{lemma}
+\begin{proof}
+By \eqref{balls}, intrinsic nets of mesh $s$ have uniformly bounded minimal
+cardinality, and connectedness bounds diameter using one fixed mesh.
+Extract on nested maximal separated nets at dyadic scales so cardinalities
+stabilize at each level and labeled distances and ambient positions converge.
+Complete the limiting labels modulo distance zero to obtain $X_0$, compact
+by the limiting nets, with a $1$-Lipschitz position map. Matching labels
+through a sufficiently slowly increasing level and pairing points within
+the respective meshes of matched labels gives correspondences onto both
+spaces with distance distortion and position error at most $\eps_i\downarrow0$,
+$\eps_i>0$. Give the disjoint union the chain metric with a link of cost
+$\eps_i$ between each matched pair in $P_i,X_0$. Excursions via another
+space cannot shorten internal distances by the distortion bound. This
+gives the compact $Z$ and $p_0$ asserted, and limits of midpoints give
+midpoints in $X_0$, hence geodesics by dyadic subdivision.
+
+Pass to a weak limit $\mu_0$ of volume measures on $Z$, supported on $X_0$.
+By \eqref{balls}, using smaller closed balls for the lower bound and open
+balls for the upper,
+\begin{equation}\label{limitmass}
+ \mu_0(B_{X_0}(z',s))\ge cs^3,\qquad
+ \mu_0(p_0^{-1}B_M(x_*,s))\le Cs^3.
+\end{equation}
+In particular inverse images of ambient sets of zero two-measure are null.
+For any compact such set $H_0$ let $\mathcal G$ be a component of
+$U\setminus p_0^{-1}H_0$ meeting the quarter ball at $z'$. It is open by
+local path connectedness. We claim $\mu_0(\mathcal G)\ge c'R^3$ independently
+of $H_0$.
+
+Write $V_1(t)=\mu_0(\mathcal G\cap B_{X_0}(z',t))$ and choose $z_i'\in P_i$
+converging to $z'$. For continuity radii $0<t<t+u'<R/2$ for the full
+measure about $z'$, take intrinsic cutoffs on $P_i$ one up to $t$ about
+$z_i'$, linear down to zero at $t+u'$. Cover $H_0$ by finitely many
+ambient balls with $\sum s_j^2<\eps$ and take on $Z$ the pullback $\psi$
+of a product of cutoffs zero on these balls and one outside their doubles,
+with individual derivatives bounded by $C/s_j$. The gradient cost on $P_i$
+is at most $C\eps$. In the closed $2R/3$-ball about $z'$ in $X_0$ outside
+the inverse images of the open covering balls, the part in $\mathcal G$ and its
+complement are disjoint compact sets, since this portion lies in
+$U\setminus p_0^{-1}H_0$. Choose a Lipschitz function on $Z$ equal to one
+and zero on respective neighborhoods of these parts. For fixed cover and
+large $i$ it is locally constant wherever the product of the intrinsic
+cutoff and $\psi$ is nonzero, by compactness.
+
+Multiply these three factors to test $\Delta_{P_i}(d_{z_i'}^2/2)\ge
+3-C(t+u')^2$ on the working ball, using ambient distance. The cutoff
+$\psi$ costs at most $C(t+u')\eps$. First let $i\to\infty$; integrals on
+moving balls converge by the continuity radii, with the fixed two factors
+restricting to $\one_{\mathcal G}\psi$ there. Then let $\eps\to0$, since the
+omitted mass is bounded by $C\sum s_j^3$ by \eqref{limitmass}. This gives
+\[
+ (3-C(t+u')^2)V_1(t)\le(t+u')\frac{V_1(t+u')-V_1(t)}{u'}.
+\]
+As in \eqref{balls}, $e^{Ct^2}V_1(t)/t^3$ is nondecreasing after increasing
+$C$. Start inside the open component with \eqref{limitmass} and integrate
+out to $R/2$, proving the claim.
+
+The number of components meeting the quarter ball is thus bounded by
+$a/(c'R^3)$. Choose a compact deletion $\mathcal E_U$ of zero two-measure attaining
+the largest possible number. Further deleting $H_0$ cannot decrease it:
+each counted component still meets the quarter ball by \eqref{limitmass}.
+It cannot increase it either, by maximality applied to $\mathcal E_U\cup H_0$.
+Thus all surviving points of each such component in the quarter ball are
+in one new component. In an open connected subset of a geodesic space
+reachability by finite geodesic concatenations is both open and closed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~B]
+Compactness is Lemma~\ref{compact}. Fix $\mathcal U$ as in
+Lemma~\ref{local} and $s$ as in Lemma~\ref{obstacle}. Use the splitting
+tests \eqref{split} for every domain furnished by that lemma as the
+obstacle varies. There are at most countably many domains; the splitting
+condition itself does not involve the projection. Also take every test
+of Setting~\ref{separated} for finite unions $A$ of basis balls, one per
+eligible class. These too are countable, since loops in an open set are
+homotopic there to short-edge polygons with vertices in a countable dense
+set.
+
+Suppose no finite collection covers $\CC'$. By enumeration choose
+$E_i\in\CC'$ eventually avoiding every fixed test. Apply
+Lemma~\ref{intrinsic} to $P_i=\partial E_i$. Cover the compact set
+$\{r\circ p_0\ge s/2\}$ in $X_0$ by finitely many quarter balls of the
+lemma, with outer balls $U_h$ so small that each projects into an ambient
+ball disjoint from its half-turn with angles in one open semicircle. Take
+$H_0=\bigcup_h\mathcal E_{U_h}$. Lemma~\ref{obstacle} gives a domain already in
+the list. Since its splitting test eventually fails, there are uniformly
+bounded length odd loops on $P_i$ in $r>s/2$ uniformly away from
+$H_0\cup IH_0$. Parametrize at constant speed and pass to a uniform limit
+$\alpha_0$ in $Z$. Its image lies in the covered set, avoids
+$p_0^{-1}H_0$, and $p_0\alpha_0$ has odd winding by uniform convergence.
+
+Subdivide the loop so that each subarc lies in one quarter ball, hence in
+one component of its outer ball minus the prescribed inverse image of
+$\mathcal E_{U_h}$. Move each vertex in a small ball contained in both incident
+quarter balls and components, avoiding $p_0^{-1}H_0$, so that no two
+projected vertices are half-turns of one another. This is possible
+successively by \eqref{limitmass}, since each fiber is null. Join old to
+new vertices by short geodesics in those balls. Replace subarcs successively
+between the new endpoints by finite geodesic concatenations in the
+corresponding outer balls. In Lemma~\ref{intrinsic} take as additional
+deletion the half-turns of all new projected vertices and of the projected
+arcs already constructed. This compact set has zero two-measure; the
+endpoints avoid it because earlier arcs avoided the turns of all new
+vertices. No arc meets its own turn in projection by the ball choice.
+The resulting loop $\alpha_1$ has projected image $K_1$ disjoint from
+$IK_1$. Winding is unchanged: on each outer ball use a single angle
+branch to compare the two increments with the vertex connectors, which
+cancel in the sum.
+
+The Lipschitz loop $p_0\alpha_1$ bounds a continuous disk missing $IK_1$.
+Indeed take a stereographic chart containing both curves and cone to a
+generic point. Bad cone vertices lie in the image of
+$(x',y',t')\mapsto x'+t'(y'-x')$ for $x'\in K_1$, $y'\in IK_1$,
+$t'\ge1$ in this chart, a countable union of Lipschitz images of bounded
+three-dimensional sets. Now choose a finite union $A$ of basis balls
+containing $K_1$ with closure missing $B\cup I\overline A$ and with
+$I\overline A$ missing the disk. Smoothly approximate the disk uniformly
+in the chart so that it still misses $I\overline A$ and its boundary is
+homotopic to $p_0\alpha_1$ in $A$. This gives one listed separated loop
+test, without a simplicity assumption on the limiting loop.
+
+There are loops on $P_i$ converging uniformly to $\alpha_1$ in $Z$:
+approximate its values on partitions of mesh tending to zero using
+Hausdorff convergence and interpolate by intrinsic minimizing segments.
+The segment lengths tend uniformly to zero since the realizations are
+isometric. Their projections are eventually homotopic to $p_0\alpha_1$
+in $A$ by short ambient interpolation. Push each loop slightly into its
+own side $E_i$ in a collar, preserving its class in $A$. This gives a row
+for that fixed test, a contradiction.
+
+Fix a finite covering collection before choosing $L$. By
+Lemmas~\ref{matrix} and~\ref{obstacle}, $\CC'\cap\CC_{L+1}$ is contained
+in an invariant free open of exponent at most $C(1+(L+2)^{2/3})$ with
+fixed $C$. Add $\mathcal U$ to obtain a neighborhood of $\CC_{L+1}$.
+Below area $a$ its contribution lies in $\{\mathfrak m\ne0\}$ by
+Lemma~\ref{local}, of exponent at most $d_0$. Choose $L$ at least the
+index of a double with $d_0+C(1+(L+2)^{2/3})\le L$. Proposition~\ref{criterion}
+proves the assertion.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{Sharp} B.~Sharp, \emph{Compactness of minimal hypersurfaces with bounded
+index}, arXiv:1501.02703v1 (2015).
+\end{thebibliography}
+\end{document}

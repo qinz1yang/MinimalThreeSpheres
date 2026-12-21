@@ -1,0 +1,907 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{theoremA}{Theorem A}
+\theoremstyle{definition}
+\newtheorem{setting}[theorem]{Setting}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\title{CMC limits and spherical repair at bounded index in the four-sphere}
+\author{}
+\date{}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\section{Hyperspheres of bounded index}
+
+An embedded hypersphere in $S^4$ is a smooth embedded copy of the standard
+$S^3$, counted by image. We impose no condition on the diffeomorphism types
+of its complementary domains. We abbreviate constant mean curvature by CMC.
+For a hypersurface $P_i$ in $(S^4,g_i)$ let
+$d_i$ be induced length distance, $V_i$ induced three-volume,
+$a_i=V_i(P_i)$ and $D_i(p,r)=B_{d_i}(p,r)$.
+
+\begin{theoremA}
+Let $g_i\to g$ smoothly on $S^4$. Let $P_i$ be smooth connected closed
+embedded hypersurfaces of constant mean curvature $c_i\to0$ in $g_i$,
+with uniformly bounded volume-preserving index. Choose the normals so that
+$c_i\ge0$, and let $I$ be a nonnegative integer bounding the full indices.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item If $\Ric_g>0$, then $\sup_i a_i<\infty$. In particular, if the
+$P_i$ are hyperspheres, $(S^4,g)$ contains an embedded minimal hypersphere.
+For hyperspheres the same existence conclusion holds for arbitrary $g$
+if $\liminf_i a_i<\infty$.
+For arbitrary $g$, the measures $c_i\,dV_i$ have bounded mass and every
+weak limit is absolutely continuous with respect to ambient volume.
+\item If the $P_i$ are minimal, there are $b<\infty$ and $r_*>0$,
+depending only on $I$ and the compact family of metrics, such that
+\begin{equation}\label{eq:ball}
+ V_i(D_i(p,r))\le b r^3\qquad(p\in P_i,\ 0<r\le r_*).
+\end{equation}
+\item If the $P_i$ are minimal hyperspheres, there are a subsequence,
+a Hausdorff limit $L$ of the $P_i$ and a set $Y\subset L$ of at most $I$
+points with the following property. Given disjoint open neighborhoods
+of the points of $Y$, after further extraction there are nonempty finite
+disjoint unions $\Sigma_i$ of embedded hyperspheres agreeing with $P_i$
+outside these neighborhoods. They converge to $L$ in Hausdorff distance
+and have the same limiting graphs as $P_i$ off $Y$. For every integer
+$k\ge0$, in the metric $g$,
+\[
+ \sup_i\sup_{\Sigma_i}|\nabla^k A|<\infty,\qquad
+ \lim_{i\to\infty}\sup_{\Sigma_i}|\nabla^k H|=0.
+\]
+If $(S^4,g)$ has no embedded minimal hypersphere, the least area of a
+component of $\Sigma_i$ tends to infinity.
+\end{enumerate}
+\end{theoremA}
+
+For a unit normal $\nu$ we use $A=\langle\nabla\nu,\cdot\rangle$ on
+tangent vectors and $H=\operatorname{div}_P\nu$. A connected closed
+embedded hypersurface in $S^4$ separates and is two-sided: otherwise
+there is a loop with just one transverse crossing, impossible by spanning
+the loop by a transverse disk. The same argument gives two-sidedness for
+relatively closed embedded hypersurfaces in a punctured four-ball.
+For $P=\partial E$ use the outward normal. The full index on an open
+subset of $P$ is the negative index on compactly supported smooth tests of
+\begin{equation}\label{eq:form}
+ Q(u,u)=\int_P \bigl(|\nabla u|^2-(|A|^2+\Ric(\nu,\nu))u^2\bigr)\dd V.
+\end{equation}
+Stability means full index zero. The volume-preserving index restricts
+to $\int_P u\dd V=0$, so the full index exceeds it by at most one.
+Subscripts $i$ indicate the data on $P_i$ in $g_i$.
+
+Write $B_r(p)$ for an ambient ball in the metric in use. Varifolds are
+measures on the bundle of unoriented three-planes, with weak convergence
+on this fixed bundle; $\|W\|$ denotes the weight of $W$ and $|P_i|$ uses
+$dV_i$. We do not assume rectifiability of limits of $|P_i|/a_i$.
+Hausdorff convergence uses $g$.
+In a region of local curvature bounds the \emph{limiting graphs} are the
+germs of smooth subsequential limits of sheets on fixed coordinate disks,
+without repetitions. We take the collections simultaneously, so that
+further subsequences have the same collections. Constants denoted by $C$
+may change and depend only on the indicated bounds, the compact smooth
+family of ambient metrics and, in local assertions, the chosen interior
+domains. Put $\omega=4\pi/3$.
+
+\section{Local convergence and stability}\label{sec:local}
+
+For a smooth closed hypersurface with $|H|\le h$ in a closed four-manifold,
+put $\Phi(r)=V(P\cap B_r(p))$ for a fixed center $p$. On uniform small normal balls,
+\begin{equation}\label{eq:radial}
+ e^{Cr^2/2+hr}r^{-3}\Phi(r)\quad\text{is nondecreasing}.
+\end{equation}
+Indeed the gradient of half the squared distance has tangential divergence
+at least $3-Cr^2$ in $B_r(p)$. Radial cutoffs in the first variation give
+$(3-Cr^2-hr)\Phi(r)\le r\Phi'(r)$ at regular radii, and the singular part of
+$d\Phi$ is nonnegative. The cutoff argument gives the same inequality of
+measures for stationary varifolds with $h=0$. The center need not lie in
+the support. Thus for bounded $h$, $\Phi(r)\le C V(P)r^3$ and at points of
+$P$ we have $\Phi(r)\ge C^{-1}r^3$ by density one.
+
+\subsection*{Graph disks}
+With bounded second form, a sheet about each point is a graph of bounded
+slope over a tangent disk of uniform radius in interior coordinates.
+Indeed the Euclidean normal changes by at most $C$ times intrinsic length.
+Lift straight radii by projection, keeping its inverse differential of
+norm at most two; completeness up to the boundary of the larger chart
+gives the lifts. The graph contains a uniform intrinsic ball by uniqueness
+of short path lifts. Its second derivatives are bounded by the second form
+formula. For bounded constant $H$, interior Schauder estimates for the graph
+equation and differentiation give all higher bounds on smaller disks.
+These conclusions hold also on bounded balls in normal coordinates under
+enlargements of the metric, with the corresponding scaled bounds.
+
+For embedded sheets under these bounds, tangent planes at points approaching
+each other approach each other as unoriented planes. Otherwise two limiting
+disks intersect transversely, as would the approximating disks. Thus in a
+small box at a surface point all sheets meeting a smaller box extend over
+one horizontal disk with slope less than $1/4$, after choosing the axis
+normal at the point. Indeed one first lifts to the central fiber, then
+over the disk, choosing the inner box small compared with the disk and
+the disk small compared with the available margin. Graphs meeting on a
+connected common base agree there by embeddedness. The distinct graphs
+are strictly ordered and finite in number for each closed hypersurface,
+by transversality on a compact central segment.
+
+When the constant $H$ tends to zero, simultaneous limiting disks are disjoint or
+coincide locally, by ordering and the strong maximum principle for minimal
+graphs. To take simultaneous limits, first take a Hausdorff limit of the
+images. At each of a countable collection of centers covering it by inner
+boxes, fix a limiting tangent plane by extraction. Use the graphs through
+a closed central segment long enough to cover the inner box, with room
+to extend past the closed base disk. The finite sets of graphs lie in a
+compact subset of $C^\infty$ on that disk. Take Hausdorff limits of these
+sets diagonally on a countable exhaustion. Restriction to inner boxes
+gives the stated collections of germs, without multiplicities.
+
+With bounded local area the number of sheets in each box is uniformly
+bounded, since each graph has a fixed positive lower area bound. Isolate
+each distinct limiting graph in a smaller cylinder over a connected
+projection disk, with top and bottom disjoint from the limiting support.
+For large $i$ projection in this cylinder is a proper local diffeomorphism
+by the height margins and the slope bound. On a countable cover by such
+cylinders pass to a further diagonal subsequence so that each sheet count
+is eventually constant and the graphs in height order converge smoothly
+on compact subdisks, retaining repetitions in the limits. At any point of
+the limiting disk in an overlap, take a short normal segment centered
+there inside both cylinders. For large $i$ it meets each sheet of either
+description exactly once by smooth transverse convergence. Both counts
+therefore equal the number of intersections with the same segment. This
+gives locally constant integral multiplicities on the embedded limit.
+The same arguments apply to portions with no frontier in the boxes.
+
+The following pointed convergence uses intrinsic rather than ambient
+packing.
+
+\begin{lemma}\label{lem:pointed}
+Let $(P_i,p_i)$ be connected closed two-sided CMC hypersurfaces in
+smoothly converging metrics on a closed four-manifold, possibly with
+lengths multiplied by factors tending to infinity. Suppose the mean
+curvatures in the metrics in use tend to zero. Suppose that for every
+$R,\delta>0$ the $\delta$-separated subsets of $D_i(p_i,R)$ have uniformly
+bounded cardinality. A subsequence has a proper pointed geodesic limit
+$(X,p)$ with a $1$-Lipschitz position map $F$ to the limiting ambient
+manifold, $\R^4$ in the enlarged case. On the open set of local uniform
+curvature bounds, $X$ is smooth with its induced length element and $F$
+is a two-sided minimal immersion. Compactly supported tests there can be
+transplanted with convergence of their mutual index forms.
+\end{lemma}
+
+\begin{proof}
+Take finite nets of dyadic mesh on balls of integer radius. Pass to limits
+of the counts, mutual distances and positions of their labeled points,
+including $p_i$, using scaled ambient normal coordinates in the enlarged
+case. Identify zero distances and complete. The net bounds give compact
+closed balls: nets on a larger ball cover all labels in a smaller one at
+the given mesh. Every bounded sequence of points has a converging
+subsequence by successive approximation by net points, and every point
+of $X$ has representatives by a diagonal choice. Distances of representatives
+converge to the corresponding distances in $X$. Taking limits on rational
+times of minimizing segments gives minimizing segments. Positions extend
+by the distance inequality to $F$.
+
+At a point with representatives having uniformly bounded curvature on
+some fixed intrinsic neighborhood, use the graph disks just described.
+Take a countable cover by smaller such disks and extract smooth limits of
+the parametrizations and chosen normals. Include rational disk coordinates
+among the distance labels by further extraction. The limiting charts are
+locally bi-Lipschitz by projection and short lifts; they contain open
+balls by representing nearby points and taking limits of their projected
+coordinates. For sufficiently close points distances are determined in
+the larger chart, since leaving it costs a fixed length. Thus the metric
+is locally the induced one. At a common point of two charts the two lifts
+have distance tending to zero, hence lie on the same approximating patch
+by the intrinsic ball inclusion. Transitions are smooth limits of
+reprojections. In particular the normals agree on overlaps.
+
+Split each test by a partition on finitely many smaller disks and use
+the same chart functions on the approximants, extended by zero. Pairwise
+integrals converge by the transitions on compact overlaps: cover the
+intersection of the two compact supports by finitely many smaller overlap
+charts and localize there. The remaining disjoint compact parts stay
+apart, since a coincidence would give limiting points at zero distance.
+This applies to volume, gradient and potential terms in \eqref{eq:form}.
+\end{proof}
+
+The curvature estimate requires no local area bound.
+
+\begin{lemma}\label{lem:stable}
+In a compact smooth family of metrics on a closed four-manifold, let $P$
+be a smooth closed two-sided CMC hypersurface with $|H|\le h$. There are
+$r_0>0$ and $C$ depending only on the family and $h$ such that stability
+in the intrinsic ball of radius $r\le r_0$ about $p$ implies
+$r|A|(p)\le C$. The same holds for stability in $P\cap B_r(p)$.
+\end{lemma}
+
+\begin{proof}
+If the estimate fails, use the intrinsic point-picking argument of
+\cite[\S~5, proof of Theorems~2 and~3, p.~19]{CL}. Maximize
+$|A|(q)(r-d(p,q))$ in successive intrinsic balls where the product
+at the center diverges. With $\kappa_i=|A|(q_i)$
+at the maxima, multiplication of lengths by $\kappa_i\to\infty$ gives
+stable intrinsic balls of radii $\kappa_i(r_i-d_i(p_i,q_i))/2\to\infty$
+with $|A|\le2$ and $|A|(q_i)=1$ in the new units. The ambient metrics
+here may vary in a compact smooth family, so the rescaled metrics in
+normal coordinates converge smoothly on bounded sets to the Euclidean
+metric. The rescaled constant mean curvatures are bounded in absolute
+value by $h/\kappa_i\to0$.
+
+The graph disks give the packing hypothesis of Lemma~\ref{lem:pointed}.
+Indeed for some fixed small $s>0$ every ball of radius $4s$ in a fixed
+bounded region lies in a uniformly bi-Lipschitz chart for large $i$.
+A maximal $s$-separated net has bounded degree when vertices less than
+$3s$ apart are joined. Subdividing minimizing paths in steps of length
+$s/2$ bounds the number of vertices in each bounded ball by using the
+net on a slightly larger ball. Refine in the charts for smaller meshes.
+Thus Lemma~\ref{lem:pointed} gives a complete connected two-sided minimal
+immersion in $\R^4$ without an area bound. Each compactly supported test
+transplants into the stable balls for large $i$, so the limit is stable.
+It is flat by \cite[Theorem~1 and (1)]{CL},
+contrary to curvature one at the origin. An intrinsic ball lies in the
+corresponding ambient ball.
+\end{proof}
+
+For a sequence as in Lemma~\ref{lem:stable} of full index at most $I$,
+pass diagonally on a countable basis of ambient balls so each is eventually
+stable or eventually unstable. At most $I$ points have every basis
+neighborhood eventually unstable, by disjoint negative tests. On compact
+sets off these points Lemma~\ref{lem:stable} gives uniform curvature bounds.
+
+\section{Area and the index form}
+
+Only gaps on the inside of a boundary give the required sign in the
+mean curvature equation.
+
+\begin{proposition}\label{prop:area}
+Let $P=\partial E$ be a smooth closed embedded boundary of constant
+outward mean curvature $0<c\le h$ in a compact smooth family of metrics
+on a closed four-manifold. In an ambient ball $B_r$ of stability,
+$r\le r_0$, one has $c V(P\cap B_{r/2})\le Cr^2$. If $\ind P\le I$,
+then $c V(P)\le C(I)$, with the other dependencies as in
+Lemma~\ref{lem:stable}. For such a sequence with $c_i\to0$ and $g_i\to g$,
+every weak limit of $c_i\,dV_i$ is absolutely continuous with respect to
+$g$-volume.
+\end{proposition}
+
+\begin{proof}
+Scale the ball to radius one. Lemma~\ref{lem:stable} bounds curvature in
+the three-quarter ball. Use the graph boxes of Section~\ref{sec:local} about points of
+the half-ball, with uniform sizes in these units. A bounded number suffice
+by ambient packing. For consecutive graphs $u_-<u_+$ bounding an interval
+inside $E$ on the central fiber, the upward mean curvatures are $-rc$ and
+$rc$, respectively. Subtract the graph equations by linearization along
+the segment between them. On a fixed disk $|x|<s$ their difference
+$w=u_+-u_-$ satisfies
+\[
+ -a^{jk}\partial_{jk}w+\ell^j\partial_j w+\ell^0w=2rc
+\]
+with uniform ellipticity and bounded coefficients by the graph estimates.
+Replace $\ell^0$ by a positive upper bound. The left side is now at least
+$2rc$, whereas on $\eta rc(s^2-|x|^2)$ it is at most $2rc$ for a uniform
+small $\eta>0$. Comparison gives $w(0)\ge\eta rcs^2$. Crossings switch
+sides, so at least one of every two successive gaps has this lower bound.
+There are at most $C(1+(rc)^{-1})$ graphs, each of bounded area.
+Scaling back proves the local assertion.
+
+If the global bound failed, take a sequence with $c_i a_i\to\infty$
+and converging metrics. Off the finite exceptional set from Section~\ref{sec:local},
+a finite cover bounds the weighted area of each fixed compact subset.
+At each exceptional point take $r$ fixed so small that the doubled balls
+are disjoint and \eqref{eq:radial} gives $\Phi_i(r)\le\Phi_i(2r)/2$. The
+annuli in the varying metrics lie in a common compact set away from the
+exceptional points for large $i$. Their weighted areas bound those of the
+inner balls, a contradiction.
+
+For a weak limit with $c_i\to0$, \eqref{eq:radial} now excludes atoms.
+Off the finite set use the same comparison on every fiber of a smaller
+box at a fixed scale, with the base disk recentered at that fiber. An
+interval of length $l$ meets at most $2+Cl/c_i$ sheets. Integrating over
+the projection of a ball of radius $t$ in this box gives
+\[
+ c_i V_i(P_i\cap B_t)\le C(c_i t^3+t^4).
+\]
+The box sizes and constants are locally uniform, taking a nearby surface
+point as center whenever needed. Passage to open balls in the limit and
+a covering by coordinate cubes give local domination by ambient volume.
+\end{proof}
+
+The next estimate keeps the second form in the index form even at points
+of curvature concentration.
+
+\begin{proposition}\label{prop:escape}
+Let $g_i\to g$ smoothly on a closed four-manifold $M$ and let
+$P_i=\partial E_i$ be smooth closed embedded boundaries of constant outward
+mean curvature $c_i\ge0$ tending to zero. If $\ind P_i\le I$ and
+$a_i\to\infty$, then for every $f\in C^\infty(M)$,
+\begin{equation}\label{eq:escape}
+ \liminf_i a_i^{-1}Q_i(f|_{P_i},f|_{P_i})\ge0.
+\end{equation}
+Every weak limit $W$ of $|P_i|/a_i$ is a stationary probability varifold
+for $g$ and satisfies
+\begin{equation}\label{eq:probability}
+ \int \bigl(|\nabla_T f|^2-\Ric_g(n_T,n_T)f^2\bigr)\dd W(x,T)\ge0,
+\end{equation}
+where $n_T$ is either unit normal to $T$.
+\end{proposition}
+
+\begin{proof}
+Pass to a subsequence realizing the lower limit in \eqref{eq:escape},
+and then to the extraction of Section~\ref{sec:local} with exceptional set $Y$. First
+consider tests supported in the interior of a compact set $K\subset M\setminus Y$.
+Use the curvature bounds on a slightly larger compact neighborhood.
+
+\smallskip\noindent\emph{First return.}
+At $p\in P_i$ follow the inward unit normal geodesic. Write $w_i(p)$ for
+the first positive time it meets $P_i$ again, or $\infty$ if there is no
+return before a fixed small normal coordinate radius. For some uniform
+$\delta_0>0$, $\min(w_i,2\delta_0)$ is continuous on $P_i\cap K$,
+$w_i$ is smooth where less than $3\delta_0$, and
+\begin{equation}\label{eq:gap}
+ \sup_{P_i\cap K\cap\{w_i<2\delta\}} |\nabla w_i|=o_{\delta\downarrow0}(1),
+ \qquad V_i(K\cap P_i\cap\{w_i\ge\delta\})\le C(K,\delta)
+\end{equation}
+uniformly for large $i$ and $0<\delta<\delta_0$.
+
+Indeed, the angle between tangent planes tends uniformly to zero with
+the distance of their basepoints. Short returns are transverse. The
+normal coordinates on a single graph patch have uniformly bounded
+derivatives and inverse differentials for short heights. The implicit
+function theorem gives the returning graph and the gradient estimate,
+since the differential of the normal map at height zero identifies the
+horizontal space with the starting tangent plane. For each fixed $i$
+the embedded normal tube and compactness of the intervening segment away
+from its endpoints prevent a shorter return from appearing nearby. The
+same argument by taking limits of short returns gives the asserted
+continuity at the truncation.
+
+For the area estimate use the smaller boxes of Section~\ref{sec:local}. On a vertical
+fiber, a point with $w_i\ge\delta$ has a gap of length at least
+$\delta/4$ in the vertical direction of its inward normal, in a slightly
+larger box. In fact choose the coordinates orthonormal at the box center
+and the boxes so small that up to time $\delta_0$ the geodesic has vertical
+speed of absolute value at least $3/4$ and horizontal speed at most one.
+Any sheet on that side at vertical distance less than $\delta/4$ extends
+over the projected path with slope at most $1/4$. The geodesic must cross
+it before time $\delta$. The gaps counted in either one direction are
+disjoint. Fiber integration and a finite cover give \eqref{eq:gap}.
+
+\smallskip\noindent\emph{Comparison of quadratic forms.}
+Use inward normal coordinates $(p,t)$ on each patch, with parallel metric
+$\gamma_t$ and volume factor $J(p,t)$ relative to $dV_i\,dt$. For a graph $u$
+take the density
+\[
+ J(p,u)\sqrt{1+|du|_{\gamma_u}^2}+c_i\int_0^u J(p,t)\dd t.
+\]
+Its Euler derivative per unit base area is $(H(u)+c_i)J(p,u)$, where
+the graph normal points toward increasing $t$: the normal speed factor
+cancels the square root. At zero this vanishes and the Hessian is $Q_i$,
+since $J(0)=1$, $J'(0)=-c_i$ and
+$J''(0)=c_i^2-|A_i|^2-\Ric_{g_i}(\nu_i,\nu_i)$ by normal variation.
+At the first return the normal pointing toward increasing $t$ is outward,
+so $H(w_i)=c_i$.
+
+On the small-return locus average the Hessians at $u=\tau w_i$ for
+$0\le\tau\le1$, writing $Q_i^*$ for the result and $D$ for its positive
+leading coefficient. For a smooth test $\phi$ compactly supported there,
+the fundamental theorem of calculus and expansion of the gradient terms
+give
+\begin{align*}
+ Q_i^*(w_i,\phi^2/w_i)&=2c_i\int J(p,w_i)\phi^2/w_i\dd V_i\ge0,\\
+ Q_i^*(\phi,\phi)-Q_i^*(w_i,\phi^2/w_i)
+ &=\int w_i^2D\bigl(d(\phi/w_i),d(\phi/w_i)\bigr)\dd V_i\ge0.
+\end{align*}
+The Hessian coefficients depend only on the height and first derivatives
+of the graph and smooth ambient data in the patch. Thus on $w_i<2\delta$,
+by \eqref{eq:gap},
+\[
+ Q_i(\phi,\phi)\ge-o_{\delta\downarrow0}(1)\int (|\nabla\phi|^2+\phi^2)\dd V_i.
+\]
+Apply this to $\phi=f\chi(w_i/\delta)$ extended by zero, with $\chi$ smooth,
+one through $1$ and zero from $3/2$ on. At fixed $\delta$ all omitted
+and transition terms have bounded unnormalized integrals by
+\eqref{eq:gap} and the curvature bound. Divide by $a_i$, let $i\to\infty$
+and then $\delta\downarrow0$. This gives the lower bound on this
+subsequence for every test away from $Y$.
+
+\smallskip\noindent\emph{Cutoffs at $Y$.}
+Put $\mu_i=dV_i/a_i$, $\lambda_i=|A_i|^2\mu_i$. In fixed metric balls,
+for all sufficiently small $r$,
+\begin{equation}\label{eq:potential}
+ \mu_i(B_r)\le Cr^3,\qquad \lambda_i(B_r)\le C(1+I)r.
+\end{equation}
+The first bound follows from \eqref{eq:radial}. For a ball of radius $s$
+stable on its double, a cutoff in \eqref{eq:form} bounds its
+$\lambda_i$-mass by $C(s^{-2}+1)\mu_i(B_{2s})\le Cs$. Start with $B_r$.
+At each scale estimate all balls stable on their doubles. From the
+remaining doubles choose a maximal disjoint subfamily, of size at most
+$I$. Balls of radius $5s$ at the chosen centers cover all the remaining
+balls. Each is covered by a bounded number of balls of radius $s/2$.
+Thus at each subsequent scale there are at most $CI$ balls. Sum the
+geometric series; for fixed $i$ the remainder tends to zero by smoothness
+and the first bound. This proves \eqref{eq:potential}.
+
+Cut $f$ off on $r$-balls at $Y$ with transition on the doubled balls
+and derivative bounded by $C/r$. By \eqref{eq:potential} the change of
+the normalized form is $O_f(r)$ uniformly in $i$. Apply the preceding
+lower bound for each fixed cutoff and let $r\downarrow0$. This proves
+\eqref{eq:escape} on the original sequence. Dropping the second form
+term gives \eqref{eq:probability} by weak convergence. Stationarity follows
+by dividing first variation by $a_i$: the resulting bound for a field
+$U$ is $c_i\|U\|_{g_i,\infty}$, and tangential divergences converge
+uniformly on the plane bundle.
+\end{proof}
+
+\section{The minimal limit}
+
+We use the same local removal statement for the image of an intrinsic ball.
+
+\begin{lemma}\label{lem:remove}
+Let $W$ be a stationary integral three-varifold of locally finite mass in
+a smooth four-dimensional normal ball about $y\in\spt\|W\|$. Suppose its
+support off $y$ is smooth, embedded and stable for compactly supported
+tests there. Then the support is smooth near $y$.
+\end{lemma}
+
+\begin{proof}
+The punctured support is two-sided. Its multiplicities are locally
+constant by stationarity. We may use unit multiplicity: the mass bound
+$\|W\|(B_r(y))\le Cr^3$ from \eqref{eq:radial} gives stationarity across
+$y$ also for the unweighted support by a radial cutoff. Stability for
+ambient variations extends across $y$ as well. Cut the velocity off in
+$B_r(y)$ with gradient cost at most $Cr^{-2}\|W\|(B_{2r}(y))=O(r)$.
+For pointwise exponential variations the second derivative of the
+tangential Jacobian is bounded by $C(|U|^2+|\nabla U|^2)$ for velocity
+$U$, by differentiating the induced metric. Hence the cutoff error tends
+to zero, and stationarity makes the acceleration immaterial.
+
+To apply the complete ambient formulation, cut at a smaller regular
+radius on the punctured support. Choose collar coordinates in which the
+support is a product: extend a field tangent to the support with radial
+derivative one to such a transverse field in the collar and integrate it.
+Interpolate the metric to a product near the cut and double the ball and
+the support. The doubled regular part is embedded and orientable. Any
+nonzero mean curvature is confined to a compact smooth part away from
+both centers. There multiply the metric by $e^{2u}$, taking $u=-tH/3$
+near that part in signed distance $t$, with a tubular cutoff and $H$
+extended constantly along normals. The new mean curvature on the support
+is $H+3\partial_tu=0$. This gives a stationary integral varifold on a
+closed manifold, unchanged and stable in a smaller normal ball at $y$.
+In that ball the area is finite and the singular set has zero
+$\mathcal H^1$ measure. Schoen--Simon regularity in
+\cite[Theorem~2.1]{Sharp} with $n=3$ and $\alpha=0$ removes the point.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A~\textup{(i)}]
+Proposition~\ref{prop:area} applies to the positive $c_i$; zero terms
+contribute nothing. An unbounded area sequence has a subsequence with
+$a_i\to\infty$ and a probability limit as in Proposition~\ref{prop:escape}.
+Thus absence of a stationary probability satisfying \eqref{eq:probability}
+suffices for the area bound. If $\Ric_g>0$, the constant test $1$ excludes
+such a probability.
+
+Now suppose $P_i$ are hyperspheres and take a bounded-area subsequence.
+Pass to a weak limit $W$ of $|P_i|$. The first variation gives stationarity
+for $g$. By \eqref{eq:radial} the limit is nonzero and nonatomic, and
+$P_i$ converge in Hausdorff distance to $N=\spt\|W\|$: a point staying
+away from $N$ would carry a fixed positive mass in a ball disjoint from
+$N$. In particular $N$ is connected. Off the finite set $Y$ of Section~\ref{sec:local}
+the graphical convergence with bounded area gives smooth embedded minimal
+support with integral weights. Thus $W$ is integral everywhere.
+
+Near each point of $Y\cap N$ the punctured support is stable in some ball.
+Otherwise, as in \cite[proof of Theorem~2.3, Claim~2, p.~8]{Sharp},
+choose $I+1$ negative tests on disjoint annuli by shrinking inside the
+preceding supports. For the CMC approximants we lift scalar tests to all
+sheets by local normal projection rather than restrict ambient variations.
+Take each test on a single component of the punctured support in its
+annulus. By smooth graphical convergence the form on its lift converges
+to the limiting form multiplied by the positive constant sheet count
+on that component. This contradicts the index bound. Lemma~\ref{lem:remove} gives
+a smooth closed embedded minimal $N$.
+
+Move any smooth loop of $N$ off $Y$ by transversality. For large $i$ all
+of $P_i$ lies in a signed normal tube of $N$, and near the loop projection
+is locally a union of graphs. The highest sheet gives a closed lift since
+height orders agree on overlaps. A contraction of the lift in $P_i$
+projects to a contraction in $N$. Thus $N$ is simply connected, hence diffeomorphic
+to $S^3$ by \cite[Remark~1.4]{P}.
+\end{proof}
+
+\section{Separation in intrinsic limits}
+
+For a closed minimal $P_i$ the intrinsic ratios
+\[
+ v_i(q,r)=\frac{V_i(D_i(q,r))}{\omega r^3}
+\]
+are continuous in $(q,r)$ for $r>0$, since each distance sphere is
+contained in the exponential image of a tangent sphere. They satisfy
+$v_i(q,r)\ge e^{-Cr^2/2}$ at uniform small radii. Indeed test minimality
+with the ambient gradient used in \eqref{eq:radial}, cut off linearly
+between intrinsic distances $r$ and $r+t$. Its length is at most $r+t$
+there. For fixed $i,q$ put $\Psi(r)=V_i(D_i(q,r))$. Then
+\[
+ (3-C(r+t)^2)\Psi(r)\le (r+t)\frac{\Psi(r+t)-\Psi(r)}t.
+\]
+The Lipschitz cutoff is allowed by approximation. Coarea for intrinsic
+distance, whose gradient has norm one almost everywhere, gives absolute
+continuity. Integrate from density one at zero. The same lower bound
+persists under enlargement.
+
+\begin{setting}\label{set:ratio}
+Let $P_i$ be smooth connected closed embedded minimal hypersurfaces in
+$(S^4,g_i)$, $g_i\to g$ smoothly, with $\ind P_i\le I$. Work in the
+original metrics or multiply lengths by factors tending to infinity,
+using $d_i,V_i,v_i$ in the resulting units. Suppose that for some
+$r_1>0$ and $\Lambda<\infty$,
+\begin{equation}\label{eq:trial}
+ v_i(q,r)\le\Lambda\qquad(q\in P_i,\ 0<r\le r_1).
+\end{equation}
+Fix $p_i\in P_i$. Let $j\le I$ be a nonnegative integer such that for
+each fixed $R<\infty$ the index on $D_i(p_i,R)$ is at most $j$ for all
+sufficiently large $i$.
+\end{setting}
+
+The points to be separated are points of the intrinsic limit, not of the
+ambient manifold.
+
+\begin{proposition}\label{prop:separate}
+In Setting~\ref{set:ratio} a subsequence has a pointed limit $(X,p,F)$
+as in Lemma~\ref{lem:pointed}, smooth off a set $Z$ of at most $j$ points.
+Each $z\in Z$ has representatives of diverging curvature. A neighborhood
+of $z$ consists of $k_z<\infty$ smooth three-disks identified only at
+their centers, with the induced length metric locally. The disks map to
+the same embedded minimal disk near $F(z)$. Separating the centers gives
+complete two-sided minimal immersions, of total index at most $j$.
+
+Write $V_X$ for volume on $X\setminus Z$, extended by zero on $Z$, and
+$D_X$ for intrinsic balls. For $q_i\to q$ in this convergence and $R>0$,
+\begin{equation}\label{eq:volume}
+ \begin{aligned}
+ V_X(D_X(q,R))&\le\liminf_i V_i(D_i(q_i,R))\\
+ &\le\limsup_i V_i(D_i(q_i,R))\le V_X(\overline{D_X(q,R)}).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The two volume bounds give uniform packing on small balls by disjoint
+half-balls. The net argument of Lemma~\ref{lem:stable} extends this to
+bounded balls, so Lemma~\ref{lem:pointed} applies. In the enlarged case
+$X$ is unbounded. Otherwise minimizing segments give bounded diameters
+in the enlarged units, and the original closed minimal hypersurfaces
+would lie in shrinking normal balls, contrary to positive tangential
+divergence of the radial field.
+
+Choose, on subsequences, convergent sequences of points of diverging
+curvature at distinct limit points until no such further choice is
+possible. Each forces instability on every fixed small intrinsic ball
+about its representatives by Lemma~\ref{lem:stable}, also in enlarged
+units. Thus there are at most $j$ choices, giving $Z$. By maximality the
+local bounds in Lemma~\ref{lem:pointed} hold off $Z$. Transplanting a
+basis of any compactly supported negative space bounds the index there
+by $j$.
+
+Volumes converge in the smooth charts. For the first inequality of
+\eqref{eq:volume} exhaust the regular open ball by compact sets, using
+partitions in smaller charts. In particular regular volume in a limit
+ball of radius $r<r_1$ is at most $\Lambda\omega r^3$. For the last
+inequality take any relatively compact open neighborhood of the closed
+ball. Outside $\eps$-balls at $Z$, cover the remaining compact part of
+the closed ball by finitely many smooth charts in this neighborhood.
+Use a partition with sum one near that part and at most one elsewhere,
+transplanted in the charts. Its sum on the corresponding interior
+regions converges uniformly to one by convergence of transitions.
+Any points of the approximating balls not so covered must be within
+$2\eps$ of representatives of $Z$ for large $i$, by pointed compactness.
+These latter regions cost at most $j\Lambda\omega(2\eps)^3$ for small
+$\eps$. Shrink the neighborhood to the closed ball and let $\eps\downarrow0$.
+
+\smallskip\noindent\emph{The image at a point of $Z$.}
+Choose $z\in Z$. The regular part is stable in a small punctured ball at
+$z$, since otherwise disjoint negative tests accumulate there. Write
+$y=F(z)$. Choose a smaller closed intrinsic ball about $z$ containing
+no other point of $Z$, whose frontier misses $F^{-1}(y)$. This is possible
+since the regular preimages are discrete and hence countable. Restrict
+the image varifold of the punctured ball to an ambient normal ball about
+$y$ missing the image of the frontier.
+
+This varifold has finite mass, has no atom at $y$, and contains $y$ in
+its support by paths from $z$ to nearby regular points. Away from $y$ the
+map is proper over compact subsets of the ambient ball. Thus there are
+only finitely many local disks near each image point. They cannot cross:
+the corresponding approximating patches are embedded, and ordered
+minimal limits agree at a contact. The support is smooth there with
+locally constant integral weights. Its stability follows by pulling tests
+back to the punctured intrinsic ball, first on each component of the
+support. Stationarity extends over $y$: cut off the pulled back field
+near $z$ in intrinsic radii $\eps,2\eps$, with error bounded by
+$C\eps^{-1}\Lambda\omega(2\eps)^3$. Indeed distance to $z$ is locally
+Lipschitz with gradient bounded by one on the regular part. The image
+varifold is integral, so Lemma~\ref{lem:remove} gives a smooth embedded
+disk through $y$ on restriction to a smaller ball.
+
+\smallskip\noindent\emph{The preimages of the disk.}
+Over the punctured disk we have a proper local diffeomorphism, hence a
+finite covering. The punctured three-disk is simply connected. Each copy
+therefore completes at its inner end to a point of $X$, since punctured
+subdisks of decreasing radius have diameter tending to zero in their
+induced length metrics. Keep the copies completing to $z$. They fill a
+punctured neighborhood of $z$: the other finitely many copies stay away
+from $z$ near their centers, and every regular preimage of $y$ itself has
+such a punctured copy. A short minimizing path from $z$ stays in this
+neighborhood and uses just one copy after leaving $z$. Hence distances
+to $z$ there are the radial distances on the smooth disks, and short paths
+between different copies must go through $z$.
+
+After separation a Cauchy sequence projects to a Cauchy sequence in $X$.
+Near a split center it eventually stays on one local branch, since changing
+branches in the separated space requires leaving a fixed neighborhood.
+This proves completeness. Normals extend over the disks. Cutting tests
+off at the finitely many new centers costs $O(\eps)$ in squared gradient,
+so the sum of the indices remains at most $j$. Connectedness of $X$ bounds
+the number of components by $1+\sum_{z\in Z} k_z$.
+\end{proof}
+
+\section{Intrinsic volume}
+
+For a complete connected two-sided minimal immersion of a three-manifold into $\R^4$ of
+finite index $m$, the volume in the inverse image of any closed ambient
+ball of radius $R$ is at most
+\begin{equation}\label{eq:ends}
+ 6(m+1)\omega R^3.
+\end{equation}
+Indeed \cite[Corollary~7 and the following display, p.~3]{CL} gives
+finitely many ends regular at infinity and this normalized upper bound
+at infinity. The graphical ends give properness. Translation does not
+change the bound at infinity; Euclidean monotonicity and passage from
+larger open balls give \eqref{eq:ends}.
+
+We bound the number of disks independently of $\Lambda$ in \eqref{eq:trial}.
+Define integers $\beta_0=1$ and
+\[
+ \beta_m=6(m+1+m\beta_{m-1})\qquad(m\ge1).
+\]
+
+\begin{lemma}\label{lem:number}
+In Setting~\ref{set:ratio}, let $z\in Z$ be as in
+Proposition~\ref{prop:separate} and $z_i\to z$. Pass to a subsequence
+so the indices of $D_i(z_i,2^{-l})$ are eventually constant for each
+integer $l\ge1$. If $m$ is the limit of these constants as $l\to\infty$,
+then $1\le m\le j$ and $k_z\le\beta_m$.
+\end{lemma}
+
+\begin{proof}
+The constants stabilize by monotonicity. The curvature divergence at
+representatives of $z$ and Lemma~\ref{lem:stable} give $m\ge1$. Choose
+$d>0$ so small that the index on $D_i(z_i,4d)$ is eventually $m$ and
+there is no other point of $Z$ within $4d$ of $z$. Among balls with
+center in $D_i(z_i,d)$ and index $m$ choose $D_i(q_i,\rho_i)$ of radius
+less than twice the infimum of such radii. The infimum is positive for
+each fixed $i$ by small-ball stability on a smooth compact hypersurface:
+the Dirichlet Poincar\'e inequality in small coordinate charts absorbs
+the bounded potential. The same holds uniformly on the regions of smooth
+convergence. Thus $\rho_i\to0$ by the definition of $m$, and $q_i\to z$.
+In $D_i(z_i,4d)$ every test supported outside the closed chosen ball has
+nonnegative form, since that ball already carries index $m$.
+
+Enlarge lengths by $1/\rho_i$ at $q_i$. The bound \eqref{eq:trial}
+persists, and every fixed bounded ball eventually lies in the region of
+index $m$. Apply Proposition~\ref{prop:separate} with $j=m$ in the new
+units. At every exceptional point of this limit the corresponding limiting
+index is at most $m-1$: a ball of radius less than $1/2$ with center at
+bounded distance cannot carry index $m$, by the infimum defining $\rho_i$.
+
+Induct on $m$. For $m=1$ there are no new exceptional points. In general,
+after the finite further diagonal extractions the induction hypothesis
+bounds the number of complete components by $1+m\beta_{m-1}$. Their
+indices sum to at most $m$. Since $F$ is distance-nonincreasing, the
+closed intrinsic ball of radius $R$ at the new basepoint has regular
+volume at most $\beta_m\omega R^3$ by \eqref{eq:ends}. Using
+\eqref{eq:volume} successively at integer radii gives $R_i\to\infty$
+so slowly that in the preceding units
+\[
+ R_i\rho_i\to0,\qquad \limsup_i v_i(q_i,R_i\rho_i)\le\beta_m.
+\]
+On the other hand, in the limit at $z$ small distance spheres have zero
+volume and the density is $k_z$, by the disk description. Apply
+\eqref{eq:volume} first at fixed small radii and then let them decrease.
+There exist $s_i\downarrow0$ with $s_i>R_i\rho_i$ and
+$v_i(q_i,s_i)\to k_z$.
+
+For any $R_i\rho_i\le t_i\le s_i$ enlarge lengths instead by $1/t_i$
+at $q_i$. On each bounded region a positive distance from the new
+basepoint the approximants are eventually stable, since
+$\rho_i/t_i\to0$. Thus in Proposition~\ref{prop:separate} only the
+basepoint can be exceptional. All separated components are stable,
+including at the preimages of the basepoint by the same point cutoffs,
+whether or not it is exceptional. By \cite[Theorem~1]{CL} they are
+planes. A complete local isometry to a plane is a covering and hence
+one-to-one on each component. Connectedness gives one plane or finitely
+many planes joined only at the basepoint. Their unit spheres have zero
+three-volume. By \eqref{eq:volume}, $v_i(q_i,t_i)$ consequently has a
+subsequence converging to an integer. If $k_z>\beta_m$, continuity in
+radius would give intermediate values $\beta_m+1/2$ for all large $i$.
+This proves the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A~\textup{(ii)}]
+Fix $\Lambda>6(I+1+I\beta_I)$. If the bound $v_i\le\Lambda$ fails at
+arbitrarily small radii, take a sequence of first radii $u_i\to0$ at
+which $\max_q v_i(q,u_i)=\Lambda$, attained at $p_i$. Such first radii
+exist by continuity and convergence to density one uniformly in $q$ on
+each fixed smooth compact hypersurface. After enlargement by $1/u_i$,
+Setting~\ref{set:ratio} holds with $r_1=1$ and $j=I$. By
+Proposition~\ref{prop:separate} and Lemma~\ref{lem:number} there are at
+most $1+I\beta_I$ complete components after separation. Applying
+\eqref{eq:ends} to them and \eqref{eq:volume} to the closed unit ball
+gives $\Lambda\omega\le6(I+1+I\beta_I)\omega$, a contradiction.
+The argument applies to any sequence from the compact family by taking
+converging metrics, giving a uniform $r_*$ in \eqref{eq:ball} with
+$b=\Lambda\omega$.
+\end{proof}
+
+\section{Spherical repair}
+
+\begin{proof}[Proof of Theorem A~\textup{(iii)}]
+Take a Hausdorff limit $L$ of the minimal hyperspheres $P_i$. Choose a
+maximal list, allowing subsequences, of marked points $p_i^a$ with
+$|A_i|(p_i^a)\to\infty$, pairwise intrinsic distances bounded away from
+zero and ambient limits $y^a$. There are at most $I$ marks, by applying
+Lemma~\ref{lem:stable} on disjoint intrinsic balls of a fixed small
+radius. Stop when no further mark can be added even along a subsequence.
+Put $Y=\{y^a\}$. Distinct marks may have the same image limit. By
+maximality curvature is uniformly bounded on compact sets off $Y$.
+Take simultaneous limiting graphs there as in Section~\ref{sec:local}. If $Y$ is
+empty take $\Sigma_i=P_i$.
+
+\smallskip\noindent\emph{Isolation of the marked portions.}
+At each mark apply Proposition~\ref{prop:separate} in the original
+metrics, using \eqref{eq:ball}. The basepoint belongs to $Z$ by curvature
+divergence. In the limiting disks at this point the ambient distance to
+$y^a$ is at least half the intrinsic distance to the center for sufficiently
+small intrinsic distances, since the derivative at the center is an
+isometry. Fix $d>0$ with $2d<r_*$ so small that this description holds
+through $2d$ at each mark and the $D_i(p_i^a,2d)$ are disjoint. The
+intrinsic distance spheres of radius $d$ thus stay at ambient distance
+at least $d/3$ from $y^a$ for large $i$, by pointed compactness.
+
+Fix $y\in Y$ and work inside its prescribed neighborhood, disjoint from
+the others. In a sufficiently small ambient ball at $y$ call the portions
+in $D_i(p_i^a,d)$ with $y^a=y$ the \emph{selected portions}. They have no
+frontier on $P_i$ inside this ball. They converge locally in Hausdorff
+distance to the corresponding disks: every sequence in the closed
+intrinsic balls has a convergent subsequence, and every point of the
+limiting open balls has representatives. The distance estimate on the
+limiting annuli keeps the outer parts away from a smaller box. The
+remainder has uniformly bounded curvature in a fixed neighborhood of $y$.
+Otherwise points of diverging curvature tending to $y$ outside the selected
+portions would supply another mark.
+
+All the limiting disks through $y$ agree near $y$. Indeed off $y$ they
+belong to the simultaneous collection. A transverse intersection at $y$
+would persist off $y$. For tangent disks write them over a common base.
+The coincidence set off the center is both open and closed in the punctured
+disk, by local ordering and minimal contact. If empty, the disks are
+ordered there and contact at the center gives equality. Denote the common
+disk by $S$. The same comparison applies to every limiting remainder disk
+through $y$, since the remainder has no frontier in the ball and its
+graphs can be extracted simultaneously there.
+
+\smallskip\noindent\emph{Choice of the graphs to replace.}
+Choose fixed coordinates $(x,t)$ about $y$ with $S=\{t=0\}$ and horizontal
+base of dimension three. All remainder tangent planes approaching $y$
+approach the horizontal plane, by the preceding comparison. First choose
+a box with small remainder slopes and room for a larger graph disk about
+each point of a smaller box. Then choose $r>0$ sufficiently small that
+every remainder sheet entering a fixed central height interval over
+$|x|\le2r$ extends over $|x|\le3r$ inside the box, with room at both
+boundaries. This follows by lifting to the center and back, with the
+horizontal radius small compared with the vertical margin. Keep all
+these graphs in an ordered list. Its length is finite for each $i$ but
+need not be bounded.
+
+On the same box the selected portions have heights tending uniformly to
+zero, with no exit through the top or bottom. Over $r\le |x|\le3r$ they
+are a nonempty list of full graphs tending smoothly to zero. In fact,
+on a slightly larger annulus curvature is bounded, the sole limiting disk
+of these portions is $S$, and projection is a proper local diffeomorphism
+by the frontier and height margins. Ordering splits this covering. The
+number of selected graphs is bounded by \eqref{eq:ball} on the finitely
+many marked balls, since each graph has a fixed positive area on the
+annulus.
+
+Each limit of the listed remainder graphs either agrees with $S$ or
+misses it on the interior disk, by comparison off $y$ and at $y$.
+Consequently for fixed $\delta>0$, graphs $u$ with $|u(0)|>\delta$ stay
+a uniform positive distance from zero with their original sign on
+$|x|\le2r$ for large $i$. Otherwise a smooth limit would touch $S$ but
+differ at the center. Let $\delta_i\downarrow0$ sufficiently slowly that
+this separation holds with lower bound $\sigma_i\downarrow0$ greater than
+twice the largest absolute selected height over $|x|\le2r$. Indeed for
+successive fixed thresholds first decrease the separation bounds if
+needed and use each threshold only after the selected heights are smaller
+than half its bound. Add to the selected annular graphs all listed remainder
+graphs with $|u(0)|\le\delta_i$. These added graphs tend uniformly to zero
+in each smooth norm on $|x|\le2r$ by compactness and contact. By ordering
+they lie between the excluded lower and upper graphs wherever present.
+
+\smallskip\noindent\emph{Filling and topology.}
+Order the combined list over the annulus and assign strictly increasing
+constants in $(-\sigma_i/2,\sigma_i/2)$ to its entries. For an entry $u$ with
+constant $s$ use
+\[
+ \zeta(|x|)u(x)+(1-\zeta(|x|))s\qquad(r\le|x|\le2r),
+\]
+where the same smooth $0\le\zeta\le1$ is zero near $r$ and one near $2r$.
+Use the constant inside. Discard the selected portions inside the cut
+$|x|=2r$ and the interiors of the added graphs there, and attach these
+graph balls. Both endpoints of the interpolation have the prescribed
+strict order and lie between the untouched lower and upper graphs. The
+fillings stay inside the central height interval for large $i$, so they
+also miss every unlisted sheet. They match smoothly at the cut. Do this
+in the disjoint boxes at all points of $Y$.
+
+The cuts on $P_i$ are disjoint embedded two-spheres. There is no other
+frontier of the discarded parts, so whole components of the cut manifold
+are retained, including the outer collars of the cut graphs. Each cut
+sphere separates $S^3$ by the transverse disk argument. Van Kampen along
+the separating spheres expresses the original fundamental group as the
+free product of those of the pieces. Thus each piece is simply connected,
+and attaching three-balls preserves simple connectivity. By
+\cite[Remark~1.4]{P} every resulting closed component is diffeomorphic
+to $S^3$.
+
+\smallskip\noindent\emph{Convergence.}
+All new disks converge smoothly to $S$, uniformly over the entries for
+each fixed derivative order, since $r$ is fixed. The unchanged sheets
+near the centers are in the bounded-curvature remainder, and away from
+the centers there are uniform interior estimates. Thus all derivatives
+of $A$ are uniformly bounded. On the new parts $H$ and all its derivatives
+tend to zero by minimality of $S$ in $g$. On the old parts the same
+follows from minimality in $g_i$, smooth metric convergence and the
+uniform graph bounds. On every fixed annulus $0<r'\le|x|\le2r$ the
+original selected sheets extend as ordered graphs for large $i$, by the
+same projection argument. Thus on this annulus the original and new lists
+match in order, with differences tending smoothly to zero. All altered
+parts approach $S$, which is represented on both sides of the replacement,
+including at the center. This proves both assertions on the limits.
+
+Finally suppose some sequence of components has bounded area. The graph
+disks have uniform size and all derivative bounds. The bounded-area
+graph argument of Section~\ref{sec:local} gives, after extraction, a connected smooth
+closed embedded minimal image in $g$: the limits are minimal by the
+mean curvature estimate and contact gives local equality. The image is
+two-sided. For large $i$ projection in its normal tube is a finite
+covering on the chosen component. Ordering by signed height splits the
+covering; connectedness gives one sheet. Thus the image is an embedded
+minimal hypersphere.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{CL}
+O.~Chodosh and C.~Li, \emph{Stable minimal hypersurfaces in $\mathbf{R}^4$},
+arXiv:2108.11462v3 (2023).
+
+\bibitem{P}
+G.~Perelman, \emph{Finite extinction time for the solutions to the Ricci
+flow on certain three-manifolds}, arXiv:math/0307245v1 (2003).
+
+\bibitem{Sharp}
+B.~Sharp, \emph{Compactness of minimal hypersurfaces with bounded index},
+arXiv:1501.02703v1 (2015).
+
+\end{thebibliography}
+\end{document}

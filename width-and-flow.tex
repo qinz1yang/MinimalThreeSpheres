@@ -1,0 +1,939 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{setting}[lemma]{Setting}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\spheres}{\mathcal S}
+\newcommand{\poly}{\mathcal P}
+\newcommand{\family}{\mathcal K}
+\newcommand{\surv}{\mathcal I}
+\title{Spherical width and surviving levels of mean curvature flow on the four-sphere}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\section{Spherical width and surviving levels}
+
+Write $S^j$ for the smooth sphere and $\sph^j$ for the round unit sphere.
+Metrics and immersions are smooth; metrics carry the $C^\infty$ topology.
+We count embedded hypersurfaces by image and write $|\Sigma|_g$ for
+three-area, counted on the domain for immersions.
+Let $\spheres$ be the space of embedded $S^3$ in $S^4$, with the smooth
+topology of normal graphs and no restriction on the isotopy class. Set
+\[
+ \mathcal A(g)=\inf\{|\Sigma|_g:\Sigma\in\spheres,\ \Sigma\text{ minimal}\}.
+\]
+Use the standard realization $S^4\subset\R^5$, put $z=x_5$ and let
+$\Lambda_l=\{z=l\}$. Define the \emph{spherical width}
+\begin{equation}\label{eq:width}
+ W(g)=\inf_{\Psi\in\Diff_0(S^4)}\ \max_{-1\le l\le1}|\Psi(\Lambda_l)|_g,
+\end{equation}
+where $\Diff_0$ denotes diffeomorphisms isotopic to the identity. Let $W_*(g)$
+be the infimum of $\sup_{0<\iota<1}|\partial E_\iota|_g$ over paths from the empty
+set to $S^4$, continuous in volume of symmetric difference, with smoothly
+bounded regions $E_\iota$ and $\partial E_\iota\in\spheres$ for $0<\iota<1$.
+Thus $W_*\le W$. Write $[\Sigma]$ for the multiplicity-one varifold;
+convergence is weak convergence of measures on the unoriented plane bundle.
+
+Let $X$ be a nonempty compact space and $Z\subset X$ closed. For relative
+data ($Z\ne\varnothing$) we require $X$ to be a metric space. For a family
+$\Phi=(\Sigma_x)_{x\in X}$ put
+\begin{equation}\label{eq:relative}
+ B_g(\Phi,Z)=\sup_{x\in Z}|\Sigma_x|_g,\qquad
+ L_g(\Phi,Z)=\inf_{\Psi}\sup_{x\in X}|\Psi_{x,1}(\Sigma_x)|_g.
+\end{equation}
+Here $B_g(\Phi,\varnothing)=0$. The infimum is over continuous families
+of smooth ambient isotopies starting at $\id$, equal to $\id$ on $Z$ at
+all times. Families in $\spheres$ are continuous in the smooth topology.
+Let $\poly_d$ consist of the regular zero sets on $S^4$ of restrictions of
+real polynomials on $\R^5$ of degree at most $d$. For families in $\poly_d$
+we need only continuity of area in the metric used in \eqref{eq:relative}.
+Point and empty degenerations of area zero are allowed. If continuity of
+the images is imposed, the topology is taken to make the action of ambient
+diffeomorphisms continuous.
+
+Let $F_\tau^g(E)$ denote the level set flow of a closed set, taken to be
+the biggest weak set flow of Hershkovits--White
+\cite[Theorem~19 and Definition~20]{HW}. The \emph{surviving heights} are
+\[
+ \surv(g)=\{l\in[-1,1]:F_\tau^g(\Lambda_l)\ne\varnothing
+                      \text{ for every }0\le\tau<\infty\}.
+\]
+Closed embedded hypersurfaces in $S^4$ are two-sided. For a two-sided
+minimal hypersurface with unit normal $\nu$ and second
+fundamental form $\mathrm{II}$, strict stability means that
+\[
+ Q(\xi)=\int_\Sigma\bigl(|\nabla\xi|^2-
+ (|\mathrm{II}|^2+\Ric_g(\nu,\nu))\xi^2\bigr)\,d\mu_g>0
+ \quad(0\ne\xi\in C^\infty(\Sigma)).
+\]
+Put $Y=\sph^1\times\sph^2$ and $A=|Y|=8\pi^2$.
+
+\begin{theoremA}
+There are constants $c>0$, $D_0>1$ and metrics $g_D$ on $S^4$ for
+$D\ge D_0$ satisfying \textup{(i)--(iii)}.
+\begin{enumerate}[label=(\roman*),font=\normalfont,leftmargin=*]
+\item Each $g_D$ has positive sectional curvature, volume at most $AD$,
+a totally geodesic $S^3$ and an embedded minimal $N_D\cong S^1\times S^2$ with
+\[
+ 0<W_*(g_D)=W(g_D)=|N_D|_{g_D}<A.
+\]
+There is a minimizing sequence $(\Psi_j)$ in \eqref{eq:width} such that
+for every sequence $l_j\in[-1,1]$ with
+$|\Psi_j(\Lambda_{l_j})|_{g_D}\to W(g_D)$, the varifolds
+$[\Psi_j(\Lambda_{l_j})]$ converge to $[N_D]$.
+
+\item There is a neighborhood $\mathcal U_D$ of $g_D$ among all smooth
+metrics such that every $b\in\mathcal U_D$ has positive sectional curvature,
+$W(b)\le 2A$, and
+\[
+ |P|_b\ge cD
+\]
+for every closed connected minimal hypersurface immersion $P\to(S^4,b)$
+with $H^1(P;\R)=0$, in particular for finite fundamental group.
+Both $\mathcal A(g_D)/W(g_D)$ and
+$\mathcal A(g_D)/\Vol_{g_D}(S^4)^{3/4}$ tend to infinity.
+
+\item For each integer $d\ge1$ there is $C_d$ independent of $D$ and for
+each $D$ a single smooth ambient isotopy $\Psi_\iota$ from $\id$ such that,
+writing $a_D=|\cdot|_{g_D}$,
+\begin{equation}\label{eq:cost}
+ a_D(\Psi_1\Sigma)\le C_d,\qquad
+ a_D(\Psi_\iota\Sigma)\le a_D(\Sigma)+C_d
+ \quad(\Sigma\in\poly_d,\ 0\le\iota\le1).
+\end{equation}
+For families in $\poly_d$, $0\le L_{g_D}(\Phi,Z)-B_{g_D}(\Phi,Z)\le C_d$.
+For families in a fixed compact set $\family\subset\spheres$,
+\begin{equation}\label{eq:compact}
+ L_{g_D}(\Phi,\varnothing)\le C_{\family},\qquad
+ 0\le L_{g_D}(\Phi,Z)-B_{g_D}(\Phi,Z)=o(D),
+\end{equation}
+uniformly in $X,Z,\Phi$. The first of these bounds holds for every
+nonempty compact parameter space $X$, without a metrizability assumption.
+The two bounds for $L_{g_D}(\Phi,\varnothing)$
+hold for $b\in\mathcal U_D$ with twice the constants. Thus for any fixed
+finite list of compact smooth families these widths are below the area of
+every immersed minimal $S^3$ throughout $\mathcal U_D$ for large $D$.
+
+\item There is another metric $g$ on $S^4$ with
+$\inf\surv(g)=-1/2$, $\sup\surv(g)=1/2$. An open interval about $0$ lies
+in $\surv(g)$. For every height in this interval the level set flow of the
+latitude converges in Hausdorff distance to the same strictly stable minimal
+$N\cong S^1\times S^2$. In an open band about $N$ the only nonempty closed
+embedded minimal hypersurface is $N$.
+\end{enumerate}
+\end{theoremA}
+
+Unnamed constants $C$ may change from line to line. They depend only on
+the fixed coordinate charts and the fixed data indicated in each estimate.
+
+\section{Spherical approximation of product leaves}
+
+\begin{setting}\label{set:join}
+Write
+\[
+ (a,v)=(\cos\varphi\,u,\sin\varphi\,y)\in\R^2\oplus\R^3,
+ \qquad (u,y)\in Y,\quad 0\le\varphi\le\pi/2.
+\]
+Thus $r=|v|=\sin\varphi$ and $z=v_3$. For an increasing affine coordinate
+$t$ in $\varphi$ consider smooth metrics on $S^4$ of the form
+\begin{equation}\label{eq:join}
+ dt^2+h(t)^2g_{\sph^1}+f(t)^2g_{\sph^2},\qquad
+ \rho(t)=h(t)f(t)^2.
+\end{equation}
+The factors are positive in the interior, with $f$ collapsing at the left
+end and $h$ at the right. Denote the leaf at $t$ by $Y_t$ and write
+$\bar\rho(r)=\rho(t)$, so $|Y_t|_g=A\bar\rho(r)$.
+\end{setting}
+
+The following heights approximate $r^2$ away from one polar direction.
+
+\begin{lemma}\label{lem:height}
+In Setting~\ref{set:join}, let $0<\eps<1$ and put
+\begin{equation}\label{eq:height}
+ q=(r^2+\eps^2)^{1/2},\qquad w=q-z,\qquad
+ H_\eps=q^2\frac{w^4}{w^4+16\eps^4}.
+\end{equation}
+The increasing affine normalization $\widehat H_\eps$ to $[-1,1]$ satisfies
+$\widehat H_\eps\circ\Psi=-z$ for some $\Psi\in\Diff_0(S^4)$.
+\end{lemma}
+
+\begin{proof}
+At fixed $r$, the derivative in $z$ is negative. For $0<r<1$ only
+$z=\pm r$ need be considered. On $z=-r$ both factors increase with positive
+derivative. On $z=r$, $w\le\eps$, $w'=-w/q$ and
+\[
+ \frac{d}{dr}\log H_\eps
+ =\frac1q\left(\frac{2r}{q}-\frac4{1+(w/(2\eps))^4}\right)<0.
+\]
+At $v=0$ the $v_3$ derivative is negative. At $r=1$ only the two poles
+are critical. In coordinates $(a,y)$ there, $r=\sqrt{1-|a|^2}$, so the
+$a$ block of the Hessian at a pole is minus the radial derivative times
+the identity. The angular block has the same definite sign, and the mixed
+block vanishes.
+
+Linear interpolation $\widehat H_{\eps,\iota}$ from $-z$ to $\widehat H_\eps$ preserves
+these signs and fixes the critical points and values. Solve
+$d\widehat H_{\eps,\iota}(V_\iota)=-\partial_\iota\widehat H_{\eps,\iota}$.
+Near each pole the components of $d\widehat H_{\eps,\iota}$ in a fixed
+chart are local coordinates centered at zero, smoothly in $\iota$.
+The right hand side vanishes there, hence is a smooth linear combination
+of these components by integration along rays. Patch the solutions by a
+partition of unity and integrate $V_\iota$.
+\end{proof}
+
+The area estimate is uniform in the level, including levels tending to the
+ends of the range.
+
+\begin{lemma}\label{lem:limit}
+For any fixed metric of Setting~\ref{set:join}, suppose $\eps_j\downarrow0$
+and $\lambda_j\to\lambda$ are interior values of $H_{\eps_j}$.
+Then $0\le\lambda\le1$ and
+\[
+ |\{H_{\eps_j}=\lambda_j\}|_g\longrightarrow A\bar\rho(\sqrt\lambda).
+\]
+For $0<\lambda<1$ the varifolds converge to the multiplicity-one leaf
+$r=\sqrt\lambda$.
+\end{lemma}
+
+\begin{proof}
+Write $\eps=\eps_j$. We have $0<H_\eps\le r^2+\eps^2$. The open profile
+of $H_\eps=\lambda_j$ for $-1<y_3<1$ is the graph
+\[
+ y_3(r)=\frac{q-2\eps(\lambda_j/(q^2-\lambda_j))^{1/4}}{r}.
+\]
+Its domain is a terminal interval in $(0,1)$ by the two polar
+monotonicities. The omitted orbits have zero three-area. The two orbit
+circles have radii $h$ and $f\sqrt{1-y_3^2}$, so the area divided by $4\pi^2$ is
+\begin{equation}\label{eq:profile}
+ \int hf\sqrt{1-y_3^2+f^2(\partial_t y_3)^2}\,dt
+ \le\int hf\sqrt{1-y_3^2}\,dt+\int\bar\rho(r)\,|dy_3|.
+\end{equation}
+For fixed $r^2<\lambda$ the profile is eventually absent, and for fixed
+$r^2>\lambda$ any present profile has $y_3\to1$. Thus the first term on the
+right tends to zero by dominated convergence.
+
+Each $y_3\in(-1,1)$ occurs at most twelve times. Indeed multiply
+$(q^2-\lambda_j)(q-ry_3)^4-16\eps^4\lambda_j$ by its conjugate under $q\mapsto-q$.
+The result is a polynomial in $r$ of degree twelve with leading coefficient
+$(1-y_3^2)^4$. By the one-dimensional area formula, the contributions to the
+last integral in \eqref{eq:profile} from $r<\eta$ and $y_3>1-\eta$ are at most
+\[
+ 24\sup_{[0,\eta]}\bar\rho,\qquad 12\eta\max\bar\rho,
+\]
+respectively. For fixed $0<\eta<1/2$, on the remaining set $w\ge\eta^2$
+and $\partial_rw=r/q-y_3>0$ for small $\eps$. For each fixed $y_3$ there
+is at most one root there, and $H_\eps\to r^2$ uniformly there. All such roots
+approach $\sqrt\lambda$ uniformly when present. Taking the upper limit and
+then letting $\eta\downarrow0$ gives the area upper bound $A\bar\rho(\sqrt\lambda)$.
+
+At either endpoint this is zero. Otherwise on $y_3\le1-\eta$ the equation
+converges smoothly near $r=\sqrt\lambda$ to $r^2=\lambda$ with nonzero radial
+derivative. There is a graph over this whole portion of the leaf converging
+smoothly, also at the south pole. Every subsequential varifold limit thus
+dominates the leaf off its north circle, which is null for three-area.
+The mass bound gives equality. Weak compactness on the compact plane bundle
+gives both conclusions.
+\end{proof}
+
+\section{The width of a long band}
+
+We bisect product volume rather than Riemannian volume.
+
+\begin{lemma}\label{lem:band}
+There is $L_0$ depending only on $Y$ with the following property. Suppose a
+closed four-manifold contains a band $(-L,L)\times Y$, $L\ge L_0$, with
+metric \eqref{eq:join} in the coordinate $s$, where $0<h,f\le1$ and
+\begin{equation}\label{eq:pinch}
+ \rho(s)\ge \rho_0\left(1-\frac{s^2}{8L^2}\right),\qquad \rho_0=\rho(0).
+\end{equation}
+If a smoothly bounded region $E$ satisfies
+\[
+ \int_Y\int_{-L}^L\mathbf 1_E(s,\omega)\,ds\,d\mu(\omega)=LA,
+\]
+where $\mu$ is product area on $Y$, then the part $\Gamma$ of its boundary in
+the open band has area at least $\rho_0 A$. Equality forces $\Gamma=\{0\}\times Y$.
+\end{lemma}
+
+\begin{proof}
+Use the product metric $ds^2+g_Y$ for the area element $d\sigma$ and outer
+unit normal $(\nu_s,\nu_Y)$ of $\Gamma$. Put $\alpha=|\nu_s|$ and let $n(\omega)$
+count intersections with the open vertical interval over $\omega\in Y$.
+Product area is finite by \eqref{eq:pinch} and $h,f\le1$. Since the
+projection $\Pi:\Gamma\to Y$ has Jacobian $\alpha$, almost every such interval
+has finitely many intersections, all transverse. Set
+\[
+ \begin{gathered}
+ U(\omega)=\frac1{2L}\int_{-L}^L\mathbf 1_E(s,\omega)\,ds-\frac12,\\
+ I_0=\int_Y U^2\,d\mu,\qquad I_1=\int_Y(n-1)_+\,d\mu,\qquad
+ I_2=\int_\Gamma(1-\alpha)\,d\sigma.
+ \end{gathered}
+\]
+In particular $\int_Y U\,d\mu=0$. The three-dimensional Jacobian of the
+metric change is at least $hf^2$, the product of the three smallest
+stretches. Split $d\sigma$ using $1=\alpha+(1-\alpha)$. A single crossing
+at $s$ has $U^2=s^2/(4L^2)$ and costs at least $1-U^2/2$ in units of $\rho_0$.
+For $n\ge2$ the cost is at least $7n/8\ge1+(n-1)/2$, and for $n=0$ we
+have $U^2=1/4$. Thus projection and \eqref{eq:pinch} give
+\begin{equation}\label{eq:excess}
+ \rho_0^{-1}|\Gamma|_g\ge A-4I_0+\tfrac12 I_1+\tfrac78 I_2.
+\end{equation}
+
+For any smooth field $V$ on $Y$, product divergence gives
+\[
+ 2L\int_Y U\Div_Y V\,d\mu=\int_\Gamma\langle V\circ\Pi,\nu_Y\rangle\,d\sigma.
+\]
+Indeed cut off the horizontal extension near the two ends and pass to the
+limit. The part with $\alpha<1/2$ has product area at most $2I_2$; that with
+$\alpha\ge1/2$ and $n\circ\Pi\ge2$ has area at most $4I_1$. On the remaining
+part $\int|V\circ\Pi|^2\,d\sigma\le2\|V\|_2^2$, and
+$\int_\Gamma|\nu_Y|^2\,d\sigma\le2I_2$. Consequently
+\begin{equation}\label{eq:columns}
+ 2L\left|\int_Y U\Div_Y V\,d\mu\right|
+ \le(2I_2+4I_1)\|V\|_\infty+2\sqrt{I_2}\|V\|_2.
+\end{equation}
+
+For a smooth mean-zero function $\widetilde U$ on $Y$, let $dO$ be Haar
+probability on $SO(2)\times SO(3)$. For almost every $O$ rotate from the
+identity to $O$ at constant speeds of magnitude less than $\pi$ in the two
+factors, writing $O_\iota$ for the path and $V_O$ for its Killing field. Set
+\[
+ V(\omega)=-\int\!\int_0^1\widetilde U(O_\iota\omega)V_O(\omega)\,d\iota\,dO.
+\]
+The integrands have bounded spatial derivatives of every order. Taking
+divergence and integrating in $\iota$ gives
+$\widetilde U(\omega)-\int\widetilde U(O\omega)\,dO=\widetilde U(\omega)$.
+Isometry invariance gives $\|V\|_p\le C\|\widetilde U\|_p$ for
+$p=2,\infty$. Approximate $U$ in $L^2$ by smooth mean-zero functions
+bounded by one, by convolution with smooth approximate identities on the
+rotation group. From
+\eqref{eq:columns}, $2LI_0\le C(I_2+I_1+\sqrt{I_2I_0})$. For $L$ sufficiently
+large this gives $4I_0\le(I_2+I_1)/4$. Now \eqref{eq:excess} proves the bound.
+Equality gives $I_0=I_1=I_2=0$, so every tangent plane is horizontal and almost
+every interval meets $\Gamma$ just at zero. Relative closedness and the local
+graph property imply the assertion.
+\end{proof}
+
+\begin{setting}\label{set:metric}
+For $D\ge1$ put $k=\pi/(2D)$ and $t=\varphi/k$ in Setting~\ref{set:join}.
+Define $g_D$ by \eqref{eq:join} with
+\begin{equation}\label{eq:warps}
+ p_k(\sigma)=\frac{\sigma}{\sqrt{k^2+\sigma^2}},\qquad
+ f(t)=p_k(\sin kt),\qquad h(t)=f(D-t).
+\end{equation}
+\end{setting}
+
+\begin{proof}[Proof of Theorem~A\textup{(i)}]
+At zero $f$ is odd with $f'(0)=1$ and $h$ is positive even; at $D$ the
+roles are reversed. These are smooth polar metrics, since for instance
+$(1-(f(t)/t)^2)/t^2$ is smooth even at zero. Reflection in a diameter of the
+first factor $\R^2$ fixes a totally geodesic $S^3$. The volume bound follows
+from $h,f\le1$.
+
+The curvature operator in the adapted frame is diagonal, with entries
+\[
+ -h''/h,\qquad -f''/f,\qquad -h'f'/(hf),\qquad (1-(f')^2)/f^2
+\]
+on radial-circle, radial-sphere, mixed and sphere planes, respectively.
+Indeed the principal curvatures of the leaves are $h'/h,f'/f,f'/f$,
+parallel on each leaf, so the formulas follow from Gauss, Codazzi and the
+radial Jacobi fields. In the interior $h'<0<f'$ and
+\[
+ -f''/f\ge k^2\sin(kt)\,p_k'(\sin kt)/f=k^4/(k^2+\sin^2 kt)>0
+\]
+by concavity of $p_k$; the reflected estimate holds for $h$. Hence $f'<1$
+in the interior. At zero the last two entries tend to $-h''(0)/h(0)$ and
+$-f'''(0)$, both positive by the radial estimates. At $D$ they tend to
+$-f''(D)/f(D)$ and $1/f(D)^2$. This proves positive sectional curvature.
+
+The logarithmic derivative
+\begin{equation}\label{eq:trace}
+ \frac{\rho'}{\rho}=k^3\left(\frac{2\cot\varphi}{k^2+\sin^2\varphi}
+                 -\frac{\tan\varphi}{k^2+\cos^2\varphi}\right)
+\end{equation}
+is strictly decreasing and changes sign between $\pi/4$ and $\pi/3$ in
+the angle variable. Write $t_D$ for its zero. Then $N_D=Y_{t_D}$ is minimal
+and $\rho_0=\rho(t_D)<1$ is the unique maximum. Fix $L\ge L_0$ from
+Lemma~\ref{lem:band}. On $|t-t_D|\le L$ the angles stay in a fixed compact
+subinterval of $(0,\pi/2)$ for large $D$. There $\rho_0\to1$ and
+$|\rho''|\le Ck^2$ by \eqref{eq:warps}. Taylor's formula at $t_D$ thus gives
+\eqref{eq:pinch} for $s=t-t_D$ and all sufficiently large $D$.
+
+Product volume on the band is continuous along each path defining $W_*$,
+since $\rho\ge7\rho_0/8$ there. Lemma~\ref{lem:band} gives $W_*(g_D)\ge\rho_0 A$.
+For this fixed $D$, use the nested sublevels of \eqref{eq:height} with
+$\eps\downarrow0$. By Lemma~\ref{lem:height} their boundaries are competitors
+in \eqref{eq:width}. Apply Lemma~\ref{lem:limit} to maximizing levels after
+passing to a subsequence of the values. This gives $W(g_D)\le\rho_0 A$ and
+convergence of the maxima to $\rho_0 A$. For any slices with area tending to
+$\rho_0 A$, every subsequential limit of their values is $\sin^2(kt_D)$ by
+uniqueness of the maximum. Lemma~\ref{lem:limit} gives the claimed convergence.
+\end{proof}
+
+\section{Minimal immersions for nearby metrics}
+
+A strict perturbation of the angular function forces intersection with the
+far end of the band without assuming symmetry of the perturbed metric.
+
+\begin{lemma}\label{lem:angle}
+Let $\mathcal C$ be compact in a Riemannian four-manifold $(M,g)$. Suppose
+that near $\mathcal C$ a smooth circle-valued submersion $\Theta$ has minimal
+levels and a smooth real function $\psi$ satisfies
+$d\psi|_{\ker d\Theta}\ne0$ at every point of $\mathcal C$.
+For all metrics $b$ sufficiently $C^1$ close to $g$ on $\mathcal C$, no closed
+minimal hypersurface immersion $P\to(M,b)$ with $H^1(P;\R)=0$ has image in
+$\mathcal C$.
+\end{lemma}
+
+\begin{proof}
+For local lifts write $\mathcal T_g(G)=\tr_{\ker dG,g}\nabla_g^2G$.
+At $\Theta$ this vanishes. Its derivative in the direction $\dot G$ is
+$\tr_{\ker d\Theta,g}\nabla_g^2\dot G+d\dot G(V)$ for a smooth field $V$,
+since the projection depends smoothly on the nonzero covector. For
+$\dot G=e^{\ell\psi}$ the derivative is
+\[
+ \ell e^{\ell\psi}\bigl(\ell|d\psi|_{\ker d\Theta}^2+
+ \tr_{\ker d\Theta,g}\nabla_g^2\psi+d\psi(V)\bigr).
+\]
+First choose $\ell$ large, then $c_0>0$ small. By compactness,
+$G=\Theta+c_0e^{\ell\psi}$ is a submersion with $\mathcal T_b(G)>0$ on
+$\mathcal C$ for all the indicated metrics. If the image lies in $\mathcal C$,
+the pullback of
+$dG$ has a real primitive on $P$. At its maximum the tangent plane is
+$\ker dG$ and its Laplacian is $\mathcal T_b(G)>0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A\textup{(ii)}]
+In Setting~\ref{set:metric} put $t_0=\pi/(3k)$, $t_1=5\pi/(12k)$. On
+$\{t<D\}$ the angle $\Theta=\arg a$ is a submersion with totally geodesic
+levels by reflection. On each such level $v$ gives coordinates in the open
+unit ball of $\R^3$, including at $t=0$. Apply Lemma~\ref{lem:angle} with
+$\mathcal C=\{t\le t_1\}$ and $\psi=v_1$. Every immersion in the statement
+must meet $t>t_1$ for nearby metrics.
+
+On $t_0\le t<D$ the function $G_D=(D-t)^2$ satisfies
+\[
+ \mathcal T_{g_D}(G_D)=-2(D-t)\rho'/\rho>0
+\]
+by \eqref{eq:trace}. The function is smooth at the last orbit and the trace
+tends to $2$. The trace of its Hessian stays positive for nearby metrics
+on the compact closure of these level planes in the Grassmann bundle. An
+immersion contained in $t\ge t_0$ would have a positive maximum of $G_D$,
+since the last orbit has dimension two. The Laplacian there would be
+positive. Connectedness now forces intersection with every level in
+$[t_0,t_1]$.
+
+On a fixed angular enlargement of this interval inside $(0,\pi/2)$, charts
+in translated $t$ and the unit factors have uniform ellipticity and uniform
+$C^2$ bounds by \eqref{eq:warps}. For each $D$ impose the same bounds with
+slack on the nearby metrics. These charts give a uniform lower area bound
+at every image point of the subband, as follows. Center coordinates $\mathbf w$ at
+the point and linearly normalize $b(0)$ to the identity. On a common small
+coordinate ball, writing $s=|\mathbf w|$, we have
+\[
+ \nabla_b^2(s^2/2)=b+O(s),\qquad |ds|_b\le1+Cs.
+\]
+Let $\mathcal V(s)$ be the area on the domain over $\{|\mathbf w|<s\}$. Divergence on the
+immersion and coarea at regular radii give
+\[
+ (3-Cs)\mathcal V(s)\le s\int_{P\cap\{|\mathbf w|=s\}}|\nabla_P s|
+ \,d\sigma\le s(1+Cs)^2\mathcal V'(s).
+\]
+Thus $e^{Cs}\mathcal V(s)/s^3$ is nondecreasing for a larger $C$, since the
+singular part of $d\mathcal V$ is nonnegative. The lower density at zero is at least the
+volume of a Euclidean unit three-ball by one immersion chart. A fixed small
+ball therefore contributes a fixed positive area. Its $t$-range lies within
+a fixed distance of the center by uniform ellipticity. Taking centers at
+levels spaced by more than twice this distance gives disjoint balls, in
+number at least a positive constant times $D$ since $t_1-t_0=D/6$.
+
+Shrink the neighborhood $\mathcal U_D$ further to retain positive curvature
+and to bound all lengths above by $2^{1/3}$ times their $g_D$ lengths.
+Then every competitor has $b$-area at most twice its $g_D$-area. This proves
+the width bound and the same comparison for \eqref{eq:relative}. The two
+ratios follow from part~\textup{(i)} and $cD\le\mathcal A(g_D)<\infty$.
+\end{proof}
+
+\section{Simultaneous compression of polynomial levels}
+
+Only the coordinate projections retaining the long direction carry a
+factor $D$ in the area estimate.
+
+\begin{lemma}\label{lem:minor}
+In Setting~\ref{set:metric} use $\kappa=\tan(\varphi/2)\in(0,1)$ and three
+angular coordinates $\mathbf u$ in fixed bounded stereographic boxes covering
+$Y$, with closures in the charts. Suppose a regular zero set $S$ in a box,
+possibly restricted to an open $\kappa$-interval, is given by an expression in
+the coordinates and real constants using at most $j$ arithmetic operations
+and positive square roots, with nonvanishing denominators and positive
+radicands. Write $\Pi_i(S)$ for its projection omitting coordinate $i$, with $0$
+denoting $\kappa$. Then
+\begin{equation}\label{eq:projections}
+ a_D(S)\le C(j)\left(|\Pi_0(S)|+D\sum_{i=1}^3|\Pi_i(S)|\right),
+\end{equation}
+where the projected volumes are Euclidean.
+\end{lemma}
+
+\begin{proof}
+On each coordinate line the expression is analytic and is either identically
+zero or has boundedly many zeros in terms of $j$. To see the uniformity,
+construct a nonzero polynomial relation in its value, with polynomial
+coefficients in the line parameter, of bounded degrees. For a square root
+substitute the square of the new variable, and for a reciprocal reverse the
+coefficients. For a sum or product make the two relations monic over the
+rational function field, using their actual leading coefficients. In the
+quotient by the two monic relations in indeterminates $X_1,X_2$, use the
+characteristic polynomial of multiplication by $X_1+X_2$ or $X_1X_2$. In the basis
+of monomials below the respective degrees this takes boundedly many field
+operations, so clearing denominators gives the asserted degree bounds
+inductively. The identity extends across exceptional parameter values by
+continuity. Unless the expression vanishes identically, divide out the
+largest common power of the value variable, using analyticity. Its zeros
+are now zeros of the nonzero constant coefficient.
+
+Since $dt/d\kappa=4D/(\pi(1+\kappa^2))$, the metric is bounded above by
+$C(D^2d\kappa^2+|d\mathbf u|^2)$. Bound the area element by the sum of the absolute
+coordinate minors with the indicated weights. The area formula for each
+projection counts only transverse intersections up to a null set. A line
+of identical vanishing contributes none, proving \eqref{eq:projections}.
+\end{proof}
+
+For each $d$ we concentrate the arguments of the polynomials on a curve
+on which no nonzero restriction of degree at most $d$ vanishes identically.
+
+\begin{proposition}\label{prop:poly}
+For every integer $d\ge1$ and every $D\ge1$ in Setting~\ref{set:metric}
+there is a smooth isotopy satisfying \eqref{eq:cost}, with $C_d$ independent
+of $D$.
+\end{proposition}
+
+\begin{proof}
+The inclusion of the sphere in the boxes of Lemma~\ref{lem:minor} is
+rational of bounded degree. The end orbits have zero three-area. Hence
+\begin{equation}\label{eq:rough}
+ a_D(\Sigma)\le C(d)(1+D)\qquad(\Sigma\in\poly_d).
+\end{equation}
+
+\smallskip\noindent\emph{The curve.}
+Let $m_d$ be the dimension of the space of restrictions to $S^4$ of
+polynomials of degree at most $d$. Choose $m_d$ points
+$(a^{(i)},v^{(i)})$ giving independent evaluations, with
+$|a^{(i)}|$ arbitrarily small and $y^{(i)}=v^{(i)}/|v^{(i)}|$ in prescribed
+balls with disjoint closures in $\{y_1>0\}\subset\sph^2$. Indeed after fewer
+choices some nonzero restriction of degree at most $d$ vanishes on the
+chosen points but not on any open set, by analyticity. Define the shear
+polynomial and isotopy by
+\[
+ \begin{aligned}
+ \mathcal L(v)&=\sum_{i=1}^{m_d}\frac{a^{(i)}}{|v^{(i)}|}
+       \prod_{j\ne i}\frac{|v-y^{(j)}|^2}{|y^{(i)}-y^{(j)}|^2},\\
+ J_\iota(a,v)&=\frac{(a+\iota\mathcal L(v),v)}{|(a+\iota\mathcal L(v),v)|}
+              \qquad(0\le\iota\le1).
+ \end{aligned}
+\]
+The separation makes $\mathcal L$ arbitrarily small in $C^1$ on the unit ball.
+For fixed $D$ take the points so close to $a=0$ that $J_\iota$ are
+diffeomorphisms close enough to $\id$ for
+\begin{equation}\label{eq:shear}
+ a_D(J_\iota^{-1}\Sigma)\le a_D(\Sigma)+1\qquad(\Sigma\in\poly_d),
+\end{equation}
+by the uniform three-Jacobian bound from $C^1$ closeness and \eqref{eq:rough}.
+Write $J=J_1$. Since $\mathcal L(y^{(i)})=a^{(i)}/|v^{(i)}|$,
+we have $J(0,y^{(i)})=(a^{(i)},v^{(i)})$.
+
+Put $\beta=r^2$. Choose distinct nodes $\beta^{(i)}\in(0,1)$ and an $\R^2$-valued
+polynomial $\mathbf B$ of degree at most $m_d-1$ with
+$\mathbf B(\beta^{(i)})=(y^{(i)}_2,y^{(i)}_3)/y^{(i)}_1$.
+Write $\mathbf e=(1,0,0)$. For $0\ne\mathbf n\in\R^3$ let
+$\sigma_{\mathbf n}=I-2\mathbf n\mathbf n^T/|\mathbf n|^2$ be reflection
+in $\mathbf n^\perp$. Set
+\[
+ \mathbf c(\beta)=\frac{(1,\mathbf B(\beta))}{\sqrt{1+|\mathbf B(\beta)|^2}},
+ \qquad \mathcal R(\beta)=\sigma_{\mathbf e+\mathbf c(\beta)}\sigma_{\mathbf e}.
+\]
+Thus $\mathcal R(\beta)\mathbf e=\mathbf c(\beta)$ and
+$\mathbf c(\beta^{(i)})=y^{(i)}$. The curve $\gamma(\beta)=J(0,\mathbf c(\beta))$
+passes through the chosen points and extends analytically past $[0,1]$.
+Every nonzero restriction of degree at most $d$ is nonzero at one of these
+points by independence of the $m_d$ evaluations, so its composition with
+$\gamma$ has only finitely many zeros on $[0,1]$.
+
+\smallskip\noindent\emph{The final diffeomorphism.}
+For $0<\eps<1/2$ put $p=(1-\eps)r/\sqrt{\eps^2+\beta}$ and, for
+$y=(y_1,y')$, let
+\[
+ M_p(y)=\frac{\big((1+p^2)y_1+2p,(1-p^2)y'\big)}{1+p^2+2py_1}.
+\]
+Define $T_\eps$ by the successive maps
+\begin{equation}\label{eq:concentration}
+ (a,v)\mapsto(a,r\mathcal R(\beta)M_p(y)),\qquad
+ (a,v)\mapsto\frac{(\eps a,v)}{|(\eps a,v)|},\qquad J.
+\end{equation}
+The first map preserves $\beta$. It is a diffeomorphism since $M_p^{-1}=M_{-p}$,
+and both directions extend smoothly at $v=0$: $p/r$ and $p^2$ are
+smooth in $\beta$, and $py_1=(p/r)v_1$. On compact subsets of
+$0<\kappa<1$, $y\ne-\mathbf e$, we have $T_\eps\to\gamma(\beta)$ uniformly as $\eps\to0$.
+
+For this fixed $D$ and interpolation data we claim that, for sufficiently
+small $\eps$,
+\begin{equation}\label{eq:final}
+ a_D(T_\eps^{-1}\Sigma)\le C(d)\qquad(\Sigma\in\poly_d).
+\end{equation}
+Indeed, along any $\eps_j\downarrow0$ normalize the corresponding
+restrictions $P_j$ of degree at most $d$ to norm one in this space and
+pass to a subsequence with limit $P_*$ of norm one. In each open coordinate
+box put $S_j=\{P_j\circ T_{\eps_j}=0\}$. In the closed box all accumulation
+points of these sets belong to
+\[
+ \{\kappa=0\}\ \cup\ \{\kappa=1\}\ \cup\ \{P_*(\gamma(\beta))=0\}\ \cup\ \{y=-\mathbf e\}.
+\]
+The first three sets consist of finitely many constant-$\kappa$ slices and the
+last has dimension at most two. Their projections omitting any angular
+coordinate are null in dimension three. Outside each such projected compact
+set, membership in $\Pi_i(S_j)$ eventually fails by compactness of the
+omitted coordinate. Thus $|\Pi_i(S_j)|\to0$ for $i\ge1$. The expressions
+have complexity bounded in terms of $d$ alone. Lemma~\ref{lem:minor} and
+the fixed bound on $|\Pi_0(S_j)|$ give a common upper limit, independent of $D$
+and the interpolation data. Adding one to this bound proves \eqref{eq:final}
+simultaneously. Fix such an $\eps$.
+
+\smallskip\noindent\emph{The isotopy.}
+Put $\eta_D=(1+D)^{-2}$. For $\beta_0$ decreasing from $1$ to $-\eta_D$, let
+$\zeta=\zeta_0((\beta-\beta_0)/\eta_D)$, where $\zeta_0(s)$ is zero for $s\le0$, $3s^2-2s^3$ on
+$0\le s\le1$, and one thereafter. In \eqref{eq:concentration} replace
+\[
+ p\ \text{by }\zeta p,\qquad \mathbf B\ \text{by }\zeta\mathbf B,\qquad
+ \eps a\ \text{by }(1-(1-\eps)\zeta)a,
+\]
+leaving $J$ unchanged. Call the result $T_{\beta_0}^*$. These are $C^1$
+diffeomorphisms from $J$ to $T_\eps$. Indeed the angular map still
+preserves $\beta$, and the new tangent of the angle in the second map is
+$\tan\varphi/(1-(1-\eps)\zeta)$ with positive derivative. At either end
+the collapsing vector in this second map is rescaled by a positive $C^1$
+function of its squared norm.
+
+On $\beta\le\beta_0$ and $\beta\ge\beta_0+\eta_D$ the preimage
+$(T_{\beta_0}^*)^{-1}\Sigma$ agrees
+with $J^{-1}\Sigma$ and $T_\eps^{-1}\Sigma$, respectively. These closed
+parts, including the seams, cost at most $a_D(\Sigma)+1+C(d)$ by
+\eqref{eq:shear} and \eqref{eq:final}. In the open strip the middle branch
+of $\zeta_0$ is polynomial, so Lemma~\ref{lem:minor} still applies with a bound
+depending only on $d$. The $\kappa$-interval has length at most $C\sqrt{\eta_D}$,
+since $d\kappa/d\varphi\le1$ and for $0\le\varphi_1\le\varphi_2\le\pi/2$,
+\[
+ \sin^2\varphi_2-\sin^2\varphi_1
+ =\sin(\varphi_2+\varphi_1)\sin(\varphi_2-\varphi_1)
+ \ge 4(\varphi_2-\varphi_1)^2/\pi^2.
+\]
+Thus the strip costs at most $C(d)(1+D\sqrt{\eta_D})\le 2C(d)$.
+
+Convolve $\zeta_0$ with a nonnegative smooth unit kernel supported in
+$[-\eta',\eta']$, evaluating the convolution at $(1+2\eta')s-\eta'$.
+The smooth nondecreasing cutoffs have the same exterior values and converge
+in $C^1$ as $\eta'\downarrow0$. With $D,\eps,\eta_D$ fixed, the resulting maps
+$\widetilde T_{\beta_0}$ and their inverses converge in $C^1$ uniformly in
+$\beta_0$ by compactness and
+the inverse derivative formula. The three-Jacobians of
+$\widetilde T_{\beta_0}^{-1}\circ T_{\beta_0}^*$ tend uniformly to one. By \eqref{eq:rough}
+and the preceding bounds the additional cost can be made at most one on
+every image. Concatenate $J_\iota^{-1}$ with $\widetilde T_{\beta_0}^{-1}$, using
+smooth time changes flat at the join. The endpoint is $T_\eps^{-1}$.
+This proves \eqref{eq:cost}.
+\end{proof}
+
+\section{Compact families and prescribed parameters}
+
+The normalization by $D$ gives uniform continuity of area even for graphs
+tangent to an end orbit.
+
+\begin{lemma}\label{lem:caps}
+For $g_D$ of Setting~\ref{set:metric} and a compact $\family\subset\spheres$,
+if $\Sigma'$ is a round normal graph over $\Sigma\in\family$ with $C^2$ norm
+tending to zero, then
+\[
+ \sup_{D\ge1}D^{-1}|a_D(\Sigma')-a_D(\Sigma)|\longrightarrow0
+\]
+uniformly in $\Sigma$.
+\end{lemma}
+
+\begin{proof}
+The stretches relative to the round metric in radial, circle and sphere
+directions are
+\[
+ 1/k,\qquad (k^2+\cos^2\varphi)^{-1/2},\qquad
+ (k^2+\sin^2\varphi)^{-1/2},
+\]
+the last repeated twice. Away from the ends, the induced norm on simple
+three-vectors divided by $D$ extends continuously to $k=0$, since each
+minor uses the radial stretch at most once. This proves the assertion with
+any fixed smooth cutoff supported away from the ends, by pulling back to
+$\Sigma$ and using compactness.
+
+Near either end take product coordinates $(\mathbf z,\boldsymbol\xi)$, with
+$\mathbf z$ coordinates on the noncollapsing factor and $\boldsymbol\xi\in\R^m$
+the collapsing Euclidean component, $m=2$ or $3$. On
+$s/2\le|\boldsymbol\xi|<s<1/4$, stretches in $\mathbf z$ are bounded; in
+$\boldsymbol\xi$ the radial stretch is at most $CD$ and the angular stretches are
+at most $C\min(D,1/s)$. Thus the normalized area element is bounded by
+$C$ times the sum of the absolute coordinate three-minors with weights
+\begin{equation}\label{eq:weights}
+ s^{-(m-1)}\ \text{for minors using all of }\boldsymbol\xi,\qquad
+ s^{-(m-2)}\ \text{for the others}.
+\end{equation}
+Indeed a rotation of the $\boldsymbol\xi$ coordinates to align one axis with the radial
+direction preserves the Euclidean norm of each group of minors.
+
+On fixed compact subcharts all the surfaces in question are covered by a
+bounded number of graphs over bounded coordinate rectangles with uniform
+$C^2$ bounds. For each surface take a finite cover by smaller rectangles
+inside graph charts obtained by omitting one coordinate. The larger charts
+persist under small $C^2$ changes and the smaller ones can be chosen still
+to cover. Compactness gives the uniform bounds.
+
+If a $\mathbf z$ coordinate is dependent, the integral of each unweighted absolute
+minor on $|\boldsymbol\xi|<s$ is $O(s^m)$. Otherwise write the graph as
+$\xi_m=\mathcal G(\mathbf z,\boldsymbol\xi')$. Each integral is $O(s^{m-1})$, but the
+minors using all of $\boldsymbol\xi$ are $|\partial_{z_i}\mathcal G|$. Along each
+$z_i$ interval,
+\[
+ \int_{\{|\mathcal G|<s\}}|\partial_{z_i}\mathcal G|\,dz_i\le C\sqrt s.
+\]
+In fact partition into $O(s^{-1/2})$ intervals of length at most $\sqrt s$.
+On each, either the derivative has a zero and is bounded by $C\sqrt s$,
+or the function is monotone and the variation in $|\mathcal G|<s$ is at most $2s$.
+Integrating in the other variables gives $O(s^{m-1+1/2})$ for these minors.
+By \eqref{eq:weights} and summation on half-open dyadic shells, each cap
+$|\boldsymbol\xi|<s$ has normalized area at most $C\sqrt{s}$; the end orbit is null.
+This permits removal of the cutoff.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A\textup{(iii)}]
+First approximate the images in $\family$ by polynomial levels. On the
+double cover of choices of side, use round signed distance in a common
+normal collar. Such a collar exists by compactness and smooth dependence
+of the inverse normal coordinates in graph charts. Compose with a fixed
+smooth odd function equal to the identity near zero, positive on the
+positive half and constant before the collar ends. Extend by the respective
+constants on both sides. These defining functions depend continuously in
+$C^\infty$ on the cover and change sign under side reversal.
+
+Extend radially to $\R^5$ with a fixed smooth cutoff equal to one near
+$S^4$ and supported in an annulus. They admit simultaneous linear polynomial
+approximation in $C^2$ on a neighborhood of $S^4$: first convolve with a
+narrow Gaussian, then truncate the power series of the exponential in the
+kernel. The first error tends uniformly to zero by the common bounds on
+third derivatives; for fixed Gaussian the series and its first two
+derivatives converge uniformly on the product of the two compact regions
+of evaluation and integration.
+
+For sufficiently accurate approximation all zeros lie in the inner collar,
+where the normal derivative is positive and the signs at the two edges are
+opposite. Thus the zero sets are regular polynomial levels of one bounded
+degree $d$, given by single normal graphs tending uniformly to zero in
+$C^2$ by implicit differentiation. For each approximation the graphs depend
+continuously in the smooth topology. Translate the collar fibers by the
+graph heights times a fixed even cutoff supported in the collar and equal
+to one near zero. Scaling the translation from zero to full gives ambient
+isotopies since the derivative along each fiber stays positive. They
+descend under side reversal.
+
+One fixed approximation followed by Proposition~\ref{prop:poly} gives a
+continuous family of isotopies on $\family$ with final areas at most $C_d$.
+Precomposition with $\Phi:X\to\family$ proves the first bound of
+\eqref{eq:compact} for any nonempty compact $X$.
+
+For the relative estimates let $X$ be a compact metric space. For $\sigma>0$
+choose the approximation so that the area change along its whole isotopy
+is at most $\sigma D$ by Lemma~\ref{lem:caps}. Concatenate with the isotopy of
+Proposition~\ref{prop:poly}, smoothly in time. The final area is at most
+$C_d$, and at intermediate times the area is at most
+$a_D(\Sigma_x)+\sigma D+C_d$. For polynomial input use just the latter
+isotopy and take $\sigma=0$.
+
+Given $\sigma'>0$, take a neighborhood of $Z$ on which the original area is
+less than $B_{g_D}(\Phi,Z)+\sigma'$. Choose a continuous $\zeta_Z:X\to[0,1]$
+zero on $Z$ and one outside this neighborhood. Evaluate each isotopy at
+time $\iota\zeta_Z(x)$ instead of $\iota$. Letting $\sigma'\downarrow0$ gives
+\[
+ 0\le L_{g_D}(\Phi,Z)-B_{g_D}(\Phi,Z)\le\sigma D+C_d.
+\]
+The lower bound uses the fixed images on $Z$. For compact smooth data take
+$D\to\infty$ after division by $D$, then $\sigma\downarrow0$. The metric
+comparison in part~\textup{(ii)} gives the assertion on $\mathcal U_D$.
+\end{proof}
+
+\section{Level set flow near a strictly stable leaf}
+
+\begin{setting}\label{set:flow}
+Use Setting~\ref{set:join} with $t=16\varphi/\pi-3\in[-3,5]$. Take a
+metric $g_0$ of the form \eqref{eq:join} with
+\[
+ f=1\quad(t\ge-1),\qquad h=1+t^2\quad(-1\le t\le5/2),
+\]
+and $(h,f)=(1,t+3)$ near $-3$, $(h,f)=(5-t,1)$ near $5$. Smooth positive
+interpolation on the intervening intervals suffices. Write $K_s=\{t\le s\}$,
+$N=Y_0$, $\mathbf p=(0,0,1)\in\sph^2$ and
+$\theta=\operatorname{dist}_{\sph^2}(y,\mathbf p)$
+where $v\ne0$. Use $\tau$ for flow time and suppress $g_0$ in $F_\tau^{g_0}$.
+\end{setting}
+
+On $-1<t<5/2$ the outward divergence of $\partial_t$ on a leaf is
+$2t/(1+t^2)$. Thus $N$ is totally geodesic and
+$Q(\xi)=\int_N(|\nabla\xi|^2+2\xi^2)\,d\mu_{g_0}$ since
+$\Ric_{g_0}(\partial_t,\partial_t)=-2$ at $t=0$. On a closed minimal
+hypersurface in this band, at a positive maximum or a negative minimum of
+$t$ its Laplacian would equal $2t/(1+t^2)$, which has the wrong sign.
+Hence the image lies in $N$ and equals $N$ if nonempty by openness and
+compactness.
+
+For a smooth moving region $K$ let
+$\Phi_K$ be outward normal speed minus scalar mean curvature, the latter
+being minus the tangential divergence of the outward unit normal.
+Smooth regions with $\Phi_K\le0$ are weak set flows; \emph{strong barriers},
+that is, smooth compact barriers with $\Phi_K<0$, avoid a weak set flow
+disjoint at the initial time \cite[Definitions~1--2, examples after
+Definition~2 and Theorem~17(2)]{HW}. On the closed ambient manifold the
+track of a weak set flow over a compact time interval is compact.
+
+The next lemma removes the part of a domain confined to a small polar cap.
+
+\begin{lemma}\label{lem:trap}
+In Setting~\ref{set:flow}, for all sufficiently small $\delta>0$ let $E$ be
+a closed smooth domain such that
+\begin{equation}\label{eq:trap}
+ K_0\subset\operatorname{int}E,\qquad
+ E\cap\{t\ge5/4\}\subset\{\theta\le\delta\}.
+\end{equation}
+Then $F_\tau(\partial E)$ is nonempty for every finite time and converges
+in Hausdorff distance to $N$.
+\end{lemma}
+
+\begin{proof}
+Write $E(\tau)=F_\tau(E)$, $\Sigma(\tau)=F_\tau(\partial E)$. By maximality
+\cite[Theorem~19]{HW}, $K_0\subset E(\tau)$ since $K_0$ is a stationary
+weak set flow, and $\Sigma(\tau)\subset E(\tau)$. The relative spacetime
+boundary of the track of $E(\tau)$ is a weak set flow starting at $\partial E$
+\cite[Theorem~26]{HW}. Its slices contain the spatial boundaries, so
+\begin{equation}\label{eq:nesting}
+ \partial E(\tau)\subset\Sigma(\tau)\subset E(\tau),\qquad
+ \Sigma(\tau)\cap K_0=\varnothing,
+\end{equation}
+where the disjointness follows by avoidance \cite[Theorem~16]{HW}.
+
+Set $T=23\delta^2/4$. On $t=3/2$ all points of $E(\tau)$ for $0\le\tau\le T$
+satisfy $\theta<10\delta$. Indeed a point there with $\theta\ge10\delta$
+has initial distance at least $9\delta$ from $E$: a path reaching $t<5/4$
+costs at least $1/4$, and otherwise projection onto $\sph^2$ does not
+increase length. A closed ball about the point with squared radius
+$64\delta^2-8\tau$ is a strong barrier through time $T$ by
+\cite[Theorem~3(i)]{HW}. The small radius can be taken uniform since the
+outward divergence of small spheres is $3/s+O(s)$ at radius $s$ on this
+compact manifold.
+
+Take $\mathbf p_\pm$ at distance $\delta$ from $\mathbf p$ in opposite directions
+on a great circle and set $q_\pm(y)=1-y\cdot\mathbf p_\pm$. Fix a smooth cutoff
+$0\le\zeta_1(t)\le1$ equal to one near $3/2$ and zero for $t\ge2$. On
+$t\ge3/2$ put
+\[
+ G_\pm=q_\pm-400\delta^2\zeta_1-3\delta^2+\tau/2.
+\]
+Both functions are negative on $E(0)$ in this cap since $q_\pm\le2\delta^2$.
+They stay negative on $E(\tau)$ on the side $t=3/2$ through time $T$,
+since there $q_\pm\le(11\delta)^2/2$.
+
+Suppose one of the closed regions $\{t\ge3/2,\ G_\pm\ge0\}$ first meets
+the track of $E(\tau)$ by time $T$. Compactness gives a first point at positive
+time and $t>3/2$. Points of the track approach it from earlier times by
+\cite[Corollary~4(i)]{HW}, so $G_\pm=0$ there. Hence
+$\delta^2/8\le q_\pm\le403\delta^2$ and the angular gradient does not vanish.
+The cap is a product of a smooth two-disk and the unit two-sphere, including
+at $t=5$. Since $\nabla^2_{\sph^2}q_\pm=(1-q_\pm)g_{\sph^2}$ and the trace
+of the sphere metric on any three-plane $\mathcal E$ is at least one, at contact
+\[
+ \tr_{\mathcal E}\nabla^2 G_\pm
+ \ge1-403\delta^2-1200\delta^2\|\nabla^2\zeta_1\|_\infty>1/2.
+\]
+The cutoff is constant near the disk center. The region $K$ is a continuous
+sublevel set, using $\max(3/2-t,-G_\pm)$ after extending $G_\pm$ by a cutoff
+equal to one for $t\ge3/2$ and zero for $t\le1$. Near contact its
+defining function is $-G_\pm$. Thus
+\[
+ \Phi_K=\frac{\partial_\tau G_\pm-
+ \tr_{(\nabla G_\pm)^\perp}\nabla^2G_\pm}{|\nabla G_\pm|}<0,
+\]
+contrary to \cite[Theorem~8]{HW}. At time $T$ any point of $E(T)$ in
+$t\ge2$ would therefore satisfy $q_+,q_-<\delta^2/8$, whereas
+\[
+ q_++q_-=2-2\cos\delta\,y\cdot\mathbf p\ge2(1-\cos\delta)>\delta^2/2.
+\]
+It follows that $E(T)\subset\{t<2\}$.
+
+Let $R(0)=2$, $R'=-2R/(1+R^2)$. The regions $\{t\ge R(\tau)\}$ move by
+mean curvature and $R$ decreases to zero, staying positive at finite times.
+By avoidance applied from time $T$, $E(T+\tau)\subset\{t<R(\tau)\}$.
+By \eqref{eq:nesting}, $\Sigma(T+\tau)$ lies in $0<t<R(\tau)$. Each radial
+segment from $N$ to $Y_{R(\tau)}$ starts in $E(T+\tau)$ and ends outside,
+so meets $\Sigma(T+\tau)$. This gives Hausdorff distance at most $R(\tau)$ and
+nonemptiness. After any earlier empty slice, compactness of the track up to
+$T$ would give a first subsequent nonempty slice, contrary to
+\cite[Corollary~4(i)]{HW}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A\textup{(iv)}]
+Fix $\delta$ from Lemma~\ref{lem:trap}. At $t=1$ we have $r^2=1/2$.
+For all sufficiently small $\eps$, the sublevels of $H_\eps$ in
+\eqref{eq:height} with values in an open interval about $1/2$ satisfy
+\eqref{eq:trap}. Indeed $H_\eps\le r^2+\eps^2$ on $K_0$, whereas on
+$t\ge5/4$, $\theta\ge\delta$ the quantity $q-z$ is bounded away from
+zero and $H_\eps\to r^2$ uniformly. On these two compact sets $r^2$ is
+strictly below and strictly above $1/2$, respectively. Fix one such $\eps$.
+By Lemma~\ref{lem:height} pull $g_0$ back to a metric $\widetilde g$ for which an
+open interval of latitudes about some $l_0$ has this behavior. Isometries
+carry level set flows to level set flows by the barrier definition and
+maximality.
+
+Let $l_-=\inf\surv(\widetilde g)$ and $l_+=\sup\surv(\widetilde g)$. Then
+$-1<l_-<l_0<l_+<1$. Indeed near either pole take two distinct centers and the
+same sufficiently small radius $s_0$ so both open balls contain a
+neighborhood of the pole. For $s^2=s_0^2-4\tau>0$ the closed exteriors
+are strong barriers: their outward speed is $2/s$ and scalar mean curvature
+is $3/s+O(s)$. Every latitude sufficiently near the pole starts in both
+balls, so its flow is empty when the shrinking balls become disjoint,
+before either radius vanishes.
+
+Choose an increasing smooth diffeomorphism $\chi$ of $[-1,1]$, equal to the
+identity near the endpoints, taking $(l_-,l_0,l_+)$ to $(-1/2,0,1/2)$. For
+instance move the three points along straight paths using a time-dependent
+field equal to their velocities on disjoint small intervals about them and
+cut off away from the endpoints. The gaps along the paths have positive
+minima. Send each latitude $z=l$ to $z=\chi(l)$ keeping the other angular
+coordinates fixed. This diffeomorphism is the identity near the poles.
+For the pushforward $g$ of $\widetilde g$ the surviving set is
+$\chi(\surv(\widetilde g))$.
+Its infimum and supremum have midpoint zero, and the image of the interval
+about $l_0$ has the asserted limit and band.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{HW}
+O.~Hershkovits and B.~White, \emph{Avoidance for set-theoretic solutions of
+mean-curvature-type flows}, arXiv:1809.03026v3 (2023).
+\end{thebibliography}
+\end{document}

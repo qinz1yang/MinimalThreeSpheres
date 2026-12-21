@@ -1,0 +1,1131 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem*{theoremA}{Theorem A}
+\theoremstyle{definition}
+\newtheorem{construction}[lemma]{Construction}
+\newtheorem{setting}[lemma]{Setting}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cH}{\mathcal H}
+\title{Minimal three-spheres along paths of metrics on the four-sphere}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{The alternative and the two curves}
+
+Let $g_\circ$ be the unit round metric on the standard $S^4$. A \emph{sphere}
+is the unoriented image $P$ of a smooth embedding of the standard $S^3$ in
+$S^4$. We use the smooth topology of single normal graphs. Distinct images
+are separated by Hausdorff distance. This space is second countable as
+the open quotient of the space of embeddings by reparametrization, with
+local sections given by graphs.
+The two regions bounded by $P$ give its two choices of unit normal $\nu$.
+For a metric $g$, let $|P|_g$ be the area and $V_g(P)$ the multiplicity-one
+varifold, considered as a measure on the bundle of unoriented three-planes.
+Varifold convergence means weak convergence of these measures.
+
+For a minimal sphere, $\ind_g P$ is the full Morse index, the maximal
+dimension of a negative subspace of
+\begin{equation}\label{eq:form}
+ Q_g(w)=\int_P\bigl(|\nabla w|^2-(|B|^2+\Ric_g(\nu,\nu))w^2\bigr)\,dA_g,
+\end{equation}
+where $B$ is the second fundamental form. Stability means $Q_g\ge0$;
+degeneracy means that the Jacobi operator associated to $Q_g$ has nonzero
+kernel. At a stable degeneracy this kernel is spanned by a positive function.
+
+All metrics and paths are smooth. A path $(g_\tau)_{0\le\tau\le1}$ is
+\emph{prepared} if at every stable degenerate minimal sphere at an interior
+time the scalar minimal graph equation $h(\tau,z)=0$, reduced to the kernel
+coordinate $z$ as in \eqref{eq:reduction}, satisfies
+\begin{equation}\label{eq:fold}
+ h=h_z=0,\qquad h_\tau h_{zz}\ne0.
+\end{equation}
+We call such a pair a \emph{fold}. For a prepared path from $g_\circ$,
+start with the pairs $(\tau,P)$, $0\le\tau<1$, with $P$ minimal for $g_\tau$.
+Near each multiple $mV_{g_{\tau_0}}(N)$, $m\ge2$, at a fold $(\tau_0,N)$,
+replace the minimal equation by one invariant under rotations of $N$ near
+the multiple, as specified in Construction~\ref{con:change}. Denote the
+resulting space by $\cX$, with the time and smooth image topology, and by
+$K$ its connected component containing the round equators. Write $|P|$ and
+$\ind P$ for area and index in the metric of the equation at $(\tau,P)$.
+This metric may depend on the image as well as the time.
+
+\begin{theoremA}
+Let $g$ be any smooth metric on $S^4$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item Prepared paths are dense among paths from $g_\circ$ to $g$ in the
+smooth topology. For every such prepared path and every choice in
+Construction~\ref{con:change}, at least one of the following holds:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $(S^4,g)$ contains an embedded minimal three-sphere;
+\item $\sup_{(\tau,P)\in K}|P|=\infty$;
+\item $\sup_{(\tau,P)\in K}\ind P=\infty$.
+\end{enumerate}
+\item For some prepared path from $g_\circ$ to $g$ and some such choices,
+$K$ contains a continuous curve from an equator with bounded area and index
+tending to infinity. The time tends to an interior value and crosses it
+infinitely often. The varifolds converge with multiplicity one to a minimal
+hypersurface with just one singularity, whose tangent cone is the cone over
+the Clifford torus in the unit three-sphere.
+\item For some prepared path from $g_\circ$ to $g$ and some such choices,
+$K$ contains a continuous curve from an equator with bounded index and area
+tending to infinity. On a tail the spheres are totally geodesic. The time
+has no limit.
+\end{enumerate}
+In \textup{(ii)} and \textup{(iii)} the equation on the curve is the original
+one for $g_\tau$.
+\end{theoremA}
+
+The bounds in \textup{(ii)} and \textup{(iii)} are asserted only along the
+indicated curves. Unnamed positive constants
+$c,C$ may change from line to line and depend on the fixed geometric data
+and the bounds in the assertion in question, not on the varying parameters.
+
+\section{Stable degeneracies}
+
+We first identify the topology and stability of a limit with several sheets.
+
+\begin{lemma}\label{lem:compact}
+Let $g_i\to g$ smoothly on $S^4$ and let $P_i$ be $g_i$-minimal spheres
+with bounded area and index. After passage to a subsequence the supports
+converge in Hausdorff distance to a $g$-minimal sphere $N$, and the
+varifolds converge to $mV_g(N)$ for a positive integer $m$. Convergence is
+smooth in $m$ ordered graphs off a finite set. For $m=1$ it is smooth
+everywhere; for $m>1$ the limit is stable and degenerate. If the $P_i$
+are stable, then $m=1$.
+\end{lemma}
+
+\begin{proof}
+Apply Sharp's changing-metric theorem \cite[Theorem~A.6 and p.~4]{Sharp};
+the areas in a fixed background metric are bounded. This gives a connected
+smooth closed embedded minimal support, graphical convergence off finitely
+many points, and the one-sheet assertion. Monotonicity gives uniform lower
+area bounds $cR_1^3$ in small balls of radius $R_1$ centered on the images
+and upper bounds $CR_1^3$ from the total area bound. Hence there are no
+stray points or atoms, and the common sheet number off the finite set gives
+the stated weight. The support separates in $S^4$, so is two-sided; hence
+it is stable if $m>1$, by the same theorem.
+
+Any loop on the support can be moved off the finite set. The top sheet
+over the loop is a closed lift in $P_i$ for large $i$. Contract it there
+and compose the contraction with normal projection to the support, since
+the whole of $P_i$ lies in its tube. Thus the support is simply connected, hence
+diffeomorphic to $S^3$ by \cite[Remark~1.4]{Perelman}.
+
+At a strictly stable limit the implicit function theorem gives a nearby
+minimal graph for every large $i$. Small normal multiples of the positive
+first eigenfunction, transported to these graphs, foliate a common tube
+with scalar area derivative of the sign of the displacement. Indeed the
+derivative of the scalar expansion in this direction is strictly positive
+at the limit. The maximum and minimum principles for the leaf parameter
+force $P_i$ to be the middle graph. This excludes strict stability for
+$m>1$. Finally, for stable $P_i$ the curvature estimate
+\cite[Theorem~2.1]{Sharp} on balls of a fixed small radius applies uniformly
+by smooth metric convergence and the area bound. Local graph estimates
+then give smooth sheets everywhere. Normal projection is a covering whose
+sheets are globally ordered, so connectedness gives one sheet.
+\end{proof}
+
+At a stable degenerate pair $(\tau_0,N)$ use signed normal graphs for
+$g_{\tau_0}$ and write $\cH(\tau,f)$ for the Euler derivative of graph area
+in the fixed central area measure. Let $v>0$ span the kernel, with
+$\int_N v^2=1$. Projecting off $v$ gives
+\begin{equation}\label{eq:reduction}
+ f=zv+f_\perp(\tau,z),\qquad \langle f_\perp,v\rangle=0,\qquad \cH(\tau,f)=h(\tau,z)v .
+\end{equation}
+Here $f_\perp=\partial_z f_\perp=0$ at $(\tau_0,0)$. We use the elliptic implicit function
+theorem in $C^{2,\alpha_0}\to C^{0,\alpha_0}$, $0<\alpha_0<1$, and elliptic
+regularity. The complementary derivative stays invertible. Near the pair,
+degenerate solutions are exactly $h=h_z=0$, since a kernel vector must be
+a multiple of $f_z$. At such a solution, pairing the differentiated equation
+with $f_z$ gives
+\[
+ h_\tau=\langle\partial_\tau\cH,f_z\rangle,\qquad
+ h_{zz}=D_f^3\Area[f_z,f_z,f_z].
+\]
+Thus \eqref{eq:fold} is independent of the chart: the extra chain rule
+terms under reparametrization vanish by criticality or by a kernel entry
+in the Hessian. These identities use only smooth finite-parameter variations.
+
+The perturbations can be confined to the complement of prescribed images.
+
+\begin{lemma}\label{lem:prepare}
+Let $g_\tau$ join $g_\circ$ to $g$, and let $F\subset[0,1]\times S^4$ be
+closed. Suppose no stable degenerate minimal sphere at an interior time
+is contained in $F_\tau=\{\xi:(\tau,\xi)\in F\}$ for the given path.
+Let $\mathcal P_F$ be the space of smooth metric paths with the same
+endpoints as $g_\tau$ and the same jets of all orders on $F$, with the
+smooth topology. The prepared paths in $\mathcal P_F$ form a dense
+countable intersection of open subsets of $\mathcal P_F$.
+On a prepared path there are finitely many folds under any fixed area
+bound on any compact subinterval of $[0,1)$.
+\end{lemma}
+
+\begin{proof}
+The hypothesis persists in this space, since minimality and the index
+form on a contained sphere depend only on the metric two-jet there.
+At a degenerate stable pair perturb the metric conformally by $e^{2\lambda_0\phi_*}$.
+In normal distance $d$ take $\phi_*=\zeta d$ and $\phi_*=\zeta d^2/2$, where
+$\zeta\ge0$ is supported in a spacetime box off $F$ and the endpoints,
+and positive at some point of the pair. The variation of area is
+$3\int\phi_*\,dA$. For the first choice $h_{\lambda_0}=3\int_N\zeta v>0$.
+For the second, $\cH_{\lambda_0}=0$ at the central graph, so
+$\partial_{\lambda_0} f_\perp=h_{\lambda_0}=0$ and $h_{z\lambda_0}=3\int_N\zeta v^2>0$.
+Terms involving the linearized operator on complementary derivatives
+pair to zero with $v$. These two directions give rank two for $(h,h_z)$.
+
+For each integer $j\ge3$ let $\mathcal U_j\subset\mathcal P_F$ consist
+of paths satisfying \eqref{eq:fold} at every stable degenerate minimal
+sphere of area at most $j$ with time in $[1/j,1-1/j]$. These pairs form
+a compact set for each path, also sequentially for converging paths, by
+Lemma~\ref{lem:compact} and continuity of the first eigenvalue. Thus
+$\mathcal U_j$ is open: a sequence of failures would limit along a
+subsequence to a pair in the same bounds with deficient rank.
+For density, fix any path in $\mathcal P_F$. Cover its pairs in these
+bounds by finitely many smaller reduction charts
+where the corresponding two parameter columns still span. Combine the
+conformal exponents with independent coefficients. For small coefficients
+the charts still cover all relevant pairs by compactness. In each chart
+the incidence set $h=h_z=0$ is smooth. Sard's theorem for its projection
+to the coefficient space gives arbitrarily small common regular values,
+hence full rank in $(\tau,z)$ at every such pair. This proves density of
+$\mathcal U_j$. Smooth dependence here is only on finitely many parameters;
+the derivatives used are continuous in the smooth path topology.
+
+Every interior pair lies in these time and area bounds for all sufficiently
+large $j$. Hence the prepared paths in $\mathcal P_F$ are exactly
+$\bigcap_{j\ge3}\mathcal U_j$. This intersection is dense by Baire's
+theorem, since $\mathcal P_F$ is open in the closed affine space of smooth
+symmetric tensor paths with the prescribed endpoints and jets.
+
+Each fold is isolated among degenerate solutions by the inverse function
+theorem. There are no stable spheres at time zero by the constant test in
+\eqref{eq:form}. Compactness now gives finiteness.
+\end{proof}
+
+\section{The equation near a multiple}
+
+\begin{setting}\label{set:tube}
+At a fold $(\tau_0,N)$ write $A=|N|_{g_{\tau_0}}$ and
+$r=\pm(\tau-\tau_0)$, choosing the sign so that $h_r h_{zz}<0$ at the
+origin in \eqref{eq:reduction}. Thus the side with two nearby minimal
+graphs is $r>0$. The graphs in \eqref{eq:reduction} foliate a common tube
+since $f_z=v>0$ at the origin. Use the leaf parameter $z$ as height and
+flow orthogonally from height zero, identified with $N$ by graph projection.
+In this moving chart, on $|z|\le2\eta$ for small $\eta>0$, write
+\begin{equation}\label{eq:density}
+ g_{0,r}=a^2 dz^2+\gamma,\qquad
+ \partial_z\log dV_\gamma=b h(r,z),\qquad a,b>0.
+\end{equation}
+Here $g_{0,r}$ is the original metric. Indeed the graph Euler derivative
+is scalar expansion times the positive normal speed of graph translation
+and the graph density ratio. In the orthogonal coordinates the logarithmic
+density derivative is expansion times $a$, giving a smooth positive $b$.
+
+Identify $N$ with a round three-sphere of metric $\gamma_\circ$ and volume $A$.
+For $0\le u\le1$ interpolate $a,b$ linearly to $1$, writing $a_u,b_u$.
+At $\xi\in N$ multiply $(1-u)\gamma+u\gamma_\circ$ by the positive scalar
+giving volume density
+\[
+ \left((1-u)dV_{\gamma|_{z=0}}+u\,dV_{\gamma_\circ}\right)
+ \exp\left(\int_0^z b_u(\xi,z')h(r,z')\,dz'\right).
+\]
+With this horizontal metric and lapse $a_u$ we obtain $g_{u,r}$ satisfying
+\eqref{eq:density} with the new coefficients. The central leaf at $r=0$
+has area $A$ for all $u$. At $u=1$ rotations of the base are isometries.
+Transport to $S^4$ by the same chart and interpolate back to $g_\tau$
+outside a neighborhood of $|z|\le\eta$, within the larger tube.
+\end{setting}
+
+The following bounds separate different multiplicities before any index
+bound is imposed.
+
+\begin{lemma}\label{lem:tube}
+In Setting~\ref{set:tube} take $\eta$ sufficiently small. For each integer
+$m\ge2$, consider $g_{u,r}$-minimal spheres satisfying
+\begin{equation}\label{eq:band}
+ P\subset\{|z|\le\eta\},\qquad
+ \bigl||P|_{g_{u,r}}-mA\bigr|\le A/3 .
+\end{equation}
+For sufficiently small $|r|$, uniformly in $u$, they occur only for $r>0$,
+with $|z|<\eta/2$ and area error less than $A/6$. As $r\to0$ the areas
+tend to $mA$ and $V_{g_\tau}(P)\to mV_{g_{\tau_0}}(N)$.
+On compact subintervals of this small positive range, sequences with bounded
+index have smoothly convergent subsequences as single graphs, allowing $u$
+to vary. At $u=1$, for each $I<\infty$ and all sufficiently small $r>0$
+depending also on $I$, no such sphere of index at most $I$ is invariant
+under $(\xi,z)\mapsto(-\xi,z)$.
+\end{lemma}
+
+\begin{proof}
+Suppress the metric parameters. Put $\mathcal T=\int_P|\nabla_P z|^2$. Testing
+stationarity by $\partial_z$ and $z\partial_z$ gives
+\begin{equation}\label{eq:tests}
+ \left|\int_P bh\right|\le C\mathcal T,\qquad
+ c\mathcal T\le\eta\int_P b|h|+C\eta\mathcal T .
+\end{equation}
+In fact $\tfrac12\partial_z g$ is block diagonal with horizontal trace
+$bh$, so the trace error on $TP$ is quadratic in the tilt. Differentiating
+the multiplier $z$ gives $a^2|\nabla_P z|^2$. With $\varsigma$ the sign of
+$h_{zz}(0,0)$, we have $\varsigma h\ge cz^2-C|r|$ and $|h|\le C(z^2+|r|)$.
+Substituting in \eqref{eq:tests} and absorbing for small $\eta$ gives
+\begin{equation}\label{eq:height}
+ \mathcal T+\int_P z^2\le C|r|\,|P| .
+\end{equation}
+For $r\le0$ we have $\varsigma h\ge c(z^2+|r|)$; then \eqref{eq:tests} forces
+$\mathcal T=\int_P b|h|=0$. The only possibility is the single central leaf,
+excluded by \eqref{eq:band}.
+
+For bounded areas and $r\to0$, \eqref{eq:height} and the lower ball
+bound give $\max_P|z|\to0$. Pass to a limit of $u$. We give the integrality
+argument since no curvature bound is available. Regard the spheres as
+lying in slices of the fixed product with metric
+$du^2+dr^2+g_{u,r}$, smoothly extended to a slightly larger parameter
+box. Isometrically embed a closed extension of this product in Euclidean
+space. The Euclidean mean curvatures are bounded by the uniform bound for
+the second forms of the slices and minimality there. In a closed Euclidean
+ball containing the images no nonzero stationary three-varifold exists,
+by the radial field. Thus \cite[Theorem~4.7]{Mondino}, with integrand
+the squared norm of the mean curvature vector, gives an integral limit.
+It lies in the limiting slice, is
+stationary there by smooth convergence of the metrics, and is supported
+on the central leaf. By constancy it is an integer multiple of that leaf.
+Since the leaf has area $A$, \eqref{eq:band} forces the integer $m$.
+Changing the area density on the plane bundle and transporting by the
+moving charts gives the asserted original-metric convergence. This also
+proves the strict inequalities uniformly, by subsequences.
+
+For small $r>0$ every stable minimal sphere in the tube of area at most
+$(m+1)A$ is a strictly stable leaf. Otherwise take exceptions with $r\to0$
+and $u\to u_*$. By \eqref{eq:height} and Lemma~\ref{lem:compact} they are
+small smooth graphs over height zero. To identify these graphs, write
+their height as $z+\tilde f$ with $\tilde f$ of mean zero in the limiting central
+measure. Divide the graph Euler density by $b_u(\xi,z)dV_{\gamma_u(\xi,z)}$
+at constant height $z$, where $\gamma_u$ is the deformed horizontal metric,
+and take its class modulo constants. At $\tilde f=0$ the quotient before
+passing to the class is $h(r,z)$.
+At the limit the undivided linearization has form
+$\int_N a_{u_*}^2|dw|^2\,dV_{\gamma_{u_*}}$, by \eqref{eq:density} and
+$h=h_z=0$. The projected derivative in $\tilde f$ is invertible: adjust the
+right hand side by a constant to have zero integral after multiplication
+by the divisor, then solve the mean-zero divergence equation. Uniqueness
+gives $\tilde f=0$. The roots of $h$ for small $r>0$ are simple. At such a root
+the form on height variations is
+\[
+ \int_N\bigl(a_u^2|dw|^2+b_u h_z w^2\bigr)\,dV_{\gamma_u},
+\]
+by differentiating the graph density
+$dV_{\gamma_u(\xi,f)}\sqrt{1+a_u(\xi,f)^2|df|^2_{\gamma_u(\xi,f)}}$
+at graph height $f$.
+Testing constants gives $h_z>0$ in the stable case, proving the assertion.
+Now a bounded-index sequence in \eqref{eq:band} with positive limiting
+$r$ in that range cannot have a multiple limit by Lemma~\ref{lem:compact}:
+its support would be stable and degenerate in this tube. This proves
+smooth compactness away from zero.
+
+Finally suppose there were invariant images at $u=1$ of bounded index
+with $r\to0$. Off finitely many points of $N$ there are $m$ ordered sheets
+by Lemma~\ref{lem:compact}. Enlarge the exceptional set by its antipodes
+and remove disjoint small round open balls in antipodal pairs. If the
+set is empty, connectedness already gives a contradiction. Over the
+connected remainder each graph is preserved separately, since height is
+preserved. Cut along the transverse cylinders over the boundary spheres.
+The incidence graph, with one vertex per exterior graph or connected
+interior piece and one edge per cutting two-sphere, is a tree. Indeed it
+is connected, and a cycle would yield a loop crossing a separating
+two-sphere once in $P\simeq S^3$. The unique path between two exterior
+vertices must be fixed pointwise, whereas each interior vertex is moved
+to a different cylinder. This is impossible.
+\end{proof}
+
+\begin{construction}\label{con:change}
+For a prepared path from $g_\circ$ to $g$, associate to each triple
+$\ell=(\tau_0,N,m)$ consisting of a fold and an integer $m\ge2$ the point
+\begin{equation}\label{eq:multiple}
+ (\tau_0,mV_{g_{\tau_0}}(N)) .
+\end{equation}
+These points are locally finite in $[0,1)$ times the space of finite
+positive measures on the plane bundle, by Lemma~\ref{lem:prepare} and
+the uniform positive lower area bound. Take disjoint open neighborhoods
+$W_\ell$ with locally finite closures. Indeed this space is metrizable;
+take radii less than a third of the distance to the other points and
+restrict time and mass errors to less than half the distance to time one
+and half the central mass, respectively.
+
+Use Setting~\ref{set:tube} at the fold. Choose $\eps=\eps_\ell>0$ with
+$2\eps<\min(\tau_0,1-\tau_0)/2$ so that Lemma~\ref{lem:tube} applies
+through $|r|\le2\eps$, and every solution of \eqref{eq:band} there has
+\begin{equation}\label{eq:original}
+ (\tau,V_{g_\tau}(P))\in W_\ell,\qquad
+ \bigl||P|_{g_\tau}-mA\bigr|<A/6 .
+\end{equation}
+Choose a smooth $u=u_\ell(r)\in[0,1]$, equal to $1$ for $r\le\eps/3$
+and $0$ for $r\ge2\eps/3$. For $0<r<\eps$ delete the original solutions
+in \eqref{eq:band} with $u=0$ and insert the $g_{u_\ell(r),r}$-minimal
+spheres in \eqref{eq:band} for that metric. Count the common outer collar
+only once, as inserted. Make all these changes for $0\le\tau<1$.
+\end{construction}
+
+The space $\cX$ is locally the full solution space of a smooth family
+of metrics depending only on time. Indeed \eqref{eq:original} separates
+the insertions, and an inserted sphere solving the original equation
+would have been deleted. Only finitely many triples can occur near any
+given pair, by local finiteness in the original metric. For a fixed triple
+neither deleted nor inserted solutions approaching $r=0$ have a smooth
+single-graph limit, by \eqref{eq:multiple} and Lemma~\ref{lem:tube}.
+At positive limiting $r$ the closed bounds pass to the limit and are
+strict for the limiting solutions. Near an insertion every original
+solution is therefore deleted and every solution of the new metric is
+included. Conversely no surviving original point inside the time interval
+can be approached by these insertions or deletions, by the strict original
+bounds. In the outer collar the equations agree. These arguments also
+give the local description at its outer edge.
+
+\section{The boundary count}
+
+We use the following form of reduction modulo two on a fixed set.
+
+\begin{lemma}\label{lem:parity}
+Let a finite group generated by commuting involutions act smoothly on a
+manifold without boundary. Let a smooth equivariant tangent field have
+compact zero set. Its zero count modulo two equals that of its restriction
+to the common fixed set.
+\end{lemma}
+
+\begin{proof}
+The count is taken after a small transverse perturbation supported in a
+relatively compact neighborhood of the zeros. It is independent of this
+choice by relative transversality on a product with an interval. For one
+involution use an invariant metric. On its fixed submanifold the field
+is tangent. Perturb the restriction transversely, extending the perturbation
+equivariantly in a tube by parallel transport and a cutoff. At each of the
+finitely many fixed zeros the derivative preserves the tangent and normal
+spaces. Add a small multiple of the normal radial field with an invariant
+cutoff there to make the normal derivative invertible. The remaining zeros
+now lie in a compact part of the free locus. Perturb there on the quotient
+and lift; the new zeros occur in pairs. Iteration on the successive fixed
+sets proves the result.
+\end{proof}
+
+At the initial time we use the group $G$ of diagonal sign changes of
+determinant one in $\R^5$.
+
+\begin{lemma}\label{lem:round}
+The only $G$-invariant minimal spheres for $g_\circ$ are the five coordinate
+equators. None has a nonzero $G$-invariant normal Jacobi field.
+\end{lemma}
+
+\begin{proof}
+If every element preserves the sides of $P$, the closure of either side
+is a compact $G$-manifold of Euler characteristic one. Indeed in the
+Mayer--Vietoris sequence of the two sides the connecting
+map $H_4(S^4)\to H_3(P)$ sends the fundamental class to that of $P$,
+so both sides are acyclic. The Euler characteristic of a compact manifold
+with boundary is congruent modulo two to that of the fixed set of any
+involution: remove an invariant normal disk neighborhood of the fixed
+set, using a product collar at the boundary. The exterior and the normal
+sphere bundle are free double covers. Iterating gives a common fixed point,
+impossible on $S^4$.
+
+Thus some change of two signs $i,j$ exchanges sides, so its fixed great
+two-sphere lies in $P$. Take a signed defining function $d_*$ on $P$ for
+this separating two-sphere. The function $(x_i+\mathrm i x_j)/d_*$ extends
+smoothly without zeros, since the two coordinate differentials have common
+kernel on $TP$ precisely the tangent space of the two-sphere there.
+Its argument lifts to a smooth real function $\theta_*$ on $P$. As
+$\Delta_P x_i=-3x_i$ and likewise for $x_j$,
+\[
+ \Div_P\bigl((x_i^2+x_j^2)\nabla\theta_*\bigr)
+ =\Div_P(x_i\nabla x_j-x_j\nabla x_i)=0 .
+\]
+Testing by $\theta_*$ gives constant argument. Thus $P$ is an equator and
+its invariant normal line is a coordinate axis. On the equator normal to
+the $i$th axis the Jacobi speeds are the first harmonics $x_j$, $j\ne i$.
+The corresponding normal fields transform by the products of the $i$th
+and $j$th signs, all nontrivial characters.
+\end{proof}
+
+\begin{setting}\label{set:cut}
+Suppose all three alternatives of Theorem~A\textup{(i)} fail for a prepared
+path and Construction~\ref{con:change}. Fix bounds $A_*,I$ on area and
+index in $K$. The times in $K$ stay away from one. Otherwise original
+solutions approaching one give a terminal sphere by Lemma~\ref{lem:compact};
+for insertions the associated fold times also tend to one by the choice
+of $\eps_\ell$, and \eqref{eq:band} bounds the areas of the stable spheres
+$N$ by $A_*$. Apply the same lemma to them. Consequently only finitely
+many insertions meet $K$, by the time comparison, Lemma~\ref{lem:prepare}
+and $(m-1/3)A\le A_*$ with $A$ bounded below.
+
+In each of these finitely many insertions take $0<\delta_\ell<\eps_\ell/3$
+so small that the antipodal conclusion of Lemma~\ref{lem:tube} holds at
+$r=\delta_\ell$ for the bound $I$. Remove the open part $0<r<\delta_\ell$
+of that insertion from $\cX$, obtaining $\cX'$; let $K'=K\cap\cX'$.
+Locally at a cut we retain the half-interval $r\ge\delta_\ell$.
+At a cut every point of $K'$ has its entire $\SO(4)$ orbit in $K'$,
+by connectedness of the group and invariance of the tube and band.
+At time zero the same holds for $\SO(5)$.
+\end{setting}
+
+The cuts give compactness in the single-graph topology.
+
+\begin{lemma}\label{lem:cut}
+In Setting~\ref{set:cut}, $K'$ is compact.
+\end{lemma}
+
+\begin{proof}
+Extract a limiting time. For insertions take one fixed triple and apply
+Lemma~\ref{lem:tube} away from $r=0$, including the outer collar. For
+surviving original solutions use Lemma~\ref{lem:compact}. A multiple limit
+would be at an interior fold by preparation and round instability. By
+support and area convergence the solutions would satisfy \eqref{eq:band}
+there for $u=0$, hence have $0<r<\eps_\ell$ eventually by
+Lemma~\ref{lem:tube}. They would have been deleted. A smooth original
+limit cannot be in an open deleted part by the strict inequalities there.
+Thus the limits belong to $\cX$ and hence to $K'$ by closedness. Second
+countability gives compactness.
+\end{proof}
+
+We represent the equations on one finite-dimensional space, with different
+rotation actions on different boundary faces.
+
+\begin{lemma}\label{lem:moments}
+In Setting~\ref{set:cut} there are a Euclidean space $\mathcal Y$ and a
+time-preserving homeomorphism of $K'$ onto a subset $L$ of
+$[0,1)\times M$, where $M=(\mathcal Y\setminus\{0\})/\{\pm1\}$.
+Near $L$ the solutions are the zeros of a smooth spatial tangent
+field on $M$ depending on time, with continuous inverse to the solution
+space. The cuts are local half-time restrictions. On each face the field
+is rotation equivariant near the corresponding part of $L$, and the
+kernel of its spatial derivative at a zero there maps injectively and
+equivariantly under the stabilizer to normal Jacobi fields.
+\end{lemma}
+
+\begin{proof}
+Lift $K'$ to both choices of region $E$ bounded by each image. This is a
+compact double cover by Lemma~\ref{lem:cut} and local graph coordinates.
+Use moments of
+$\chi_E-1/2$. One summand of $\mathcal Y$ uses polynomials in the five coordinates
+with round volume. For each cut use a separate summand of polynomials in
+the four unit sphere coordinates of the base and $z$, with product of
+round volume and $dz$ times a smooth nonnegative cutoff equal to one on
+$|z|\le\eta/2$ and supported in $|z|<\eta$. These densities in the moving
+chart extend by zero. Use orthonormal polynomial bases for these measures,
+nested by degree. Near a cut multiply its moments by a smooth factor
+$\theta_\ell(r)$ equal to one near $\delta_\ell$, supported in
+$(\delta_\ell/2,\eps_\ell/3)$, and the ordinary moments by $1-\theta_\ell$,
+with $0\le\theta_\ell\le1$. Elsewhere use only the ordinary moments.
+
+Here is the convention for nearby trial graphs. For each of these triples
+use the open set $U_\ell$ given by $\delta_\ell/2<r<5\eps_\ell/6$,
+membership in $W_\ell$ in the original metric, containment in the open
+tube and area errors less than $A/4$ in both the original and modified
+metrics. These sets are disjoint. A point of $K'$ in $\overline U_\ell$
+with $r\le2\eps_\ell/3$ belongs to $U_\ell$: a surviving original point
+would have been deleted, and an insertion satisfies the strict bounds,
+including $r\ge\delta_\ell$. Here an open $W_{\ell'}$ misses $\overline W_\ell$
+for $\ell'\ne\ell$. Use the modified formulas on $U_\ell$ and ordinary
+charts avoiding all $\overline U_\ell\cap\{r\le2\eps_\ell/3\}$ for the
+remaining points. On overlaps both $u_\ell$ and $\theta_\ell$ vanish.
+Thus locally the densities and metric depend only on time, also across
+the cuts before imposing the half-time restrictions.
+
+Write $\mu(E)$ for the weighted moments through a common finite degree,
+suppressing time. The infinite list separates the lifted points at each
+time. Indeed by polynomial approximation an unweighted list in an active
+summand determines the region wherever its density is positive. This
+includes a neighborhood of the boundary, so determines the boundary and
+the side. Such a list is nonzero. Thus a nonzero cut summand identifies
+its insertion, where the factors at a given time agree. The differentials
+of the list likewise detect every nonzero $L^2$ normal speed, by integration
+against the restricted densities.
+
+For some finite degree and $\Lambda>0$ the graph Hessian at every lifted
+point satisfies, in normal speeds,
+\begin{equation}\label{eq:coercive}
+ Q(w)+\Lambda|D\mu(w)|^2\ge c\|w\|_{H^1}^2 .
+\end{equation}
+Otherwise take degree and coefficient tending to infinity and $H^1$-unit
+speeds with left side at most $o(1)$. At a limiting lifted point they
+have a strongly convergent $L^2$ subsequence by graph identification.
+Its limit is nonzero by \eqref{eq:form}, yet annihilates every moment
+differential. This proves \eqref{eq:coercive}.
+
+For $\mathbf y\in\mathcal Y$ solve the graph critical point equation of
+\begin{equation}\label{eq:penalty}
+ \Area(\partial E)+\tfrac{\Lambda}{2}|\mu(E)-\mathbf y|^2
+\end{equation}
+near each lifted point and its center $\mathbf y=\mu(E)$. The derivative is an
+isomorphism by \eqref{eq:coercive} and elliptic regularity, the added
+operator being of finite rank with smooth densities. We obtain a locally
+unique smooth family $E(\tau,\mathbf y)$ by the implicit function theorem; the
+Euler equation and elliptic regularity give smooth dependence in every
+graph norm. In particular nearby minimal regions of equal time and equal
+moments coincide. Increasing the degree preserves \eqref{eq:coercive}.
+For some larger finite degree the centers are nonzero and injective at
+equal time on the compact lift: otherwise pass to limits with equal full
+lists or a vanishing list, and in the former case use the local uniqueness
+for the original degree. Repeat the reduction with this degree.
+
+After shrinking, the local recoveries agree. Indeed use finitely many
+smaller chart neighborhoods with closures in the original ones, chosen
+so that on the compact set of centers each recovers the prescribed
+region, by injectivity and compactness. Disagreement approaching that
+set would give two solutions near the same region, contrary to local
+uniqueness. The spatial gradient of the critical value of
+\eqref{eq:penalty} is
+\begin{equation}\label{eq:field}
+ X_\tau(\mathbf y)=\Lambda\bigl(\mathbf y-\mu(E(\tau,\mathbf y))\bigr).
+\end{equation}
+Thus zeros and nearby minimal regions correspond in both directions.
+Complementation negates the moments and preserves area, so the field
+descends to $M$ and the lifted centers give $L$. At a zero, a vector in
+$\ker D_{\mathbf y}X_\tau$ equals, by \eqref{eq:field}, the moment differential of the induced boundary
+variation. Differentiating the graph equation of \eqref{eq:penalty} then
+annuls the penalty term, giving the asserted injection into Jacobi fields.
+The two lifts induce the same normal vector field on the image, since
+their recovered regions are complementary.
+
+At each face act orthogonally on its sole active summand and trivially on
+the others. In the tube a rotation extends to a diffeomorphism by following
+a path from the identity to it with a height cutoff, equal to the rotation
+on the test support and near the images. Only the action there matters:
+the boundary and the local choice of side determine the region. Area and
+moments therefore transform as required, without a global isometric
+extension. Uniqueness gives equivariance, including that of the normal
+variation on the quotient. The neighborhoods may be chosen uniformly
+near each compact invariant face subset by compactness of the rotation
+group and local uniqueness at the rotated limits.
+
+Finally, near the compact cut subsets of $L$ take disjoint spacetime
+neighborhoods where zeros recover in the respective insertions. There
+$L$ lies in $r\ge\delta_\ell$, with equality only on that cut. Impose
+this inequality near the cut, interpolating its defining function
+$r-\delta_\ell$ to the positive constant one by a cutoff supported in the
+neighborhood and equal to one near the cut. After shrinking around $L$,
+only the flat part of the new boundary remains. All retained nearby zeros
+recover in $\cX'$: a limit in $L$ of discarded solutions could only be on
+the corresponding cut. Time zero has its original half-space.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~A\textup{(i)}]
+Density follows from Lemma~\ref{lem:prepare} with $F=\varnothing$.
+In Setting~\ref{set:cut} take a compact neighborhood of $L$ relative to
+the domain of Lemma~\ref{lem:moments}, missing time one. Every component
+of its compact zero set meeting $L$ is contained in $L$: recovery gives
+a connected subset of $\cX'$ meeting $K$, and centers are inverse to
+recovery. Thus there is a relatively open precompact neighborhood $\Omega$
+of $L$ with zero-free relative frontier. Indeed in a compact Hausdorff
+space the component of a point is the intersection of its clopen
+neighborhoods. Separate each such component from the outer frontier by
+a clopen set of zeros, take a finite union covering $L$, and separate
+this union from the other zeros and the outer frontier.
+
+Take the original neighborhood sufficiently small. On each face all zeros
+in $\Omega$ have their entire rotation orbits in the reduction domain,
+by compactness and equivariance near the corresponding part of $L$.
+These connected orbits cannot cross the zero-free frontier. At the cuts
+we can also exclude antipodal fixed zeros by compactness and
+Lemma~\ref{lem:tube}; a fixed point in the quotient would give an invariant
+image, even if sides were exchanged. Work in smaller invariant face
+neighborhoods of the compact face zeros inside $\Omega$, obtained for the
+finite groups by intersecting translates.
+
+At time zero the common fixed zeros for $G$ are precisely the five
+coordinate equators, by Lemma~\ref{lem:round}. Their derivatives restricted
+to the fixed set are invertible by the kernel injection of
+Lemma~\ref{lem:moments} and the last assertion of Lemma~\ref{lem:round}.
+By Lemma~\ref{lem:parity} the initial count is odd and each cut count
+is even. Extend small transverse face perturbations into disjoint collars
+of their supports and perturb transversely in the interior relative to the
+boundary. Compactness and the zero-free frontier give a compact
+one-manifold of zeros with an odd number of boundary points, a
+contradiction.
+\end{proof}
+
+\section{Prescribing a curve}
+
+We give a criterion for retaining a curve under both changes of equation.
+
+\begin{lemma}\label{lem:attach}
+Let $g^t$, $t_-\le t\le t_+$, be a smooth family on $S^4$. Let
+$(t(\sigma),P(\sigma))$, $0\le\sigma<\infty$, be a continuous curve
+of unstable minimal spheres for $g^{t(\sigma)}$, with $t(0)=t_+$ and
+$\inf t(\sigma)>t_-$. Suppose $P(0)$ is smoothly isotopic to a round
+equator and the following two conditions hold:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The closure of $\{(t(\sigma),\xi):\xi\in P(\sigma)\}$ has no fiber
+containing a stable $g^t$-minimal sphere.
+\item The closure of $\{(t(\sigma),V_{g^{t(\sigma)}}(P(\sigma)))\}$ contains
+no multiple of weight at least two of a smooth embedded sphere in its
+time metric.
+\end{enumerate}
+For each terminal metric $g$ there is a prepared path from $g_\circ$ to $g$
+and a choice in Construction~\ref{con:change} for which this curve, with
+$t$ identified with a decreasing subinterval parameter, lies in $K$.
+It is joined to an equator by a compact curve of original solutions.
+All metric jets on the given images are preserved in this parametrization.
+\end{lemma}
+
+\begin{proof}
+Along an isotopy from an equator to $P(0)$ interpolate the two metrics
+convexly. If $H$ is the scalar expansion for a chosen unit normal, multiply
+the metric by $e^{2\tilde\phi}$ with $\tilde\phi=-Hd/3$ near the image, extending
+$H$ by normal projection, using signed distance $d$ and a tube cutoff.
+The area density acquires the factor $e^{3\tilde\phi}$, so the images become
+minimal and the endpoint metrics are unchanged. At each endpoint choose
+a smooth normal speed with strictly negative second variation. Transport
+it along the isotopy; by smooth dependence it remains a negative test on
+a small collar of that endpoint.
+
+Add to $\tilde\phi$ the term $-\lambda_1\zeta_1 d^2$ near each image,
+with a spatial cutoff and a nonnegative time cutoff $\zeta_1$ equal to
+one on the remaining compact interval and zero near the endpoints.
+This preserves the metric and its first jet on the image and subtracts
+$6\lambda_1\zeta_1\int w^2\,dA$ from the form on a speed $w$. Thus both
+transported tests remain negative on their collars for every $\lambda_1>0$.
+On the remaining interval the unmodified form on the constant speed one
+divided by the area is bounded above by compactness. Choose $6\lambda_1$
+larger than this bound. The constant test is then negative on that interval.
+All tubes may be taken smooth in the parameter by compactness. Areas and indices
+are bounded on this compact part by smooth dependence and elliptic
+spectral theory.
+
+Next traverse $g^t$ strictly decreasingly from $t_+$ to $t_-$, then
+interpolate to $g$. Parametrize the three arcs flat at the joins, with
+nonvanishing speed in the interior of the change of parameter. Use for
+$F$ in Lemma~\ref{lem:prepare} the union of the isotopy track and the
+reparametrized closed set in (1). At the join $P(0)$ is already in that
+set. The resulting prepared path preserves the curve with its metric jets.
+The time-varifold closure in (2) is unchanged apart from reparametrization.
+Its supports lie in $F$ at the corresponding times, so on any such support
+the old and new metric densities agree. Thus it still misses every point
+\eqref{eq:multiple}. The compact isotopy track in time and varifolds also
+misses these points. Shrink each $W_\ell$ to avoid this closed union.
+Then the whole curve remains in the original equation, and connectedness
+puts it in $K$.
+\end{proof}
+
+We will use the following observation for condition (1). If a smooth
+closed hypersurface lies in a countable union of closed subsets of smooth
+invariant hypersurfaces, the interiors of its intersections with these
+subsets are dense by Baire's theorem. Thus all infinitesimal rotations
+are tangent everywhere, and the hypersurface is invariant under the
+connected rotation group. Lower dimensional closed sets may be included
+in the union. In the open set of principal orbits in the two constructions
+below, invariant hypersurfaces are curves times the orbits in local product
+coordinates. The area is orbit volume times base arclength, integrated
+along the curve. Its Euler equation gives minimality since the scalar
+expansion is invariant and every invariant normal speed is available.
+At smooth collapsed orbits minimality follows by continuity. Where the
+orbit volume is positive the curve equation is a regular geodesic equation
+for a conformal metric. Thus if a closed invariant minimal image agrees on
+a patch with such a minimal profile, it contains the whole connected open
+profile: coincidence is open and closed along it by closedness, continuity
+of tangent lines and uniqueness for initial data.
+
+\section{A conical limit}
+
+Use stereographic coordinates $\R^2\oplus\R^2$ with radii
+$x=R\cos\theta$, $y=R\sin\theta$, $Z=\log R$. Rotating a profile by the
+two circles in the metric $e^{2\phi}g_{\mathrm e}$, where $g_{\mathrm e}$
+is Euclidean and $\phi$ is invariant, gives area
+\begin{equation}\label{eq:profile}
+ 4\pi^2\int W\sqrt{\dot Z^2+\dot\theta^2},\qquad
+ W=e^{3(Z+\phi)}\cos\theta\sin\theta .
+\end{equation}
+
+\subsection*{The inner profile}
+For $\phi=0$ start at $x=0$, $y=1$ with $y=\hat f(x)$. The equation is
+\begin{equation}\label{eq:inner}
+ \frac{\hat f''}{1+(\hat f')^2}=\frac1{\hat f}-\frac{\hat f'}x,\qquad
+ \hat f(0)=1,\quad \hat f'(0)=0 .
+\end{equation}
+There is a smooth even solution $\hat f=1+x^2/4+O(x^4)$. In fact put
+$\hat f'=x\hat w$, $\hat f=1+\int_0^x x'\hat w(x')\,dx'$.
+Integrating \eqref{eq:inner} gives
+\[
+ \hat w(x)=\int_0^1 v_0\left(\frac{1+(v_0x)^2\hat w(v_0x)^2}{\hat f(v_0x)}
+                         -(v_0x)^2\hat w(v_0x)^3\right)\,dv_0 .
+\]
+On even power series with norm the sum of absolute coefficients weighted
+by powers of a small radius $R_0$, this is a contraction of the unit ball.
+Indeed $\|\hat f-1\|\le R_0^2/2$, and the algebra norm and geometric series give
+both distance from $1/2$ and Lipschitz constant at most $CR_0^2$. The
+solution is smooth across the collapsed orbit. For $x>0$ one has
+$0<\hat f'<x$: at a first zero of $\hat f'$ its derivative is positive, and at
+first contact with $x$ its derivative is nonpositive since $\hat f\ge1$.
+Thus $\hat f$ exists for all $x$ and the radius increases to infinity.
+
+Writing $q=d\theta/dZ$ on $Z>0$, \eqref{eq:profile} gives
+\begin{equation}\label{eq:spiral}
+ \theta'=q,\qquad q'=(1+q^2)(2\cot(2\theta)-3q),\qquad
+ \left(\log\frac{\cos\theta\sin\theta}{\sqrt{1+q^2}}\right)'=3q^2 .
+\end{equation}
+From any positive $Z$ the trajectory stays in a compact part of the open
+strip in $(\theta,q)$. On every limiting trajectory the increasing
+quantity is constant, so $q=0$ and $\theta=\pi/4$. Hence
+$X=(\theta-\pi/4,q)$ tends smoothly to zero without reaching it. The
+linearization has rows $(0,1)$ and $(-4,-3)$. In real linear coordinates
+$Y=\varrho e(\alpha_1)$, $e(\alpha_1)=(\cos\alpha_1,\sin\alpha_1)$, the equation is
+\begin{equation}\label{eq:rotation}
+ Y'=\mathsf D Y+O(|Y|^2),\qquad \mathsf D=-\tfrac32\mathrm{Id}+\tfrac{\sqrt7}{2}\mathsf J,
+ \qquad \alpha_1'=\tfrac{\sqrt7}{2}+O(\varrho),
+\end{equation}
+where $\mathsf J$ is a quarter-turn. Dilation by $e^{-T}$ puts the starting
+radius at $e^{-T}$ and the data at $Z=0$ at $X(T)$.
+
+\subsection*{The outer profile}
+In the $(Z,\theta)$ strip start at $(0,\pi/4)$, follow the horizontal
+line for length two, bend smoothly downwards and end vertically at
+$(Z_*,0)$. Use unit tangent $(\cos\beta,-\sin\beta)$ with $\beta$
+nondecreasing from $0$ to $\pi/2$ on an interval shorter than $\pi/8$.
+Choose a radial $\phi$ equal to zero for $Z\le1$, equal to $-Z$ near
+$Z_*$ and equal to $\log(2/(1+R^2))$ for large $R$. The two end portions
+are stationary, the latter in a round product cylinder. If $n$ and
+$\kappa$ are strip unit normal and signed curvature, the normal equation
+is $\partial_n\log W=\kappa$. Add to $\phi$ the function
+$(\kappa-\partial_n\log W)/3$ along the arc times signed distance, with
+a tube cutoff equal to one near the arc. This correction is supported
+away from the axes and the matching collar, and makes the arc stationary.
+Denote the result by $\phi_0$.
+
+For $\phi_t=\phi_0+t\psi$ take $\psi$ supported close to an interior
+subarc of the final vertical segment. Starting near $\theta=0$ with
+$Z=Z_*+b_1$, solve backwards to $Z=0$, and denote the data there by
+$\mathcal D_t(b_1)=(\theta-\pi/4,d\theta/dZ)$. These data are smooth near
+$(b_1,t)=(0,0)$: starting at a small positive angle before the support,
+use normal graphs $u_1(l)$ over the reference arc $\Gamma(l)$ in strip arclength.
+Their integrand is
+\[
+ W_t(\Gamma+u_1n)\sqrt{(1-\kappa u_1)^2+(u_1')^2} .
+\]
+This gives a regular equation on a compact arc extending slightly past
+the matching section, which is transverse.
+
+The map $(b_1,t)\mapsto\mathcal D_t(b_1)$ can be made locally invertible. The
+$b_1$-derivative $J_0$ of the graph solves $\mathcal L J_0=0$ with
+$\mathcal L u_1=-(W_0u_1')'+\mathcal V u_1$ for a smooth function $\mathcal V$, and starts with
+nonzero constant data and zero slope. Choose $\psi$ vanishing on the arc
+with $\partial_n\psi=\xi_0$ a nonnegative nonzero bump where $J_0$ still
+has one strict sign. The $t$-derivative $U$ has zero initial data and
+$\mathcal L U=-3W_0\xi_0$. Then
+\[
+ \bigl(W_0(J_0U'-J_0'U)\bigr)'=3W_0J_0\xi_0 .
+\]
+Its integral is nonzero, and normal data at the horizontal end are
+section data up to sign. This proves invertibility.
+
+Write the inverse as $(b_1,t)=(B_0(X),\mathcal S(X))$. For every large $T$ use
+$X(T)$ and join at $Z=0$; uniqueness gives agreement in a collar.
+The joined profiles are embedded, since the inner radius increases,
+the exterior arcs stay embedded in $Z>0$ except at the section by
+transversality, and the ends are smooth at opposite axes. The parameter
+$t(T)=\mathcal S(X(T))$ tends to zero. If $L_0$ is the nonzero linear part of
+$\mathcal S$ in the coordinates of \eqref{eq:rotation}, then
+\[
+ \varrho^{-1}(t,t',t'')=
+ (L_0e(\alpha_1),L_0\mathsf D e(\alpha_1),L_0\mathsf D^2e(\alpha_1))+O(\varrho).
+\]
+Each consecutive pair of linear forms is independent. Thus the zeros
+and critical points are simple for large $T$, there are infinitely many
+sign changes, and the inverse image of each value on a late tail is
+discrete.
+
+\subsection*{The isotopy and the index}
+The function $\hat Z=Z-\delta\theta$ increases strictly on every sufficiently
+late profile for a fixed small $\delta>0$. On the inner arc the positive
+part of $q$ is bounded by \eqref{eq:spiral} and $q<0$ near the first
+axis, where $\theta$ decreases to first order in $x$. On the reference
+exterior the derivative is $\cos\beta+\delta\sin\beta>0$. Near both ends
+$\theta(\hat Z)$ decreases strictly. Interpolate it linearly to a strictly
+decreasing function with the same end germs, always putting
+$Z=\hat Z+\delta\theta$. Such a function is obtained by prescribing its negative
+derivative positive between short end intervals, with integral $\pi/2$.
+The coordinate $\hat Z$ preserves embeddedness. Now $Z$ is a function of
+$\theta$ even across the axes: at the first end $\pi/2-\theta$ is an odd
+local coordinate in $x$ and $Z$ is even, and at the other $Z$ is constant.
+Interpolate $Z(\theta)$ to zero. The resulting positive radial graphs are
+smooth at both axes by evenness. This is an isotopy to the round equator
+$R=1$ and proves the spherical type.
+
+Off the origin the images converge smoothly to the cone $x=y$ in $R\le1$
+joined to the reference exterior. The inner area in $R\le R_1\le1$ is at
+most $CR_1^3$: in the scaled graph the density apart from the orbit constant
+is $xy\sqrt{1+(dy/dx)^2}\le R_1^2(1+dy/dx)$ and $y$ increases. Thus the
+varifold limit has weight one with no atom, and support convergence also
+holds since the first radius tends to zero. The cone link is the product
+of two circles of radius $1/\sqrt2$. On the cone the principal curvatures
+are $0,1/R,-1/R$. For a radial speed $R^{-1/2}\chi(\log R)$ supported in
+$R<1$, \eqref{eq:form} divided by link area is
+\[
+ \int_\R\bigl((\chi')^2-\tfrac74\chi^2\bigr)\,dZ .
+\]
+A nonzero smooth compactly supported bump dilated to a long interval
+makes this negative. Translate it into arbitrarily many disjoint annuli.
+Each finite collection transfers to negative tests for all sufficiently
+large $T$ by smooth convergence. Hence the full index tends to infinity.
+
+\begin{proof}[Proof of Theorem~A\textup{(ii)}]
+On a tail of unstable spheres choose $T_0$ attaining the positive maximum
+of $t(T)$ there, possible by the sign changes and decay. Start at $T_0$
+and take $t_-$ strictly below the tail infimum within the shooting interval,
+first taking the tail sufficiently late. Condition (2) of
+Lemma~\ref{lem:attach} follows from the multiplicity-one limit. Each fiber
+in (1) consists of at most countably many smooth images and possibly the
+singular limit. A stable sphere contained there would be invariant by the
+observation following Lemma~\ref{lem:attach}, using compact subarcs away
+from the axes and the singularity. Some open agreement is off the axes,
+which have dimension two. Propagation along a smooth profile gives equality
+after closure, contradicting instability. Along the limiting profile it
+forces containment of the cone, whose radial directions span $\R^4$ at the
+origin. This is impossible in a smooth three-plane. Apply
+Lemma~\ref{lem:attach}; zero is interior to the shooting interval, and the
+change of time preserves the crossings. Stationarity passes to the limit
+by smooth metric convergence. The limiting metric agrees with the original
+one on the limiting support, in particular at the vertex, so the tangent
+cone and its link are unchanged.
+\end{proof}
+
+\section{Unbounded area}
+
+\subsection*{The disk and the central geodesic}
+The map
+\[
+ (\bar x,\vartheta)\longmapsto\cosh(\bar x+\mathrm i\vartheta),\qquad
+ -2\le \bar x\le2,\quad \vartheta\in\R/2\pi\mathbb Z,
+\]
+identifies $(\bar x,\vartheta)$ with $(-\bar x,-\vartheta)$ and gives a closed elliptical
+disk. Indeed the ellipses of semiaxes $\cosh|\bar x|,\sinh|\bar x|$ are nested,
+and at $\bar x=0$ give the segment $[-1,1]$. Off the branch values $\pm1$
+the metric
+\begin{equation}\label{eq:cylinder}
+ \bar g=d\bar x^2+\omega(\bar x)^2d\vartheta^2,\qquad \omega(\bar x)=1+(1-\bar x^2)^2
+\end{equation}
+descends. Blend with the Euclidean metric near the two branch values in
+small neighborhoods exchanged by the half-turn $\vartheta\mapsto\vartheta+\pi$.
+Use $\bar x<0$ off the segment. At the center $o=(0,\pi/2)$ the half-turn
+acts in a lift by $(\bar x,\vartheta)\mapsto(-\bar x,\pi-\vartheta)$.
+
+Momentum always refers to the unit tangent pointing towards $o$. Start
+at $o$ with $(\dot{\bar x},\dot\vartheta)=(\sqrt{1-p_0^2/4},p_0/4)$ and follow the
+geodesic backwards to $\bar x=-a_0$ for a fixed sufficiently small $a_0>0$.
+For $p_0$ near one these arcs are graphs over $\bar x$ away from the branch
+neighborhoods. In \eqref{eq:cylinder} the momentum $\omega^2\dot\vartheta=p_0$
+is conserved. We modify the metric so that the arc for $p_0=1$ has a
+strictly negative length variation of second order while its exit
+momentum still varies with $p_0$.
+
+On an interior subarc of this reference arc use arclength $\bar l$ and signed
+normal distance $d$. Multiply $\bar g$ by $\exp(-\lambda_2\zeta_2(\bar l)d^2)$ near it,
+with a tube cutoff in the exponent and a nonnegative nonzero interior
+bump $\zeta_2$. Do the same on the disjoint half-turn copy. The metric and
+first jet on the arc are unchanged; the length form on a normal speed $w$
+decreases by $\lambda_2\int\zeta_2 w^2\,d\bar l$. For every sufficiently large
+$\lambda_2$ a fixed compactly supported test is negative. The derivative at
+$p_0=1$ of the exit momentum at $\bar x=-a_0$ is real analytic in $\lambda_2$.
+Indeed the linearized geodesic equation along this unchanged trajectory
+has coefficients affine in $\lambda_2$ since only the second jet changes.
+The iterated integrals of order $j$ for the fundamental matrix are bounded
+by $C^j(1+|\lambda_2|)^j/j!$, and the exit-time correction is a fixed linear
+map by transversality. The derivative is one at $\lambda_2=0$. Choose a
+large $\lambda_2$ for which it is nonzero.
+
+We may now parametrize these central arcs by exit momentum $p$ near one.
+They have a smooth real angle $\Theta(p)$ at $\bar x=-a_0$, and the negative
+test persists. Their half-turn copies join them smoothly at $o$ by
+geodesic uniqueness. In the lift $\vartheta-\pi/2$ is odd in $\bar x$ near $o$.
+All changes of metric are away from $-2\le \bar x\le-a_0$, choosing the branch
+neighborhoods sufficiently small.
+
+\subsection*{The winding angle}
+For $p<1$ close to one the required angle $s$ at $\bar x=-2$ satisfies
+\begin{equation}\label{eq:phase}
+ s(p)=\Theta(p)-J(p),\qquad
+ J(p)=\int_{-2}^{-a_0}\frac{p\,d\bar x}{\omega(\bar x)\sqrt{\omega(\bar x)^2-p^2}},
+\end{equation}
+since $\dot{\bar x}=\sqrt{1-p^2/\omega^2}$. Near $-1$, $\omega^2-p^2$ is comparable
+to $1-p+(\bar x+1)^2$. Thus $s(p)\to-\infty$ and
+\[
+ -s'(p)\asymp(1-p)^{-1},\qquad |s''(p)|\le C(1-p)^{-2} .
+\]
+Indeed the integrands of $J'$ and $J''$ are $\omega/(\omega^2-p^2)^{3/2}$ and
+$3p\omega/(\omega^2-p^2)^{5/2}$; rescale $\bar x+1$ by $\sqrt{1-p}$. The inverse
+$p(s)$ therefore satisfies $|p'|+|p''|\le C(1-p)$.
+
+\subsection*{The cap}
+For $-2\le t\le2$ prescribe the inward momentum at the entrance angle $s$
+by
+\begin{equation}\label{eq:cap}
+ \Pi(s,t)=1-\frac{(t-\cos(2s))^2}{t^2+1/2} .
+\end{equation}
+It is $\pi$-periodic of mean zero and lies in $[-2,1]$ since
+$(|t|+1)^2\le3(t^2+1/2)$. In particular $|\Pi|<\omega(-2)=10$. Continue
+\eqref{eq:cylinder} across $\bar x=-2$ and follow the prescribed unit geodesics
+backwards by arclength $l_0$. In a common short collar the coordinates
+$(l_0,s)$ satisfy $\bar g_{l_0l_0}=1$, $\bar g_{l_0s}=-\Pi(s,t)$, the second pairing being
+constant along the geodesics. Hence with
+\[
+ \rho=l_0-\int_0^s \Pi(s',t)\,ds',\qquad
+ \bar g=d\rho^2+j_0(\rho,s,t)^2ds^2
+\]
+the coordinates respect the half-turn. Extend $j_0$ positively to equal one
+on the outer part by interpolation in $l_0$ within this collar. Extend the
+disk to $\rho=R_*$ for a common large $R_*$.
+
+To realize these collars on one fixed disk, extend the ellipses using
+$d_0=-2-\bar x$. Near $d_0=0$ write $\vartheta=\Phi(d_0,s,t)$, $\rho=\Psi(d_0,s,t)$, with
+$\Phi(0,s,t)=s$, $\Phi_s>0$, $\partial_{d_0}\Psi>0$. Cut off the small real difference
+$\Phi-s$ to zero in $d_0$, retaining $\Phi_s>0$. Continue $\partial_{d_0}\Psi$ positively
+to one and integrate from $\Psi(0,s,t)$; far out $\Psi=d_0+\Psi_0(s,t)$. Subtract
+$\Psi_0(s,t)$ times a cutoff increasing from zero to one slowly enough that
+$\partial_{d_0}\Psi>0$. These choices are uniform by compactness and equivariant by
+periodicity. Take $R_*$ beyond the transition, so $\rho=d_0$, $s=\vartheta$
+near the fixed outer ellipse. Lines of constant $s$ remain graphs over
+$d_0$.
+
+Use the metric
+\begin{equation}\label{eq:lift}
+ g^t=\bar g+\varpi^2g_{S^2}
+\end{equation}
+with unit round fiber, $\varpi=1$ until $j_0=1$ in the outer collar, then
+$\varpi=\varpi(\rho)>0$ up to the boundary and $\varpi=R_*-\rho$ near it. Collapse the
+two-sphere on the boundary. The metric is smooth in polar coordinates
+in three variables. We describe the identification with the standard
+$S^4$ to fix the isotopy at both ends. Rescale the outer semiaxes to one.
+In a short outer collar replace the two normalized semiaxes by increasing
+functions agreeing with the old ones at the inner end and both equal to
+$1-c(R_*-d_0)$ near $R_*$ for small $c>0$. Prescribe positive derivatives at
+the ends and adjust their integrals by interior bumps. The resulting nested
+ellipses give a disk diffeomorphism preserving the imaginary diameter.
+For disk radius $b_0$, direction $e_1$ and fiber point $e_2$, use the map
+\[
+ (b_0,e_1,e_2)\longmapsto (\sin\beta_0(b_0)\,e_1,\cos\beta_0(b_0)\,e_2)
+ \in S^4\subset\R^2\oplus\R^3,
+\]
+where $\beta_0$ increases with positive derivative from $0$ to $\pi/2$,
+linear near zero and equal to $\pi/2-(R_*-d_0)$ near the boundary. The
+shrinking factors divided by the respective polar radii are smooth even
+and positive at the ends. This gives a fixed smooth identification.
+
+\subsection*{Matching and index}
+Solve $\Pi(s,t)=p(s)$ for sufficiently negative $s$ by the branch
+\begin{equation}\label{eq:match}
+ t=\cos(2s)+\sqrt{1-p(s)}\sqrt{t^2+1/2} .
+\end{equation}
+The right side maps $[-2,2]$ to its interior with derivative in $t$ of
+absolute value less than $1/2$. There is a unique smooth solution $t(s)$.
+Both first and second derivatives of $\sqrt{1-p(s)}$ are
+$O(\sqrt{1-p(s)})$. Differentiating \eqref{eq:match} twice gives
+\begin{equation}\label{eq:oscillation}
+ t(s)=\cos(2s)+o_{C^2}(1)\qquad(s\to-\infty).
+\end{equation}
+Every time fiber on a late tail is discrete: away from small neighborhoods
+of the zeros of $\sin(2s)$ the first derivative is nonzero, and in those
+neighborhoods the second derivative is bounded away from zero. The upper
+limit is one, but $t(s)>1$ whenever $\cos(2s)=1$. Thus on a sufficiently
+late closed tail the maximum is attained, say at $s_0$. Use $s\le s_0$.
+
+Join the central arm of momentum $p(s)$ to the geodesic of
+\eqref{eq:phase} and then to the line of constant $s$ in the cap at
+$t(s)$. The unit tangent agrees at the entrance by \eqref{eq:cap} and
+\eqref{eq:match}. The opposite arm is its half-turn copy. In the
+negative-$\bar x$ representation the two arms are graphs with angles differing
+by $\pi$, meeting only at $o$ after identification. Lifting by the full
+fibers gives smooth embedded images $P(s)$ depending smoothly on each
+finite $s$. They are totally geodesic: the base curve is geodesic,
+and the normal derivative of $\varpi$ vanishes since it varies only on the
+radial part of the cap. This also follows at the collapse by continuity.
+Let $\alpha(\bar x)$ be the real angular lift of the first arm with
+$\alpha(0)=\pi/2$. For $0\le\lambda\le1$ give the two arms the angles
+\[
+ (1-\lambda)\alpha+\lambda\pi/2,\qquad
+ (1-\lambda)\alpha+\lambda\pi/2+\pi .
+\]
+Their separation remains $\pi$, so the graphs stay disjoint off $o$.
+In the lift across $o$ the difference from $\pi/2$ is
+$(1-\lambda)(\alpha-\pi/2)$, still smooth and odd in $\bar x$.
+The angles remain constant near the collapsed ends. Thus this is a smooth
+isotopy to the imaginary diameter, which lifts to a linear equator under
+the given identification. Hence the images are spheres.
+
+Area diverges since the arclength integral of $\omega/\sqrt{\omega^2-p^2}$ near
+$-1$ diverges and the fiber there has unit radius. The negative central
+test constant on the fibers has form equal to the length form times
+$|S^2|$. On both long parts $|\bar x+1|<\delta_*$ for small fixed $\delta_*>0$,
+the potential in \eqref{eq:form} is
+$-\Ric(\nu,\nu)=\omega''/\omega>0$ by \eqref{eq:cylinder}. Cut at their ends.
+The remaining induced metrics are uniformly equivalent to fixed smooth
+metrics on three compact pieces with boundary. Indeed the meridian
+lengths away from $-1$ are bounded above and below by the regular
+integrals, the central smooth dependence and the bounded cap offsets;
+the products with unit fibers end in fixed radial caps. Potentials are
+bounded by smooth compactness of the ambient family and total geodesy.
+On each piece impose orthogonality in a fixed metric to its first finitely
+many Neumann eigenfunctions. By metric comparison the gradient term then
+dominates any prescribed multiple of the squared $L^2$ norm for a uniform
+finite number of constraints. Restricting arbitrary speeds to the pieces
+therefore makes \eqref{eq:form} nonnegative on a subspace of uniformly
+bounded codimension. This bounds the full index.
+
+\begin{proof}[Proof of Theorem~A\textup{(iii)}]
+Use $\sigma=s_0-s$, $t_+=t(s_0)$ and $t_-=-2$ in
+Lemma~\ref{lem:attach}. Condition (2) follows from divergence of mass and
+compactness on bounded parameter intervals. For (1), at a fixed time
+there are countably many finite-$s$ images. For any additional limit
+point pass to $s\to-\infty$ with phase converging to $s_*$ modulo $2\pi$.
+By \eqref{eq:oscillation} there are only finitely many possible phases
+at that time, since $t=\cos(2s_*)$. On $-2\le \bar x<-1$ the limiting arm is
+the momentum-one geodesic from $s_*$ with its cap. On $-1<\bar x\le-a_0$ it is
+the momentum-one geodesic integrated backwards from $\Theta(1)$, joined
+to the limiting central arc. These assertions hold on compact subintervals
+by \eqref{eq:phase} and smooth dependence. Include the half-turn copies
+and at $\bar x=-1$ the whole circle with its fibers, a totally geodesic
+$S^1\times S^2$ since $\omega'(-1)=0$. Every limiting spiral accumulates on
+this whole product after lifting, by the divergent angular integral.
+
+The listed profiles away from the collapse and the limiting circle are
+covered by countably many compact subarcs with their fibers. A stable
+sphere contained in this union with the circle product and collapsed
+orbits would be invariant under the fiber rotations by the observation
+following Lemma~\ref{lem:attach}. Some open agreement occurs off the
+collapse. The profile equation there is that of $\varpi^2$ times base length
+by \eqref{eq:lift}. Agreement propagates along the connected interior
+profile. On a finite-$s$ image this contradicts instability. On a spiral
+or the limiting circle it implies containment of the entire
+$S^1\times S^2$, hence equality by dimension and connectedness, also
+impossible. This proves (1). The lemma preserves the areas, index forms
+and total geodesy on the tail, and \eqref{eq:oscillation} gives distinct
+limiting times.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Mondino}
+A.~Mondino, \emph{Existence of integral $m$-varifolds minimizing
+$\int |A|^p$ and $\int |H|^p$, $p>m$, in Riemannian manifolds},
+arXiv:1010.4514v2 (2014).
+
+\bibitem{Perelman}
+G.~Perelman, \emph{Finite extinction time for the solutions to the Ricci
+flow on certain three-manifolds}, arXiv:math/0307245v1 (2003).
+
+\bibitem{Sharp}
+B.~Sharp, \emph{Compactness of minimal hypersurfaces with bounded index},
+arXiv:1501.02703v1 (2015).
+
+\end{thebibliography}
+\end{document}
